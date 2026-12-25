@@ -16,7 +16,7 @@ const img = (id: string) => `https://images.unsplash.com/photo-${id}?w=1600&q=80
  *   github    full link, e.g. "https://github.com/your-name"
  * The other four engineers are in `team` further down, with the same fields.
  * The studio's own LinkedIn and GitHub (footer) are in `config.profiles` just below. */
-export const founder = { name: "Aditya Srivastava", photo: "/team/founder.jpg", linkedin: "", github: "" };
+export const founder = { name: "", photo: "", linkedin: "", github: "" };
 
 /* ---------- Contact and links ---------- */
 export const config = {
