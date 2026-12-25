@@ -7,6 +7,7 @@
 .dash-list b { font-size: clamp(18px, 1.55vw, 25px); font-weight: 600; line-height: 1.12; letter-spacing: -0.045em; transition: translate 0.5s var(--ease-out); }
 .dash-list button[aria-pressed="true"] { color: #fff; } .dash-list button[aria-pressed="true"]::before { clip-path: inset(0); } .dash-list button[aria-pressed="true"] b { translate: 6px 0; }
 .dash-list button:hover { color: #fff; }
+.dash-about .text-link { margin-left: 18px; }
 .dash-about { animation: caption-in 0.5s var(--ease-out); } .dash-about p { max-width: 24em; margin-bottom: 20px; font-size: 18px; line-height: 1.35; letter-spacing: -0.035em; color: var(--dim); }
 
 /* ---------- Screen frame ---------- */
@@ -94,6 +95,7 @@
   .dash-list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
   .dash-list button { flex: none; width: 200px; align-content: start; grid-template-columns: 1fr; padding: 14px; border: 0; border-radius: 16px; background: #212121; scroll-snap-align: start; } .dash-list button::before { border-radius: 16px; } .dash-list b { font-size: 17px; }
   .dash-list button[aria-pressed="true"] b { translate: none; }
+  .dash-about .text-link { margin-left: 0; }
   .dash-about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; } .dash-about p { margin: 0; font-size: 16px; }
 }
 @media (max-width: 700px) {

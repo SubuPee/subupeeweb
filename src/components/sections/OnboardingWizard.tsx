@@ -9,8 +9,8 @@ import { Field, Honeypot, SubmitButton, type FieldErrors } from "../LeadFields";
 import { Arrow } from "../ui";
 
 const STEPS = ["Choose your path", "Platforms and modules", "Timeline and budget", "Project brief"];
-type Draft = { path: PathId | ""; modules: ModuleId[]; template: TemplateId | ""; reference: string; timeline: string; budget: string };
-const EMPTY: Draft = { path: "", modules: [], template: "", reference: "", timeline: "", budget: "" };
+type Draft = { path: PathId | ""; modules: ModuleId[]; template: TemplateId | ""; reference: string; request: string; timeline: string; budget: string };
+const EMPTY: Draft = { path: "", modules: [], template: "", reference: "", request: "", timeline: "", budget: "" };
 
 /** Starting price for the current choices, taken from the published pricing. */
 function estimate(d: Draft, currency: Currency) {
@@ -33,7 +33,7 @@ export default function OnboardingWizard() {
 
   const choosePath = (path: PathId, more: Partial<Prefill> = {}) => setD((x) => ({
     ...x, path, modules: more.modules ?? wizard.defaults[path],
-    template: path === "suite" ? more.template ?? (more.reference === undefined ? x.template : "") : "", reference: more.reference ?? "",
+    template: path === "suite" ? more.template ?? (more.reference === undefined ? x.template : "") : "", reference: more.reference ?? "", request: more.request ?? (more.reference === undefined ? x.request : ""),
   }));
 
   // Buttons elsewhere (templates, pricing, case studies) fill in the first step and move on to the second.
@@ -91,6 +91,7 @@ export default function OnboardingWizard() {
           {d.path && <div><dt>Path</dt><dd>{wizard.paths.find((p) => p.id === d.path)!.name}</dd></div>}
           {d.template && <div><dt>Template</dt><dd>{templates.find((t) => t.id === d.template)!.name}</dd></div>}
           {d.reference && <div><dt>Similar to</dt><dd>{d.reference}</dd></div>}
+          {d.request && <div><dt>Request</dt><dd>{d.request}</dd></div>}
           {d.modules.length > 0 && <div><dt>Modules</dt><dd>{d.modules.map((m) => wizard.modules.find((x) => x.id === m)!.name).join(", ")}</dd></div>}
         </dl>
       </div>
@@ -100,7 +101,7 @@ export default function OnboardingWizard() {
           <h3 ref={heading} tabIndex={-1} className="wiz-title">Thanks, {sent.name.split(" ")[0]}. Your brief is in.</h3>
           <p className="dim">Now book your 15-minute discovery call, and we will come prepared.</p>
           <BookingPanel known={sent} />
-          <a className="wiz-pdf" href={site.pdf} download><b>Capability & Onboarding Summary</b><span>Download PDF</span></a>
+          <a className="wiz-pdf" href={site.pdf} download><b>Capability & Onboarding Summary</b>{" "}<span>Download PDF</span></a>
         </div>
       ) : (
         <form className="form wiz" onSubmit={submit}>
@@ -119,7 +120,7 @@ export default function OnboardingWizard() {
           {step === 0 && (
             <fieldset><legend className="sr">Path</legend>
               <div className="choices">
-                {wizard.paths.map((p) => <label key={p.id} className="choice"><input type="radio" name="path" checked={d.path === p.id} onChange={() => { choosePath(p.id); setError(""); }} /><span><b>{p.name}</b><small>{p.text}</small></span></label>)}
+                {wizard.paths.map((p) => <label key={p.id} className="choice"><input type="radio" name="path" checked={d.path === p.id} onChange={() => { choosePath(p.id); setError(""); }} /><span><b>{p.name}</b>{" "}<small>{p.text}</small></span></label>)}
               </div>
             </fieldset>
           )}
@@ -153,7 +154,7 @@ export default function OnboardingWizard() {
                 <Field label="Company or store URL" name="company" autoComplete="organization" error={fields.company} />
                 <Field label="WhatsApp or phone" name="phone" type="tel" autoComplete="tel" error={fields.phone} />
               </div>
-              <label className="field"><span>Notes <small>(optional)</small></span><textarea name="notes" rows={4} maxLength={4000} placeholder="What are you launching, and what matters most?" /></label>
+              <label className="field"><span>Notes <small>(optional)</small></span><textarea name="notes" rows={4} maxLength={4000} defaultValue={d.request && `Please send me: ${d.request}.`} placeholder="What are you launching, and what matters most?" /></label>
               <Honeypot />
             </>
           )}

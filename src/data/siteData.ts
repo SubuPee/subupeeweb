@@ -4,7 +4,19 @@
  * per environment come from NEXT_PUBLIC_* variables (see .env.example).
  * The made-up figures inside the interactive previews live in ./previews.ts.
  */
+import type { ConsoleId } from "./previews";
+
 const img = (id: string) => `https://images.unsplash.com/photo-${id}?w=1600&q=80&auto=format&fit=crop`;
+
+/* ---------- FOUNDER: PASTE YOUR DETAILS HERE ----------
+ * Shown on card 01 of "Five engineers. No one in between." Leave a field empty to hide it.
+ *   name      your real name. The card then shows the name first and the role under it.
+ *   photo     a portrait: "/team/founder.jpg" (put the file in public/team), or a full https:// link.
+ *   linkedin  full link, e.g. "https://www.linkedin.com/in/your-name"
+ *   github    full link, e.g. "https://github.com/your-name"
+ * The other four engineers are in `team` further down, with the same fields.
+ * The studio's own LinkedIn and GitHub (footer) are in `config.profiles` just below. */
+export const founder = { name: "Aditya Srivastava", photo: "/team/founder.jpg", linkedin: "", github: "" };
 
 /* ---------- Contact and links ---------- */
 export const config = {
@@ -15,7 +27,7 @@ export const config = {
   /** Digits only, with country code. Empty: WhatsApp links are hidden. */
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, ""),
   whatsappText: "Hi Subupee team, I'd like to see a demo of your B2C/B2B e-commerce & mobile app suite",
-  /** TODO: paste the company profile links. A link shows in the footer once its URL is filled in. */
+  /** STUDIO LINKS: paste the company's LinkedIn, GitHub and so on, as full https:// links. Each shows in the footer once filled in. */
   profiles: [
     { label: "LinkedIn", url: "" },
     { label: "GitHub", url: "" },
@@ -73,22 +85,35 @@ export const hero = {
 };
 
 /* ---------- Commerce engine ----------
- * previewUrl  a live demo. Empty: the button asks for a preview link instead of opening one.
- * videoUrl    a Loom walkthrough. Empty: no video link is shown.                            */
+ * PASTE DEMO LINKS HERE. Every template, dashboard and the mobile app take the same two links:
+ *   liveDemoUrl   the button opens this in a new tab.
+ *   loomVideoUrl  a Loom share link. It plays in a window on this site: from the main button when
+ *                 there is no live demo, otherwise from a "Watch video" link beside it.
+ * Both empty: the button opens the onboarding form with the request filled in. */
+export type Demo = { liveDemoUrl: string; loomVideoUrl: string };
 export type TemplateId = "fashion" | "electronics" | "grocery" | "wholesale" | "hybrid";
-export const templates: { id: TemplateId; name: string; audience: string; text: string; modules: string[]; previewUrl: string; videoUrl: string }[] = [
-  { id: "fashion", name: "Modern D2C Fashion & Apparel", audience: "B2C", text: "Editorial product pages, size and colour variants, and drops.", modules: ["Dynamic filters", "Size & colour variants", "Coupons", "One-page checkout"], previewUrl: "", videoUrl: "" },
-  { id: "electronics", name: "Electronics & Multi-Category Retail", audience: "B2C", text: "Deep catalogues with specs, comparison and category landing pages.", modules: ["Spec filters", "Product compare", "GST/VAT engine", "Coupons"], previewUrl: "", videoUrl: "" },
-  { id: "grocery", name: "Hyperlocal Grocery & Quick-Commerce", audience: "B2C", text: "Location-aware stock, delivery slots and fast repeat baskets.", modules: ["Delivery zones & slots", "Live stock", "Repeat baskets", "One-page checkout"], previewUrl: "", videoUrl: "" },
-  { id: "wholesale", name: "B2B Wholesale & Bulk Ordering Portal", audience: "B2B", text: "Trade accounts, volume pricing and quick orders by SKU.", modules: ["Tiered wholesale pricing", "Minimum order rules", "GST/VAT engine", "Quote requests"], previewUrl: "", videoUrl: "" },
-  { id: "hybrid", name: "Hybrid B2C + B2B Brand Store", audience: "B2C + B2B", text: "One catalogue, with retail prices for shoppers and trade prices for buyers.", modules: ["Retail & trade price lists", "Tiered wholesale pricing", "Dynamic filters", "One-page checkout"], previewUrl: "", videoUrl: "" },
+export const templates: ({ id: TemplateId; name: string; audience: string; text: string; modules: string[] } & Demo)[] = [
+  { id: "fashion", name: "Modern D2C Fashion & Apparel", audience: "B2C", text: "Editorial product pages, size and colour variants, and drops.", modules: ["Dynamic filters", "Size & colour variants", "Coupons", "One-page checkout"], liveDemoUrl: "", loomVideoUrl: "" },
+  { id: "electronics", name: "Electronics & Multi-Category Retail", audience: "B2C", text: "Deep catalogues with specs, comparison and category landing pages.", modules: ["Spec filters", "Product compare", "GST/VAT engine", "Coupons"], liveDemoUrl: "", loomVideoUrl: "" },
+  { id: "grocery", name: "Hyperlocal Grocery & Quick-Commerce", audience: "B2C", text: "Location-aware stock, delivery slots and fast repeat baskets.", modules: ["Delivery zones & slots", "Live stock", "Repeat baskets", "One-page checkout"], liveDemoUrl: "", loomVideoUrl: "" },
+  { id: "wholesale", name: "B2B Wholesale & Bulk Ordering Portal", audience: "B2B", text: "Trade accounts, volume pricing and quick orders by SKU.", modules: ["Tiered wholesale pricing", "Minimum order rules", "GST/VAT engine", "Quote requests"], liveDemoUrl: "", loomVideoUrl: "" },
+  { id: "hybrid", name: "Hybrid B2C + B2B Brand Store", audience: "B2C + B2B", text: "One catalogue, with retail prices for shoppers and trade prices for buyers.", modules: ["Retail & trade price lists", "Tiered wholesale pricing", "Dynamic filters", "One-page checkout"], liveDemoUrl: "", loomVideoUrl: "" },
 ];
 
+/** Demo links for the five dashboards. */
+export const dashboardDemos: Record<ConsoleId, Demo> = {
+  super: { liveDemoUrl: "", loomVideoUrl: "" }, // Super Admin Command Center
+  orders: { liveDemoUrl: "", loomVideoUrl: "" }, // Order & Fulfillment Operations
+  stock: { liveDemoUrl: "", loomVideoUrl: "" }, // Multi-Warehouse Inventory Manager
+  vendors: { liveDemoUrl: "", loomVideoUrl: "" }, // Vendor & Partner Portal
+  revenue: { liveDemoUrl: "", loomVideoUrl: "" }, // Executive Revenue & Analytics Dashboard
+};
+
 /**
- * Live app builds. Each QR code is drawn from its URL, so filling in the link is enough.
+ * Demo links and live builds for the mobile app. Each QR code is drawn from its URL, so filling in the link is enough.
  * Empty: the code opens the interactive phone preview on this site, and a button asks for the build.
  */
-export const appDemos = { apkUrl: "", testflightUrl: "", videoUrl: "" };
+export const appDemos = { liveDemoUrl: "", loomVideoUrl: "", apkUrl: "", testflightUrl: "" };
 export const phoneTest = [
   { id: "android", name: "Android", source: "APK or Play Store demo", url: appDemos.apkUrl },
   { id: "ios", name: "iOS", source: "TestFlight or Expo preview", url: appDemos.testflightUrl },
@@ -390,7 +415,7 @@ export const pricing: { id: string; name: string; note: string; from: Record<Cur
 /* ---------- Onboarding wizard ---------- */
 export type PathId = "suite" | "custom" | "integration" | "pod";
 export type ModuleId = "web" | "b2b" | "android" | "ios" | "admin" | "payments" | "apis";
-export type Prefill = { path: PathId; modules?: ModuleId[]; template?: TemplateId; reference?: string };
+export type Prefill = { path: PathId; modules?: ModuleId[]; template?: TemplateId; reference?: string; request?: string };
 export const wizard = {
   paths: [
     { id: "suite", name: "Ready-Made E-Commerce Suite", text: "Rebrand our commerce engine and launch fast." },
@@ -417,13 +442,13 @@ export const guarantees = [
 ];
 
 /**
- * TODO: add real names, photos and profile links. A card without a name shows the role
+ * TODO: add real names, photos and profile links (the founder's go in `founder` at the top). A card without a name shows the role
  * alone, and a link only appears once its URL is filled in, so nothing fake goes live.
  * `image` is a photo of the work, shown until `photo` holds a real portrait. Portraits go in
  * /public/team, e.g. photo: "/team/founder.jpg".
  */
 export const team = [
-  { role: "Founder & Product Lead", image: img("1531403009284-440f080d1e12"), alt: "Hand pinning a flow diagram to a planning board", focus: "Scope, architecture and your main point of contact", name: "", photo: "", linkedin: "", github: "" },
+  { role: "Founder & Product Lead", image: img("1531403009284-440f080d1e12"), alt: "Hand pinning a flow diagram to a planning board", focus: "Scope, architecture and your main point of contact", ...founder },
   { role: "Full-Stack Engineer", image: img("1498050108023-c5249f4df085"), alt: "Laptop showing source code on a bright desk", focus: "Next.js storefronts, dashboards and data", name: "", photo: "", linkedin: "", github: "" },
   { role: "Mobile Engineer", image: img("1551650975-87deedd944c3"), alt: "Hand holding a phone with an app dashboard open", focus: "Android and iOS apps, store releases", name: "", photo: "", linkedin: "", github: "" },
   { role: "Backend & Integrations Engineer", image: img("1558494949-ef010cbdcc31"), alt: "Server racks with network cables and green lights", focus: "APIs, payments, ERPs and cloud", name: "", photo: "", linkedin: "", github: "" },
@@ -433,7 +458,7 @@ export const team = [
 /* ---------- Time zones ----------
  * Overlap windows in the client's own local time, as "HH:MM". The widget
  * works out the matching hours in Bengaluru, daylight saving included. */
-export const officeZone = { name: "Bengaluru, India", short: "IST", zone: "Asia/Kolkata" };
+export const officeZone = { name: "Bengaluru, India", short: "IST", offset: "UTC+5:30", zone: "Asia/Kolkata" };
 export const overlaps = [
   { region: "UAE & Middle East", short: "GST", zone: "Asia/Dubai", from: "09:30", to: "18:30", text: "Full business-day overlap", hours: "9:30 AM – 6:30 PM GST" },
   { region: "UK & Europe", short: "GMT/CET", zone: "Europe/London", from: "09:00", to: "14:30", text: "5+ hours daily overlap", hours: "" },

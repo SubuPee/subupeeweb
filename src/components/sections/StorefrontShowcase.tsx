@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { useState } from "react";
 import { storefronts } from "@/data/previews";
-import { money, templates } from "@/data/siteData";
-import { runAction } from "@/lib/actions";
+import { money, templates, type Prefill } from "@/data/siteData";
 import CtaAction from "../CtaAction";
+import DemoActions from "../DemoActions";
 
 type Template = (typeof templates)[number];
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -23,7 +23,7 @@ export default function StorefrontShowcase() {
         <li key={t.id} className={`show-item ${open === i ? "is-open" : ""}`}>
           <h3>
             <button type="button" aria-expanded={open === i} aria-controls={`show-${t.id}`} onClick={() => setOpen(i)}>
-              <span className="show-num">{pad(i + 1)}</span><span className="show-name">{t.name}</span><span className="show-for">{t.audience}</span>
+              <span className="show-num">{pad(i + 1)}</span>{" "}<span className="show-name">{t.name}</span>{" "}<span className="show-for">{t.audience}</span>
             </button>
           </h3>
           <div id={`show-${t.id}`} className="show-fold" inert={open !== i}>
@@ -41,13 +41,11 @@ export default function StorefrontShowcase() {
 }
 
 function Actions({ t }: { t: Template }) {
+  const prefill: Prefill = { path: "suite", template: t.id, modules: t.audience === "B2C" ? ["web", "admin", "payments"] : ["web", "b2b", "admin", "payments"] };
   return (
     <div className="show-actions">
-      <CtaAction small action={{ type: "prefill", prefill: { path: "suite", template: t.id, modules: t.audience === "B2C" ? ["web", "admin", "payments"] : ["web", "b2b", "admin", "payments"] } }}>Select This Template</CtaAction>
-      {t.previewUrl
-        ? <a className="text-link" href={t.previewUrl} target="_blank" rel="noopener noreferrer">Launch Live Preview<span className="sr"> of {t.name} (opens a new tab)</span></a>
-        : <button type="button" className="text-link" onClick={() => runAction({ type: "access", title: "Get the live preview", topic: `${t.name} storefront` })}>Request Live Preview<span className="sr"> of {t.name}</span></button>}
-      {t.videoUrl && <a className="text-link" href={t.videoUrl} target="_blank" rel="noopener noreferrer">Watch video<span className="sr"> of {t.name} (opens a new tab)</span></a>}
+      <CtaAction small action={{ type: "prefill", prefill }}>Select This Template</CtaAction>
+      <DemoActions quiet demo={t} name={t.name} label="Request Live Preview" prefill={{ ...prefill, request: `Live preview of the ${t.name} storefront` }} />
     </div>
   );
 }

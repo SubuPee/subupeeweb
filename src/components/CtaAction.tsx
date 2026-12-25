@@ -1,7 +1,7 @@
 "use client";
 
 import { runAction, type SiteAction } from "@/lib/actions";
-import { Arrow, CtaCopy } from "./ui";
+import { Arrow, CtaCopy, CtaReveal } from "./ui";
 
 /** Same pill as CtaButton, for things that happen on the page: booking, demo requests, wizard prefill. */
 export default function CtaAction({ action, onRun, children, sub, tone = "blue", small }: {
@@ -10,7 +10,7 @@ export default function CtaAction({ action, onRun, children, sub, tone = "blue",
   return (
     <button type="button" className={`cta cta-${tone} ${small ? "cta-sm" : ""}`} onClick={() => { onRun?.(); runAction(action); }}>
       <CtaCopy sub={sub}>{children}</CtaCopy>
-      <span className="cta-reveal" aria-hidden="true"><CtaCopy sub={sub}>{children}</CtaCopy></span>
+      <CtaReveal label={children} sub={sub} />
       <span className="cta-chip" aria-hidden="true"><Arrow /></span>
     </button>
   );

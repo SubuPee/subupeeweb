@@ -25,7 +25,7 @@ function status(day: string, min: number, from: number, to: number) {
 
 /**
  * Live Bengaluru time beside the daily overlap with each region. The server and the first
- * browser render show no time at all, so the clock can never cause a hydration mismatch.
+ * browser render show the UTC offset instead, so the clock can never cause a hydration mismatch.
  */
 export default function TimezoneOverlap() {
   const [now, setNow] = useState<Date | null>(null);
@@ -41,7 +41,7 @@ export default function TimezoneOverlap() {
     <div className="tz">
       <div className="tz-now">
         <h3>Live in {officeZone.name}</h3>
-        <p className="tz-clock">{office ? <time>{clock(office.min)}</time> : <span aria-hidden="true">--:--</span>} <small>{officeZone.short}</small></p>
+        <p className="tz-clock">{office && <time>{clock(office.min)}</time>} <small>{officeZone.short}{!office && ` · ${officeZone.offset}`}</small></p>
         <p className="tz-tools-label">Daily communication</p>
         <ul className="tags">{teamTools.map((t) => <li key={t}>{t}</li>)}</ul>
       </div>

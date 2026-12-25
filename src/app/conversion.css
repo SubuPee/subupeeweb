@@ -117,6 +117,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .dialog[open] { animation: dialog-in 0.4s var(--ease-out); }
 .dialog::backdrop { background: rgb(10 10 10 / 0.55); }
 .dialog-side { width: min(660px, calc(100vw - 24px)); height: calc(100dvh - 24px); margin: 12px 12px 12px auto; }
+.dialog-wide { width: min(980px, calc(100vw - 24px)); }
+.dialog-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 24px; border: 0; border-radius: 16px; background: var(--ink); }
 .dialog-side[open] { animation-name: dialog-side; }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
 @keyframes dialog-side { from { opacity: 0; transform: translateX(60px); } }

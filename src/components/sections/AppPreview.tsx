@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { appScreens, heroProducts as products, roomPhoto, type ScreenId } from "@/data/previews";
 import { appDemos, money } from "@/data/siteData";
-import CtaAction from "../CtaAction";
+import DemoActions from "../DemoActions";
 
 const STAGES = ["Order confirmed", "Packed", "Out for delivery", "Delivered"];
 const ADDRESSES = [{ name: "Home", text: "18 Alder Street" }, { name: "Studio", text: "Unit 4, Mill Yard" }];
@@ -53,7 +53,7 @@ export default function AppPreview() {
         ))}
         {!total && <p className="ph-empty">Your cart is empty. Add something from the home feed.</p>}
         <h5>Deliver to</h5>
-        {ADDRESSES.map((a, i) => <button key={a.name} type="button" className="ph-option" aria-pressed={address === i} onClick={() => setAddress(i)}><b>{a.name}</b><span>{a.text}</span></button>)}
+        {ADDRESSES.map((a, i) => <button key={a.name} type="button" className="ph-option" aria-pressed={address === i} onClick={() => setAddress(i)}><b>{a.name}</b>{" "}<span>{a.text}</span></button>)}
         <button type="button" className="mini-btn" disabled={!total} onClick={() => go("checkout")}>Checkout, {money(total)}</button>
       </>
     ),
@@ -92,7 +92,7 @@ export default function AppPreview() {
     <div className="apps">
       <div className="apps-list">
         <div className="ph-seg apps-os" role="group" aria-label="Platform">{(["iOS", "Android"] as const).map((o) => <button key={o} type="button" aria-pressed={os === o} onClick={() => setOs(o)}>{o}</button>)}</div>
-        {appScreens.map((s) => <button key={s.id} type="button" className="apps-item" aria-pressed={screen === s.id} onClick={() => go(s.id)}><b>{s.name}</b><span>{s.text}</span></button>)}
+        {appScreens.map((s) => <button key={s.id} type="button" className="apps-item" aria-pressed={screen === s.id} onClick={() => go(s.id)}><b>{s.name}</b>{" "}<span>{s.text}</span></button>)}
       </div>
       <div className={`phone phone-${os.toLowerCase()}`} role="region" aria-label={`${os} app preview, sample data`}>
         <div className="phone-status" aria-hidden="true"><span>9:41</span><i /><span>5G</span></div>
@@ -106,10 +106,9 @@ export default function AppPreview() {
         <h3>5+ native Android & iOS apps, <span className="dim">one shared backend.</span></h3>
         <p className="dim">Orders, stock and customers stay in step with the web store and dashboards. We rebrand the apps and prepare them for both stores.</p>
         <div className="hero-ctas">
-          <CtaAction action={{ type: "access", title: "Request an app demo", topic: `Android APK or iOS TestFlight build (viewing ${os})` }}>Request APK / TestFlight Demo</CtaAction>
+          <DemoActions demo={appDemos} name="the mobile app" label="Request APK / TestFlight Demo" prefill={{ path: "suite", modules: ["web", "android", "ios", "admin", "payments"], request: `Android APK or iOS TestFlight demo (viewing ${os})` }} />
           {appDemos.apkUrl && <a className="text-link" href={appDemos.apkUrl}>Download APK</a>}
           {appDemos.testflightUrl && <a className="text-link" href={appDemos.testflightUrl} target="_blank" rel="noopener noreferrer">Open TestFlight</a>}
-          {appDemos.videoUrl && <a className="text-link" href={appDemos.videoUrl} target="_blank" rel="noopener noreferrer">Watch video</a>}
         </div>
       </div>
     </div>

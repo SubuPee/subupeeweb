@@ -5,6 +5,7 @@ import type { LeadInput } from "./leadSchema"; // types only, so zod stays out o
 export type SiteAction =
   | { type: "booking" }
   | { type: "blueprint" }
+  | { type: "video"; url: string; title: string }
   | { type: "access"; topic: string; title: string; kicker?: string; done?: string }
   | { type: "prefill"; prefill: Prefill };
 

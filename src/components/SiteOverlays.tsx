@@ -38,6 +38,16 @@ export default function SiteOverlays() {
       <Dialog open={action?.type === "blueprint"} onClose={close("blueprint")} label="Get the 2026 E-Commerce & App Blueprint">
         <BlueprintModal />
       </Dialog>
+      <Dialog open={action?.type === "video"} onClose={close("video")} label={action?.type === "video" ? `Video walkthrough of ${action.title}` : "Video walkthrough"} wide>
+        {action?.type === "video" && (
+          <>
+            <p className="kicker">Video walkthrough</p>
+            <h2 className="dialog-title">{action.title}</h2>
+            {/* Loom only plays inside another page from its /embed/ address. */}
+            <iframe className="dialog-video" src={action.url.replace("loom.com/share/", "loom.com/embed/")} title={`Video walkthrough of ${action.title}`} allow="fullscreen; autoplay" allowFullScreen />
+          </>
+        )}
+      </Dialog>
       <WhatsAppButton />
       <Toast />
     </>

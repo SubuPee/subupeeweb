@@ -25,22 +25,25 @@ export function CtaCopy({ children, sub }: { children: string; sub?: string }) {
   return (
     <span className="cta-copy">
       <span className="cta-label">{children}</span>
-      {sub && <small>{sub}</small>}
+      {sub && <>{" "}<small>{sub}</small></>}
     </span>
   );
 }
+
+/** The inverted copy of the label shown on hover. CSS draws its text from the attributes, so the page's HTML holds the label once. */
+export const CtaReveal = ({ label, sub }: { label: string; sub?: string }) => <span className="cta-reveal" aria-hidden="true" data-label={label} data-sub={sub} />;
 
 /**
  * Pill button. On hover the arrow disc grows to fill the whole pill (a clipped,
  * colour-inverted copy of the label) and the arrow slides out and back in.
  */
-export function CtaButton({ href, children, sub, tone = "blue", small }: {
-  href: string; children: string; sub?: string; tone?: "blue" | "white" | "dark" | "graphite"; small?: boolean;
+export function CtaButton({ href, children, sub, tone = "blue", small, newTab }: {
+  href: string; children: string; sub?: string; tone?: "blue" | "white" | "dark" | "graphite"; small?: boolean; newTab?: boolean;
 }) {
   return (
-    <Link href={href} className={`cta cta-${tone} ${small ? "cta-sm" : ""}`}>
+    <Link href={href} className={`cta cta-${tone} ${small ? "cta-sm" : ""}`} {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}>
       <CtaCopy sub={sub}>{children}</CtaCopy>
-      <span className="cta-reveal" aria-hidden="true"><CtaCopy sub={sub}>{children}</CtaCopy></span>
+      <CtaReveal label={children} sub={sub} />
       <span className="cta-chip" aria-hidden="true"><Arrow /></span>
     </Link>
   );

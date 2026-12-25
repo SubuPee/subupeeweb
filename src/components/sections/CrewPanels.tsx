@@ -15,7 +15,7 @@ export default function CrewPanels() {
     <ul className="crew" data-grid>
       {team.map((m, i) => (
         <li key={m.role} className={`crew-panel ${active === i ? "is-on" : ""}`} onPointerMove={(e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) setActive(i); }}>
-          <Image src={m.photo || m.image} alt={m.photo && m.name ? `Portrait of ${m.name}` : m.alt} fill sizes="(max-width: 1000px) 92vw, 560px" />
+          <Image src={m.photo || m.image} alt={m.photo && m.name ? `Portrait of ${m.name}` : m.alt} fill sizes="(max-width: 1000px) 92vw, 560px" unoptimized={/^https?:/.test(m.photo)} />
           <span className="crew-dots" aria-hidden="true" />
           <span className="crew-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
           <div className="crew-copy">
@@ -25,8 +25,8 @@ export default function CrewPanels() {
               <p>{m.focus}</p>
               {(m.linkedin || m.github) && (
                 <p className="crew-links">
-                  {m.linkedin && <a className="text-link" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
-                  {m.github && <a className="text-link" href={m.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+                  {m.linkedin && <a className="text-link" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span className="sr"> profile of {m.name || m.role} (opens a new tab)</span></a>}
+                  {m.github && <a className="text-link" href={m.github} target="_blank" rel="noopener noreferrer">GitHub<span className="sr"> profile of {m.name || m.role} (opens a new tab)</span></a>}
                 </p>
               )}
             </div>

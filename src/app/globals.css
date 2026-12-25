@@ -95,10 +95,12 @@ h1, h2, h3 { font: inherit; }
 .cta-copy { display: grid; text-align: left; line-height: 1.2; }
 .cta-copy small { font-size: 11px; font-weight: 500; opacity: 0.72; }
 .cta-reveal {
-  position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; padding-left: 22px; background: var(--chip-bg); color: var(--chip-fg);
+  position: absolute; inset: 0; z-index: 1; display: grid; align-content: center; justify-items: start; padding-left: 22px; text-align: left; line-height: 1.2; background: var(--chip-bg); color: var(--chip-fg);
   clip-path: inset(var(--pad) var(--pad) var(--pad) calc(100% - var(--pad) - var(--disc)) round calc(var(--disc) / 2));
   transition: clip-path 0.42s var(--ease-button);
 }
+.cta-reveal::before { content: attr(data-label); }
+.cta-reveal[data-sub]::after { content: attr(data-sub); font-size: 11px; font-weight: 500; opacity: 0.72; }
 .cta-chip { position: relative; z-index: 2; display: grid; place-items: center; flex: none; width: var(--disc); height: var(--disc); border-radius: 50%; background: var(--chip-bg); color: var(--chip-fg); transition: color 0.3s var(--ease-out); }
 .cta-blue { --bg: var(--accent); --fg: #fff; --chip-bg: #fff; --chip-fg: var(--accent); }
 .cta-white { --bg: #fff; --fg: var(--ink); --chip-bg: var(--ink); --chip-fg: #fff; box-shadow: inset 0 0 0 1px rgb(17 17 17 / 0.08); }

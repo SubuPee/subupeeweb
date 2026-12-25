@@ -39,7 +39,7 @@ export default function BlueprintModal() {
         <p className="kicker">Blueprint</p>
         <h2 className="dialog-title">Your download <span className="dim">has started.</span></h2>
         <p className="dim dialog-lead">Nothing happening? Use the link below.</p>
-        <a className="wiz-pdf" href={url} download><b>2026 E-Commerce & App Blueprint</b><span>Download PDF</span></a>
+        <a className="wiz-pdf" href={url} download><b>2026 E-Commerce & App Blueprint</b>{" "}<span>Download PDF</span></a>
         <div className="bp-next"><CtaAction action={{ type: "booking" }}>Book a 15-Min Live Walkthrough</CtaAction></div>
       </div>
     );

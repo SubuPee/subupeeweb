@@ -43,7 +43,7 @@ export default function EcommerceSuite({ phoneTest }: { phoneTest: ReactNode }) 
         <div className="tabs" role="tablist" aria-label="Commerce engine" onKeyDown={keys}>
           {TABS.map((t, i) => (
             <button key={t.id} ref={(el) => { refs.current[i] = el; }} type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={tab === i} tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}>
-              <span>{t.count}</span>{t.label}
+              <span>{t.count}</span>{" "}{t.label}
             </button>
           ))}
         </div>
