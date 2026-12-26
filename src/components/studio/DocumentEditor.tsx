@@ -108,8 +108,13 @@ export default function DocumentEditor({ id, kind, saved, settings }: { id: stri
             <button type="button" className="st-btn" disabled={busy} onClick={() => { const w = window.open("", "_blank"); go(async () => { if (!dirty || await save()) { if (w) w.location.href = pdf.current!.href; } else w?.close(); }); }}>See the PDF</button>
             <a ref={pdf} href={`/studio/documents/${id}/pdf`} hidden>PDF</a>
           </div>
-          {left.length ? <div className="st-tile st-todo"><h2>Before it gets a number</h2><ul>{left.map((x) => <li key={x}>{x}</li>)}</ul></div>
-            : <div className="st-tile"><h2>Ready</h2><p className="dim">It gets the next number and today’s date. After that it cannot be changed.</p><Sure main label={`Give it a number`} ask="Lock it now?" disabled={busy} onYes={finish} /></div>}
+          <div className={left.length ? "st-tile st-todo" : "st-tile"}><h2>Email to client</h2>
+            {left.length ? (
+              <><p>You can send this {kind} once it has a number. First fill in:</p><ul>{left.map((x) => <li key={x}>{x}</li>)}</ul>{left.some((x) => x.includes("in Settings")) && <a className="st-link" href="/studio/settings">Open Settings</a>}</>
+            ) : (
+              <><p className="dim">Give it a number, and the send button shows up here. It gets the next number and today’s date, and cannot be changed after that.</p><Sure main label="Give it a number" ask="Lock it now?" disabled={busy} onYes={finish} /></>
+            )}
+          </div>
           {errors.length > 0 && <ul className="field-error st-errors" role="alert">{errors.map((x) => <li key={x}>{x}</li>)}</ul>}
           <Sure label="Delete draft" ask="Delete for good?" disabled={busy} onYes={() => { setStored(now); go(() => removeDraft(id, kind)); }} />
         </div>
