@@ -14,7 +14,7 @@ const ICONS = [
   "M38 26L14 50l24 24 M62 26l24 24-24 24 M57 18L43 82", // brackets: build
   "M50 8c15 12 20 32 15 54H35C30 40 35 20 50 8z M35 62L22 76l15 2 M65 62l13 14-15 2 M44 80v12 M56 80v12 M50 30a6 6 0 1 0 .01 0", // a rocket: launch
 ];
-const COUNT = 1500;
+const COUNT = 2000;
 
 function sample(path: string, size: number): Float32Array {
   const c = document.createElement("canvas");
@@ -85,7 +85,8 @@ export default function ProcessDial() {
         shown = activeRef.current;
       }
       const t = now / 1000;
-      const s = Math.min(w, h) * 0.78, ox = (w - s) / 2, oy = (h - s) / 2;
+      // Kept to the right, so the icon grows away from the text.
+      const s = Math.min(w, h) * 0.96, ox = w - s, oy = (h - s) / 2;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = color;
@@ -97,7 +98,7 @@ export default function ProcessDial() {
         pos[ix] += vel[ix]; pos[iy] += vel[iy];
         if (reduce) { pos[ix] = target[ix]; pos[iy] = target[iy]; }
         ctx.globalAlpha = 0.55 + (i % 5) * 0.09;
-        ctx.fillRect(ox + pos[ix] * s, oy + pos[iy] * s, 1.8, 1.8);
+        ctx.fillRect(ox + pos[ix] * s, oy + pos[iy] * s, 2, 2);
       }
       raf = visible && !reduce ? requestAnimationFrame(frame) : 0;
     };

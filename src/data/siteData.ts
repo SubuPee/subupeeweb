@@ -296,7 +296,8 @@ export const steps = [
 export const band = ["Design", "Build", "Connect", "Secure"];
 
 /* ---------- Selected work ----------
- * image / screenshots  stock photos stand in for covers until real screenshots are ready.
+ * liveUrl              paste the public https:// address; the case study's button then opens it ("Open Live Demo").
+ * image / screenshots  the stores use real screens; stock photos stand in for the other covers.
  *                      Put files in /public/work and list them in `screenshots`.
  * outcome              counted from the delivered code. When a client shares a business
  *                      result (revenue, conversion, time saved), replace it with that.     */
@@ -306,6 +307,60 @@ export type Project = {
   similar: { path: PathId; template?: TemplateId };
 };
 export const projects: Project[] = [
+  {
+    name: "Bloom", kind: "Multi-category store", image: "/work/bloom-home.jpg", alt: "Bloom home page with a camper van under hot-air balloons", liveUrl: "https://bloom-main-three.vercel.app",
+    screenshots: [{ src: "/work/bloom-home.jpg", alt: "Bloom home page with a camper van under hot-air balloons" }, { src: "/work/bloom-category.jpg", alt: "Bloom Home & Living category page with filters and product cards" }],
+    problem: "A store that sells fashion, home, beauty and electronics has to keep very different products easy to browse.",
+    built: "A Next.js storefront on a shared commerce API, from product filters and comparison through to checkout, order tracking and returns.",
+    outcome: [{ value: "45", label: "storefront screens" }, { value: "4", label: "shops on one shared API" }],
+    features: ["Filters, search and product compare", "Coupons and reward points", "Checkout with GST and cash on delivery", "Order tracking, exchanges and returns", "Accounts with one-time codes"],
+    stack: ["Next.js", "React", "Node.js", "Express", "Prisma"], similar: { path: "suite", template: "electronics" },
+  },
+  {
+    name: "Bloom Handcrafted", kind: "Artisan clothing and home store", image: "/work/bloom-handcrafted-home.jpg", alt: "Bloom Handcrafted home page with the words Made slowly around a tree-lined path", liveUrl: "https://bloomecom-nine.vercel.app",
+    screenshots: [{ src: "/work/bloom-handcrafted-home.jpg", alt: "Bloom Handcrafted home page with the words Made slowly around a tree-lined path" }, { src: "/work/bloom-handcrafted-story.jpg", alt: "Bloom Handcrafted story section reading Every thread carries a story" }],
+    problem: "Handmade goods need room for the story behind them, without slowing down the purchase.",
+    built: "An editorial storefront organised by craft, with a journal and member tiers. Staff edit its pages and products in a shared admin.",
+    outcome: [{ value: "22", label: "storefront screens" }, { value: "4", label: "shops on one shared API" }],
+    features: ["Collections by craft", "Journal", "Bloom Family member tiers", "Order tracking", "Homepage and menus edited in the admin"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"], similar: { path: "suite", template: "fashion" },
+  },
+  {
+    name: "Zentrix", kind: "Fashion store", image: "/work/zentrix-home.jpg", alt: "Zentrix new arrivals with four product cards", liveUrl: "https://zentrix-six-umber.vercel.app",
+    screenshots: [{ src: "/work/zentrix-home.jpg", alt: "Zentrix new arrivals with four product cards" }, { src: "/work/zentrix-product.jpg", alt: "Zentrix product page for an oversized knit with colour and size choices" }],
+    problem: "Shoppers want to narrow down a fashion range and check delivery before they commit.",
+    built: "A TanStack Start storefront with quick filters, product comparison and a delivery check on the product page.",
+    outcome: [{ value: "17", label: "storefront screens" }, { value: "4", label: "shops on one shared API" }],
+    features: ["Filters by type, brand and price", "Product compare and saved items", "Delivery check by PIN code", "Checkout and order tracking", "Store pages and issue reports"],
+    stack: ["React", "TanStack Start", "TanStack Query", "TypeScript", "Tailwind CSS"], similar: { path: "suite", template: "fashion" },
+  },
+  {
+    name: "Bloom Fashion", kind: "Fashion, beauty and home storefront", image: "/work/bloom-fashion-home.jpg", alt: "Bloom Fashion home page with a model in a red floral dress", liveUrl: "https://bloom-fashion-six.vercel.app",
+    screenshots: [{ src: "/work/bloom-fashion-home.jpg", alt: "Bloom Fashion home page with a model in a red floral dress" }, { src: "/work/bloom-fashion-product.jpg", alt: "Bloom Fashion product page for a belted midi dress" }],
+    problem: "A wide catalogue needs a strong first impression and a quick way into each department.",
+    built: "A motion-led Next.js storefront design with department menus, brand pages and a full bag-to-order path, running on sample data.",
+    outcome: [{ value: "20", label: "storefront screens" }, { value: "1", label: "path from bag to order" }],
+    features: ["Department and brand pages", "Size and quantity selection", "Bag, coupons and checkout", "Delivery check by PIN code", "Account, orders and wishlist"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redux Toolkit", "GSAP"], similar: { path: "suite", template: "fashion" },
+  },
+  {
+    name: "Bloom Wellness", kind: "Supplement storefront", image: "/work/bloom-wellness-home.jpg", alt: "Bloom Wellness home page with a person meditating at sunset", liveUrl: "https://bloom-wellness-eight.vercel.app",
+    screenshots: [{ src: "/work/bloom-wellness-home.jpg", alt: "Bloom Wellness home page with a person meditating at sunset" }],
+    problem: "Supplements are often bought again every month, so a one-off purchase page is not enough.",
+    built: "A compact Next.js storefront template with a choice between subscribing and buying once, running on sample data.",
+    outcome: [{ value: "6", label: "storefront screens" }, { value: "2", label: "ways to buy: subscribe or one-time" }],
+    features: ["Subscribe and save", "Filters by category, brand and price", "Product pages", "Cart and checkout"],
+    stack: ["Next.js", "React", "TypeScript"], similar: { path: "suite", template: "fashion" },
+  },
+  {
+    name: "BloomKart", kind: "Fashion e-commerce store", image: "/work/bloomkart-home.jpg", alt: "BloomKart home page section titled Dress Your Mood", liveUrl: "https://bloomkart-jade.vercel.app",
+    screenshots: [{ src: "/work/bloomkart-home.jpg", alt: "BloomKart home page section titled Dress Your Mood" }, { src: "/work/bloomkart-product.jpg", alt: "BloomKart product page for a floral midi dress" }],
+    problem: "Most storefront designs stop at checkout and leave returns, exchanges and refunds to email.",
+    built: "A Next.js storefront covering the full order life cycle, including the failed, pending and offline states.",
+    outcome: [{ value: "121", label: "storefront screens" }, { value: "4", label: "after-sales flows" }],
+    features: ["Category, brand and deal pages", "Step-by-step checkout", "Coupons and gift cards", "Order tracking and invoices", "Returns, exchanges, refunds and cancellations"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"], similar: { path: "suite", template: "fashion" },
+  },
   {
     name: "Nook", kind: "Hotel booking platform", image: img("1566073771259-6a8506099945"), alt: "Resort lodge with loungers beside a pool", screenshots: [], liveUrl: "",
     problem: "Guests need to compare stays by place as well as price, then book without losing their way.",
@@ -345,14 +400,6 @@ export const projects: Project[] = [
     outcome: [{ value: "3", label: "brands in one console" }, { value: "2", label: "complete visual themes" }],
     features: ["Lead and quote desks", "Price calculator", "Live fleet map", "Fleet and lead import", "Operator onboarding and compliance"],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "D3"], similar: { path: "custom" },
-  },
-  {
-    name: "Bloom", kind: "Fashion e-commerce store", image: img("1441986300917-64674bd600d8"), alt: "Clothing shop interior with warm lighting", screenshots: [], liveUrl: "",
-    problem: "Most storefront designs stop at checkout and leave returns, exchanges and refunds to email.",
-    built: "A Next.js storefront covering the full order life cycle, including the failed, pending and offline states.",
-    outcome: [{ value: "121", label: "storefront screens" }, { value: "4", label: "after-sales flows" }],
-    features: ["Category, brand and deal pages", "Step-by-step checkout", "Coupons and gift cards", "Order tracking and invoices", "Returns, exchanges, refunds and cancellations"],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"], similar: { path: "suite", template: "fashion" },
   },
   {
     name: "Hawiyah", kind: "Bilingual company website", image: img("1620641788421-7a1c342ea42e"), alt: "Abstract purple and pink light", screenshots: [], liveUrl: "",

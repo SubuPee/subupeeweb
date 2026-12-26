@@ -62,9 +62,9 @@ export default function SelectedWork() {
       <div className="wl-head">
         <div>
           <p className="kicker">Selected work</p>
-          <h2 className="title" data-split>Ten products. <span className="dim">Open any of them.</span></h2>
+          <h2 className="title" data-split>{`${projects.length} products. `}<span className="dim">Open any of them.</span></h2>
         </div>
-        <p className="head-text dim" data-reveal>Booking platforms, travel systems, dashboards and commerce. Each case study covers the problem, the build and what shipped. Photos are illustrative.</p>
+        <p className="head-text dim" data-reveal>Booking platforms, travel systems, dashboards and commerce. Each case study covers the problem, the build and what shipped. Store screens show sample products; other photos are illustrative.</p>
       </div>
 
       <ul ref={list} className={`wl-list ${active >= 0 ? "has-active" : ""}`} onPointerLeave={() => setActive(-1)}>
