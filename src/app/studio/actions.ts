@@ -7,10 +7,11 @@ import { z } from "zod";
 import { finishSignIn, requireUser, signOut, startSignIn } from "@/lib/studio/auth";
 import { mailReady } from "@/lib/mailer";
 import * as docs from "@/lib/studio/documents";
+import { emailDocument } from "@/lib/studio/documentEmail";
 import * as enquiries from "@/lib/studio/enquiries";
 import { docSchema, settingsSchema, type DocData, type Settings } from "@/lib/studio/gst";
 import { NEXT, PARTS, STATUSES, type DocStatus, type EnquiryStatus, type Part } from "@/lib/studio/labels";
-import { nextInvoice, saveSettings, skipToInvoice } from "@/lib/studio/settings";
+import { getSettings, nextInvoice, saveSettings, skipToInvoice } from "@/lib/studio/settings";
 
 /** Anyone can call these addresses directly, so each one checks who is asking and what was sent. */
 const uuid = z.uuid();
@@ -82,6 +83,21 @@ export async function setDocumentStatus(id: string, kind: "quote" | "invoice", s
   const k = z.enum(["quote", "invoice"]).parse(kind);
   await docs.setStatus(uuid.parse(id), k, z.enum(["cancelled", ...NEXT[k]]).parse(status));
   refresh();
+}
+/** Sent only when asked to, to one address, with the PDF attached. */
+export async function sendDocument(id: string, to: string, message: string): Promise<{ ok: boolean; note: string }> {
+  await requireUser();
+  const email = z.email().max(200).safeParse(String(to).trim()), said = z.string().max(3000).safeParse(message);
+  if (!email.success) return { ok: false, note: "Enter one valid email address." };
+  if (!said.success) return { ok: false, note: "Keep the message under 3,000 characters." };
+  if (!mailReady) return { ok: false, note: "Email is not set up on the server, so nothing was sent." };
+  const d = await docs.getDocument(uuid.parse(id));
+  if (!d?.number || d.status === "cancelled") return { ok: false, note: "Only a quote or invoice with a number can be sent, and not a cancelled one." };
+  try { await emailDocument(d, await getSettings(), email.data, said.data.replace(/\u0000/g, "").replace(/\r\n/g, "\n").trim()); }
+  catch (e) { console.error("[studio] A document could not be emailed:", (e as Error).message); return { ok: false, note: `The email to ${email.data} did not go out. Please try again.` }; }
+  await docs.markMailed(id, email.data).catch(() => console.error("[studio] The email went out, but its date was not saved."));
+  refresh();
+  return { ok: true, note: `Sent to ${email.data}.` };
 }
 export async function removeDraft(id: string, kind: "quote" | "invoice") {
   await requireUser();

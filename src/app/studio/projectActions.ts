@@ -16,8 +16,8 @@ const address = z.email().max(200).transform((s) => s.toLowerCase());
 export type Done = { ok: boolean; note?: string };
 
 /** Sends one email per person, so nobody sees the others' addresses. Says who was missed. */
-async function sendAll(id: string, send: (email: string, project: string) => Promise<unknown>): Promise<string> {
-  if (!portalOn) return "No email was sent, because the portal is switched off.";
+async function sendAll(id: string, send: (email: string, project: string) => Promise<unknown>, needsPortal = true): Promise<string> {
+  if (needsPortal && !portalOn) return "No email was sent, because the portal is switched off.";
   const { name, people } = await projects.mailList(id);
   if (!people.length) return "No email was sent, because no one is on this project yet.";
   const sent = await Promise.allSettled(people.map((p) => send(p.email, name)));
@@ -96,7 +96,7 @@ export async function postUpdate(id: string, text: string, email: boolean): Prom
   const v = words(5000).safeParse(text), project = uuid.parse(id);
   if (!v.success || !v.data) return { ok: false, note: "Write something first, up to 5,000 characters." };
   await projects.addPost(project, v.data);
-  const note = email === true ? await sendAll(project, (to, name) => update(to, project, name, v.data)) : "";
+  const note = email === true ? await sendAll(project, (to, name) => update(to, project, name, v.data), false) : "";
   refresh();
   return { ok: true, note: `Posted. ${note}`.trim() };
 }

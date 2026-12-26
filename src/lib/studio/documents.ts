@@ -8,8 +8,8 @@ import { getSettings } from "./settings";
 
 /** `seller` is copied in when the number is given, so later changes in Settings never alter an old invoice. */
 type Saved = DocData & { seller?: Settings };
-export type Doc = { id: string; kind: Kind; number: string | null; status: DocStatus; data: Saved; issued_on: string | null; due_on: string | null; enquiry_id: string | null; quote_id: string | null; project_id: string | null; updated_at: Date };
-const COLUMNS = "id, kind, number, status, data, issued_on::text, due_on::text, enquiry_id, quote_id, project_id, updated_at";
+export type Doc = { id: string; kind: Kind; number: string | null; status: DocStatus; data: Saved; issued_on: string | null; due_on: string | null; enquiry_id: string | null; quote_id: string | null; project_id: string | null; mailed_to: string; mailed_at: Date | null; updated_at: Date };
+const COLUMNS = "id, kind, number, status, data, issued_on::text, due_on::text, enquiry_id, quote_id, project_id, mailed_to, mailed_at, updated_at";
 
 export async function listDocuments(kind: Kind) {
   await requireUser();
@@ -63,6 +63,11 @@ export async function issue(id: string): Promise<{ number: string } | { problems
 export async function setStatus(id: string, kind: Kind, status: DocStatus) {
   await requireUser();
   await query("update documents set status = $3, updated_at = now() where id = $1 and kind = $2 and status not in ('draft', 'cancelled')", [id, kind, status]);
+}
+
+export async function markMailed(id: string, to: string) {
+  await requireUser();
+  await query("update documents set mailed_to = $2, mailed_at = now() where id = $1", [id, to]);
 }
 
 /** A fresh draft with the same contents, to correct or repeat a numbered one. */

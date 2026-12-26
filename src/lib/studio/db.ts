@@ -56,6 +56,8 @@ create table if not exists portal_sessions (id text primary key, email text not 
 alter table projects add column if not exists closed_at timestamptz;
 alter table documents add column if not exists project_id uuid references projects (id) on delete set null;
 alter table documents add column if not exists shared boolean not null default false;
+alter table documents add column if not exists mailed_to text not null default '';
+alter table documents add column if not exists mailed_at timestamptz;
 `;
 
 type State = { pool?: Pool; ready?: Promise<void> };

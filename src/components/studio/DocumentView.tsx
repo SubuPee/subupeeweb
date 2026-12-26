@@ -6,11 +6,12 @@ import { copyDocument, makeInvoice, setDocumentStatus } from "@/app/studio/actio
 import { amount, niceDate, quantity, totals, type DocData, type Kind } from "@/lib/studio/gst";
 import { DOC_STATUSES, NEXT, PARTS, type DocStatus, type Part } from "@/lib/studio/labels";
 import { newProject } from "@/app/studio/projectActions";
+import SendDocument from "./SendDocument";
 import Sure from "./Sure";
 import Totals from "./Totals";
 
 /** A numbered quote or invoice. Its contents are final; only the status moves. */
-export default function DocumentView({ id, kind, number, status, data, issued, due, home, quote, project }: { id: string; kind: Kind; number: string; status: DocStatus; data: DocData; issued: string; due: string; home: string; quote: string | null; project: string | null }) {
+export default function DocumentView({ id, kind, number, status, data, issued, due, home, quote, project, sent }: { id: string; kind: Kind; number: string; status: DocStatus; data: DocData; issued: string; due: string; home: string; quote: string | null; project: string | null; sent: string }) {
   const [busy, go] = useTransition(), [part, setPart] = useState<Part>("kickoff"), t = totals(data, home), off = status === "cancelled";
   return (
     <>
@@ -23,6 +24,7 @@ export default function DocumentView({ id, kind, number, status, data, issued, d
         </div>
         <div className="st-side">
           <div className="st-actions"><a className="st-btn is-main" href={`/studio/documents/${id}/pdf`} target="_blank">Open the PDF</a><button type="button" className="st-btn" disabled={busy} onClick={() => go(() => copyDocument(id))}>Make a copy</button></div>
+          {!off && <SendDocument id={id} kind={kind} email={data.client.email} sent={sent} />}
           {!off && (
             <div className="st-tile"><h2>Status</h2>
               <div className="st-pick" role="group" aria-label="Status">{NEXT[kind].map((k) => <button key={k} type="button" aria-pressed={k === status} disabled={busy} onClick={() => go(() => setDocumentStatus(id, kind, k))}>{DOC_STATUSES[k]}</button>)}</div>

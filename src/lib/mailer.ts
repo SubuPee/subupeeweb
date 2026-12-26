@@ -2,7 +2,7 @@ import "server-only";
 import nodemailer from "nodemailer";
 import { site } from "@/data/siteData";
 
-export type Mail = { to: string; replyTo: string; subject: string; text: string; html?: string; icalEvent?: { method: string; filename: string; content: string } };
+export type Mail = { to: string; replyTo: string; subject: string; text: string; html?: string; icalEvent?: { method: string; filename: string; content: string }; attachments?: { filename: string; content: Buffer; contentType: string }[] };
 
 const user = process.env.SMTP_USER || "subupee@gmail.com";
 // Google shows app passwords in groups of four; the spaces are not part of them.

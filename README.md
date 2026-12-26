@@ -41,6 +41,7 @@ npm run generate:video       # rebuild the 30-second promo in company-kit/video 
 - Only addresses in `STUDIO_EMAILS` get a code. Without it, only `LEADS_TO_EMAIL`. Removing one ends its sessions once the change is deployed.
 - An invoice gets its number once and is then locked. To fix a mistake, cancel it and make a copy. If a client already has it, ask your accountant whether you need a credit note; the studio does not make those.
 - Enquiries are deleted after the months in `retention` (`siteData.ts`), which the Privacy Policy also prints. Won ones, quotes and invoices stay. Emails in Gmail are not touched.
+- A numbered quote or invoice has an "Email to client" box: it sends the PDF, after asking once more, and remembers the last time.
 - If the database is down, forms still email you. If email is down, the studio marks the enquiry "Not emailed".
 
 On your own computer, run `npm run studio:db` in one terminal, put the address it prints in `.env.local` as `DATABASE_URL`, then run `npm run dev`.
@@ -50,7 +51,7 @@ On your own computer, run `npm run studio:db` in one terminal, put the address i
 `/portal` is where clients follow their project. It is switched off, and shows "page not found", until `PORTAL_ENABLED=true` is set in Vercel and the site is deployed again. The same switch shows the portal parts of the Privacy Policy and Terms, so change the date in `src/data/legal.ts` that day. First have a lawyer read them, and move to a Vercel plan that allows business use.
 
 - You run it from **Projects** in the studio: steps, updates, people, and which quotes and invoices are shared.
-- A person can sign in as soon as you add their email, and loses access as soon as you remove it. No email goes to a client unless you choose it.
+- A person can sign in as soon as you add their email, and loses access as soon as you remove it. No email goes to a client unless you choose it. With the portal off, updates still go out by email, without a link.
 - Clients have their own tables and cookies (`portal_`), apart from the studio's. Every page, action and PDF goes through `access()` in `src/lib/portal/projects.ts`. Keep it that way.
 - Files are in a private Vercel Blob store and have no public address. The browser sends a file with a signed link for that one file; the server then checks its size and how it really begins, and only then shows it. Downloads go through our own route and the same `access()` check. Allowed types and limits: `src/lib/studio/fileTypes.ts`. To try it here: `npm run studio:files`.
 - Files are not scanned for viruses.

@@ -10,6 +10,8 @@ const W = 595.28, H = 841.89, M = 42, INNER = W - M * 2, END = H - 62;
 let fonts: Promise<Buffer[]> | undefined;
 const loadFonts = () => (fonts ??= Promise.all([400, 500, 600].map((w) => readFile(path.join(process.cwd(), "node_modules/@fontsource/inter/files", `inter-latin-${w}-normal.woff`)))).catch((e) => { fonts = undefined; throw e; }));
 
+export const pdfName = (d: Pick<Doc, "kind" | "number">) => `Subupee-${d.kind === "quote" ? "Quote" : "Invoice"}-${d.number?.replace(/\//g, "-") ?? "Draft"}.pdf`;
+
 /** The quote or invoice as an A4 PDF. Long ones run over several pages, with the column titles repeated. */
 export async function documentPdf(d: Doc, now: Settings): Promise<Buffer> {
   const [regular, medium, semibold] = await loadFonts();
