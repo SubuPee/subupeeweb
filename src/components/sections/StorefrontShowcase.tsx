@@ -11,32 +11,39 @@ type Template = (typeof templates)[number];
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Template names as a big list, like Selected work. The open one shows its details, and its
- * working storefront wipes in on the stage beside the list. Below 1000px the storefront sits
- * inside the open item instead (the same element, placed by CSS).
+ * A street of shopfronts. The open one is a working sample store; the others stay as narrow doors
+ * showing a slice of their photo, and widen when chosen. Below 1000px the closed doors become a
+ * row of thumbnails above the open store.
  */
 export default function StorefrontShowcase() {
   const [open, setOpen] = useState(0);
+  const t = templates[open];
   return (
-    <ol className="show">
-      {templates.map((t, i) => (
-        <li key={t.id} className={`show-item ${open === i ? "is-open" : ""}`}>
-          <h3>
-            <button type="button" aria-expanded={open === i} aria-controls={`show-${t.id}`} onClick={() => setOpen(i)}>
-              <span className="show-num">{pad(i + 1)}</span>{" "}<span className="show-name">{t.name}</span>{" "}<span className="show-for">{t.audience}</span>
+    <div className="street-wrap">
+      <ol className="street">
+        {templates.map((x, i) => (
+          <li key={x.id} className={`door ${open === i ? "is-open" : ""}`}>
+            <button type="button" className="door-face" aria-pressed={open === i} aria-label={`Show the ${x.name} store`} inert={open === i} onClick={() => setOpen(i)}>
+              <span className="door-num">{pad(i + 1)}</span>
+              <span className="door-name">{x.name}</span>
+              <span className="door-short">{x.id}</span>
             </button>
-          </h3>
-          <div id={`show-${t.id}`} className="show-fold" inert={open !== i}>
-            <div>
-              <p className="dim">{t.text}</p>
-              <ul className="tags">{t.modules.map((m) => <li key={m}>{m}</li>)}</ul>
-              <Stage t={t} />
-              <Actions t={t} />
-            </div>
-          </div>
-        </li>
-      ))}
-    </ol>
+            <div className="door-in" inert={open !== i}><Stage t={x} /></div>
+          </li>
+        ))}
+      </ol>
+      <div className="street-info" key={t.id}>
+        <h3>{t.name}</h3>
+        <div>
+          <p>{t.text}</p>
+          <p className="dim">{t.modules.join(", ")}</p>
+        </div>
+        <div>
+          <span className="street-for">{t.audience}</span>
+          <Actions t={t} />
+        </div>
+      </div>
+    </div>
   );
 }
 

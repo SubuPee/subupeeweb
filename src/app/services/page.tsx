@@ -61,11 +61,12 @@ export default function ServicesPage() {
       <section className="process-band dark">
         <Seam dark="bottom" />
         <div className="wrap">
-          <div className="head">
-            <p className="kicker">How every project runs</p>
-            <h2 className="title" data-split>Five steps. <span className="dim">The same for every service.</span></h2>
-          </div>
-          <ProcessRail items={steps} />
+          <ProcessRail items={steps}>
+            <div>
+              <p className="kicker">How every project runs</p>
+              <h2 className="title" data-split>Five steps. <span className="dim">The same for every service.</span></h2>
+            </div>
+          </ProcessRail>
           <div className="page-actions" data-reveal>
             <CtaButton href="/#process">See the process in motion</CtaButton>
           </div>

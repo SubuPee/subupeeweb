@@ -4,6 +4,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./sections.css";
 import "./pages.css";
+import "./stage.css";
 import "./conversion.css";
 import "./showcase.css";
 import "./additions.css";

@@ -16,13 +16,9 @@
 
 /* Approach */
 .card { position: relative; display: flex; flex-direction: column; padding: 28px; border-radius: var(--r); background: var(--card); transition: background-color var(--dur-base) var(--ease-out); }
-.card-service { min-height: 315px; }
-.card-service h3 { margin-top: 30px; font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -0.04em; }
 .card-art { width: 54px; margin: 26px 0 22px; fill: none; stroke: var(--accent-soft); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .card-art path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-out) 0.35s; }
 .card.is-in .card-art path { stroke-dashoffset: 0; }
-.card-service p { margin-top: auto; font-size: 15px; }
-@media (hover: hover) { .card-service:hover { background: #232323; } }
 
 .tools-title { max-width: 14em; margin-bottom: 36px; font-size: clamp(30px, 3vw, 50px); font-weight: 600; line-height: 1.05; letter-spacing: -0.05em; }
 /* Process dial (pinned) */
@@ -167,7 +163,7 @@
 .footer { position: relative; margin-top: var(--space); overflow: hidden; }
 .closing { padding-bottom: clamp(70px, 7vw, 110px); }
 .closing-title { margin-bottom: 34px; font-size: clamp(44px, 5vw, 88px); font-weight: 600; line-height: 1; letter-spacing: -0.06em; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 .footer-brand .brand { display: inline-flex; }
 .footer-brand p.dim { max-width: 300px; margin: 18px 0 14px; font-size: 14px; }
 .footer-brand .status { display: flex; }
@@ -180,6 +176,7 @@
 .footer-col a:is(:hover, :focus-visible) { color: var(--accent); }
 .footer-col a:is(:hover, :focus-visible)::after { transform: scaleX(1); transform-origin: left center; }
 .footer-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding: 22px 0; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--dim); }
+.form-note a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .to-top { display: flex; align-items: center; gap: 8px; transition: color var(--dur-fast); }
 .to-top:hover { color: var(--accent); }
 .footer-mark { display: block; width: 100%; height: 19vw; margin-top: 24px; color: var(--accent); }
@@ -204,7 +201,6 @@
 @media (max-width: 640px) {
   .hero { min-height: 100svh; padding-top: 96px; }
   .status { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .card-service { min-height: 0; }
   .pdial-steps { margin-inline: 16px; }
   .form { padding: 20px; }
   .form-row, .choices { grid-template-columns: 1fr; }

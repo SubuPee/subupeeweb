@@ -63,13 +63,24 @@ export async function deliverLead(lead: Lead, meeting: Meeting | "busy" | null):
     return true;
   }
   const results = await Promise.allSettled(jobs);
-  results.forEach((r) => { if (r.status === "rejected") console.error("[leads] Delivery failed:", r.reason instanceof Error ? r.reason.message : r.reason); });
+  results.forEach((r) => { if (r.status === "rejected") console.error("[leads] Delivery failed:", reason(r.reason)); });
   return results.some((r) => r.status === "fulfilled");
 }
 
-// At most two an hour to one address, so the form cannot be used to flood somebody's inbox or our calendar.
+/** The inbox behind an address: "a.b+x@gmail.com" and "ab@gmail.com" are the same one. */
+function inboxOf(email: string) {
+  const [name, host] = email.toLowerCase().split("@");
+  const user = name.split("+")[0];
+  return /^(gmail|googlemail)\.com$/.test(host) ? `${user.replace(/\./g, "")}@gmail.com` : `${user}@${host}`;
+}
+// At most two an hour to one inbox, so the form cannot be used to flood somebody or our calendar, and
+// sixty an hour in all, so an attack with many addresses cannot use up the mailbox's daily limit.
 const greeted = createRateLimit(2, 60 * 60_000);
-export const mayGreet = (lead: Lead) => mailReady && !lead.trap && !greeted(lead.email.toLowerCase());
+const greetedAll = createRateLimit(60, 60 * 60_000);
+export const mayGreet = (lead: Lead) => mailReady && !lead.trap && !greeted(inboxOf(lead.email)) && !greetedAll("all");
+
+/** Mail servers quote the address they refuse; personal details stay out of the logs. */
+const reason = (e: unknown) => (e instanceof Error ? e.message : String(e)).replace(/[^\s<>"']+@[^\s<>"',;:]+/g, "[address]");
 
 /**
  * Thanks the visitor by email. A booked call also gets a second email with its Google Meet link; true when
@@ -78,7 +89,7 @@ export const mayGreet = (lead: Lead) => mailReady && !lead.trap && !greeted(lead
 export async function greetVisitor(lead: Lead, meeting: Meeting | null): Promise<boolean> {
   const send = async (what: string, mail: Mail) => {
     try { await sendMail(mail); return true; }
-    catch (e) { console.error(`[leads] ${what} not sent:`, e instanceof Error ? e.message : e); return false; }
+    catch (e) { console.error(`[leads] ${what} not sent:`, reason(e)); return false; }
   };
   // Together, because the visitor is waiting.
   const [, linkSent] = await Promise.all([

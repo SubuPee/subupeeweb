@@ -16,7 +16,7 @@ export default function OpenGraphImage() {
       </div>
       <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, letterSpacing: -3 }}>Your storefront and mobile apps, live in 14 days.</div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#b9b9b9" }}>
-        <span>{site.tagline}</span><span>5-engineer team</span>
+        <span>{site.tagline}</span><span>Bengaluru, India</span>
       </div>
     </div>,
     size,

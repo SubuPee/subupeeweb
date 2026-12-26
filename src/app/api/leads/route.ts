@@ -16,7 +16,8 @@ export async function POST(request: Request) {
   if (!request.headers.get("content-type")?.startsWith("application/json")) return fail(415, "Send JSON.");
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
-  const wait = limit(ip);
+  // One home or office holds a whole IPv6 /64, so its addresses count as one visitor.
+  const wait = limit(ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip);
   if (wait) return fail(429, "Too many requests. Please try again in a few minutes.", {}, { "Retry-After": String(wait) });
 
   if (Number(request.headers.get("content-length")) > MAX_BYTES) return fail(413, "That message is too long.");

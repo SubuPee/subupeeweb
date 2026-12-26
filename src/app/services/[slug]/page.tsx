@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import FaqGroups from "@/components/FaqGroups";
 import Motion from "@/components/Motion";
 import Seam from "@/components/Seam";
-import { Arrow, CtaButton, ServiceArt } from "@/components/ui";
+import IncludedStack from "@/components/sections/IncludedStack";
+import ServiceStage from "@/components/sections/ServiceStage";
+import { Arrow, CtaButton } from "@/components/ui";
 import { projects, services } from "@/data/siteData";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,21 +45,16 @@ export default async function ServicePage({ params }: Props) {
           <Link href="/services">Services</Link><span aria-hidden="true">/</span>
           <span aria-current="page">{s.name}</span>
         </nav>
-        <div className="svc-hero-grid">
-          <div>
-            <p className="kicker">Service {pad(i + 1)}</p>
-            <h1 className="page-title" data-split>{s.title} <span className="dim">{s.sub}</span></h1>
-            <p className="page-lead dim" data-reveal>{s.intro}</p>
-            <div className="hero-ctas" data-reveal>
-              <CtaButton href="/#onboard" tone="blue" sub="Free intro call · No obligation">Start a project</CtaButton>
-              <CtaButton href="/#pricing" tone="white">See pricing</CtaButton>
-            </div>
-          </div>
-          <div className="svc-hero-art" data-card aria-hidden="true">
-            <ServiceArt i={i} className="big-art" />
-            <span className="svc-hero-num">{pad(i + 1)}</span>
+        <p className="kicker">Service {pad(i + 1)}</p>
+        <h1 className="page-title" data-split>{s.title} <span className="dim">{s.sub}</span></h1>
+        <div className="page-hero-foot svc-foot">
+          <p className="page-lead dim" data-reveal>{s.intro}</p>
+          <div className="hero-ctas" data-reveal>
+            <CtaButton href="/#onboard" tone="blue" sub="Free intro call · No obligation">Start a project</CtaButton>
+            <CtaButton href="/#pricing" tone="white">See pricing</CtaButton>
           </div>
         </div>
+        <ServiceStage key={s.slug} i={i} />
       </section>
 
       <section className="section wrap">
@@ -65,15 +62,7 @@ export default async function ServicePage({ params }: Props) {
           <p className="kicker">What’s included</p>
           <h2 className="title" data-split>Everything you need. <span className="dim">Nothing you don’t.</span></h2>
         </div>
-        <ol className="inc-grid" data-grid>
-          {s.included.map((x, j) => (
-            <li key={x.t} className="inc-card" data-tilt>
-              <span className="inc-num">{pad(j + 1)}</span>
-              <h3>{x.t}</h3>
-              <p className="dim">{x.d}</p>
-            </li>
-          ))}
-        </ol>
+        <IncludedStack service={i} items={s.included} />
       </section>
 
       <section className="deliver dark">
@@ -109,7 +98,7 @@ export default async function ServicePage({ params }: Props) {
         <section className="section wrap">
           <div className="head">
             <p className="kicker">Related work</p>
-            <h2 className="title" data-split>Built by our team. <span className="dim">For real clients.</span></h2>
+            <h2 className="title" data-split>Built by our team. <span className="dim">See what shipped.</span></h2>
           </div>
           <ul className="work-grid" data-grid>
             {work.map((p) => (

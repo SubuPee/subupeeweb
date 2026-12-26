@@ -9,12 +9,12 @@ type Channel = "Web" | "App";
 type Order = { id: number; product: number; channel: Channel };
 type State = { orders: Order[]; revenue: number; count: number; stock: number[] };
 const START: State = {
-  orders: [{ id: 1042, product: 0, channel: "App" }, { id: 1041, product: 2, channel: "Web" }, { id: 1040, product: 1, channel: "Web" }],
+  orders: [{ id: 1042, product: 0, channel: "App" }, { id: 1041, product: 2, channel: "Web" }, { id: 1040, product: 1, channel: "Web" }, { id: 1039, product: 0, channel: "Web" }],
   revenue: 8420, count: 96, stock: products.map((p) => p.stock),
 };
 function reduce(s: State, a: { product: number; channel: Channel }): State {
   return {
-    orders: [{ id: s.orders[0].id + 1, ...a }, ...s.orders].slice(0, 3),
+    orders: [{ id: s.orders[0].id + 1, ...a }, ...s.orders].slice(0, 5),
     revenue: s.revenue + products[a.product].price,
     count: s.count + 1,
     // The sample shelf refills itself, so the demo never sells out.
@@ -29,6 +29,25 @@ function Shots({ active, sizes }: { active: number; sizes: string }) {
       <Image src={p.image} alt={i === active ? p.name : ""} fill sizes={sizes} />
     </div>
   ));
+}
+
+/** Counts up to each new value instead of jumping. */
+function useCount(value: number) {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    if (from.current === value) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { from.current = value; setShown(value); return; }
+    const a = from.current, t0 = performance.now();
+    let raf = requestAnimationFrame(function step(t) {
+      const k = Math.min(1, Math.max(0, t - t0 - 500) / 700);
+      from.current = Math.round(a + (value - a) * (1 - (1 - k) ** 3));
+      setShown(from.current);
+      if (k < 1) raf = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return shown;
 }
 
 /** One sample store on three surfaces. Buying on the web shop or the phone sends the sale to the dashboard. */
@@ -56,8 +75,14 @@ export default function StackPreviewer() {
   const p = products[web];
   const app = (web + 1) % products.length;
   const last = s.orders[0];
+  const revenue = useCount(s.revenue);
   return (
     <div ref={root} className="stackp" role="group" aria-label="Interactive preview of the commerce engine, using sample data">
+      <div className="stackp-copy">
+        <h3 data-split>One sale. <span className="dim">Every screen updates.</span></h3>
+        <p className="dim" data-reveal>Buy something on the web store or in the app. The order, revenue and stock reach the dashboard straight away.</p>
+      </div>
+
       <div className="stackp-web">
         <Shots active={web} sizes="(max-width: 1000px) 60vw, 540px" />
         <div className="stackp-url"><i /><i /><i /><span>yourstore.com</span></div>
@@ -81,7 +106,7 @@ export default function StackPreviewer() {
         </div>
       </div>
 
-      <div className="stackp-dash dark">
+      <div className="stackp-dash">
         <div className="stackp-bar">
           <b>Supervision dashboard</b>
           <button type="button" className="sync" onClick={() => setRunning(!running)} aria-label={running ? "Pause the live simulation" : "Play the live simulation"}>
@@ -89,18 +114,24 @@ export default function StackPreviewer() {
           </button>
         </div>
         <dl className="stackp-kpis">
-          <div><dt>Revenue</dt><dd key={s.revenue}>{money(s.revenue)}</dd></div>
+          <div><dt>Revenue today</dt><dd>{money(revenue)}</dd></div>
           <div><dt>Orders</dt><dd key={s.count}>{s.count}</dd></div>
           <div><dt>Units left</dt><dd key={s.stock.join()}>{s.stock.reduce((a, b) => a + b, 0)}</dd></div>
         </dl>
-        <ul className="stackp-orders">
-          {s.orders.map((o) => (
-            <li key={o.id}><span className="stackp-thumb"><Image src={products[o.product].image} alt="" fill sizes="30px" /></span><b>{products[o.product].name}</b><span className={`chan chan-${o.channel.toLowerCase()}`}>{o.channel}</span><span>{money(products[o.product].price)}</span></li>
-          ))}
-        </ul>
+        <div className="stackp-belt">
+          <ul className="stackp-orders" data-turn={s.count > START.count ? s.count % 2 : undefined}>
+            {s.orders.map((o) => (
+              <li key={o.id}>
+                <span className="stackp-thumb"><Image src={products[o.product].image} alt="" fill sizes="60px" /></span>
+                <span><b>{products[o.product].name}</b><small>{o.channel === "Web" ? "Web store" : "Mobile app"}, #{o.id}</small></span>
+                <span className="stackp-sum">{money(products[o.product].price)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       {s.count > START.count && <span key={s.count} className={`fly fly-${last.channel.toLowerCase()}`} aria-hidden="true">+{money(products[last.product].price)}</span>}
-      <p className="stackp-note">Interactive preview with sample data. Try buying something.</p>
+      <p className="stackp-note">Sample data. Try buying something.</p>
     </div>
   );
 }

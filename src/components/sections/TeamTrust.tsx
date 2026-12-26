@@ -1,21 +1,17 @@
 import DotField from "../DotField";
 import { guarantees } from "@/data/siteData";
-import CrewPanels from "./CrewPanels";
-import TimezoneOverlap from "./TimezoneOverlap";
 
 export default function TeamTrust() {
   return (
-    <section id="team" className="section wrap">
+    <section id="working-with-us" className="section wrap">
       <div className="head">
-        <p className="kicker">The team</p>
-        <h2 className="title" data-split>Five engineers. <span className="dim">No one in between.</span></h2>
-        <p className="head-text dim" data-reveal>A mid-to-senior team that scopes, builds and supports your product.</p>
+        <p className="kicker">Working with us</p>
+        <h2 className="title" data-split>Talk to engineers. <span className="dim">No one in between.</span></h2>
+        <p className="head-text dim" data-reveal>The people who scope your product also build it and support it.</p>
       </div>
-      <CrewPanels />
-      <TimezoneOverlap />
       <div className="guar dark">
         <div className="guar-side">
-          <h3 data-split>The 5-engineer <span className="dim">studio guarantee.</span></h3>
+          <h3 data-split>The studio <span className="dim">guarantee.</span></h3>
           <DotField shape="mark" className="guar-mark" mode="fluid" live fit="contain" step={7} radius={2.1} introDelay={0.1} />
         </div>
         <ol className="guar-list">

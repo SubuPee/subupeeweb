@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { config } from "@/data/siteData";
 import { sendLead, toast } from "@/lib/actions";
-import { Field, Honeypot, SubmitButton, type FieldErrors } from "./LeadFields";
+import { Field, Honeypot, PrivacyLink, SubmitButton, type FieldErrors } from "./LeadFields";
 
 const TIMES = ["09:00", "11:00", "14:00", "16:00", "18:00"];
 
@@ -83,7 +83,7 @@ export default function BookingPanel({ known }: { known?: { name: string; email:
       )}
       <Honeypot />
       <SubmitButton busy={busy}>Book this time</SubmitButton>
-      <p className="form-note dim" role="status">{error ? <span className="field-error">{error}</span> : "A 15-minute video call. The details arrive by email."}</p>
+      <p className="form-note dim" role="status">{error ? <span className="field-error">{error}</span> : <>A 15-minute video call. The details arrive by email. See our <PrivacyLink />.</>}</p>
     </form>
   );
 }

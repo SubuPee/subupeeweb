@@ -1,6 +1,6 @@
 /**
  * Everything you are likely to swap lives in this file: contact details, demo links,
- * videos, screenshots, prices, team and copy. Contact details and links that differ
+ * videos, screenshots, prices and copy. Contact details and links that differ
  * per environment come from NEXT_PUBLIC_* variables (see .env.example).
  * The made-up figures inside the interactive previews live in ./previews.ts.
  */
@@ -8,20 +8,11 @@ import type { ConsoleId } from "./previews";
 
 const img = (id: string) => `https://images.unsplash.com/photo-${id}?w=1600&q=80&auto=format&fit=crop`;
 
-/* ---------- FOUNDER: PASTE YOUR DETAILS HERE ----------
- * Shown on card 01 of "Five engineers. No one in between." Leave a field empty to hide it.
- *   name      your real name. The card then shows the name first and the role under it.
- *   photo     a portrait: "/team/founder.jpg" (put the file in public/team), or a full https:// link.
- *   linkedin  full link, e.g. "https://www.linkedin.com/in/your-name"
- *   github    full link, e.g. "https://github.com/your-name"
- * The other four engineers are in `team` further down, with the same fields.
- * The studio's own LinkedIn and GitHub (footer) are in `config.profiles` just below. */
-export const founder = { name: "", photo: "", linkedin: "", github: "" };
-
 /* ---------- Contact and links ---------- */
 export const config = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://subupee.com").replace(/\/$/, ""),
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@subupee.com",
+  /** Must be an inbox that works: legal and privacy requests arrive here. hello@subupee.com has no mail server yet. */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "subupee@gmail.com",
   /** Empty: the booking window offers a "propose a time" form instead of the Calendly calendar. */
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || "",
   /** Digits only, with country code. Empty: WhatsApp links are hidden. */
@@ -55,7 +46,7 @@ export const site = {
   name: "Subupee", // the big wordmark
   legalName: "Subupee Infotech",
   tagline: "Productized e-commerce and custom engineering studio",
-  description: "Launch a white-label B2C/B2B storefront with admin dashboards and Android & iOS apps in 14 days, or hire a 5-engineer product team for custom web, mobile, API and payment builds.",
+  description: "Launch a white-label B2C/B2B storefront with admin dashboards and Android & iOS apps in 14 days, or hire our engineers for custom web, mobile, API and payment builds.",
   pdf: "/subupee-capability-summary.pdf",
 };
 
@@ -75,13 +66,20 @@ export const nav = [
   { label: "Process", href: "/#process" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
+  { label: "About", href: "/about" },
+];
+
+/** Shown in the footer and the menu. */
+export const legalNav = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Use", href: "/terms" },
 ];
 
 /* ---------- Hero ---------- */
 export const hero = {
   lead: "Launch Your Complete B2C/B2B Storefront & Mobile Apps in 14 Days",
   rest: "—Or Engineer Custom From Scratch.",
-  sub: "Deploy our battle-tested commerce engine (5+ web storefronts, 5 supervision dashboards, and native Android & iOS apps) or hire our 5-engineer team for custom web, mobile, API, and payment builds.",
+  sub: "Deploy our ready-made commerce engine (5+ web storefronts, 5 supervision dashboards, and native Android & iOS apps) or hire our engineers for custom web, mobile, API, and payment builds.",
 };
 
 /* ---------- Commerce engine ----------
@@ -122,15 +120,33 @@ export const storeReadiness = [
   { name: "Push Notifications", text: "Order updates and campaigns through Firebase (FCM) and Apple (APNs)." },
   { name: "Biometric Login", text: "Face ID, Touch ID and Android fingerprint, with a one-time code as the fallback." },
   { name: "Apple Pay / Google Pay", text: "One-tap checkout through your own payment gateway account." },
-  { name: "App Store Approval Guarantee", text: "We prepare the listing, fix anything a reviewer raises and resubmit. Apple and Google make the final decision." },
+  { name: "App Store Submission Support", text: "We prepare the listing, fix anything a reviewer raises and resubmit. Apple and Google make the final decision." },
 ];
 
-/* ---------- Global readiness ---------- */
-export const readiness = [
-  { title: "Global & regional payments", groups: [{ items: ["Stripe", "PayPal", "Adyen", "Razorpay"] }, { label: "Middle East", items: ["Tabby", "Tamara", "Telr", "PayTabs"] }] },
-  { title: "Localization & tax compliance", groups: [{ items: ["Arabic RTL layouts", "Multi-currency catalogs", "GDPR privacy controls", "Automated VAT / GST invoicing"] }] },
-  { title: "Logistics & shipping webhooks", groups: [{ items: ["Aramex", "DHL", "FedEx", "Shiprocket", "EasyPost"] }] },
-] as { title: string; groups: { label?: string; items: string[] }[] }[];
+/* ---------- Global readiness ----------
+ * What we can connect in each market, plus a made-up receipt. Tax rates are examples: check them before changing. */
+const receiptEn = { title: "Receipt", item: "Wireless headphones", shipping: "Shipping,", free: "Free", total: "Total", pay: "Ways to pay" };
+export const markets = [
+  {
+    name: "India", currency: "INR ₹", payments: ["Razorpay", "Stripe", "PayPal"], local: "GST lines on invoices, prices in rupees", shipping: ["Shiprocket", "DHL", "FedEx"],
+    receipt: { lang: "en", price: "₹4,000", tax: "₹720", total: "₹4,720", courier: "Shiprocket", taxNote: "18% GST", words: { ...receiptEn, tax: "GST 18%" } },
+  },
+  {
+    name: "Middle East", currency: "AED", payments: ["Tabby", "Tamara", "Telr", "PayTabs"], local: "Arabic right-to-left layouts, VAT lines on invoices", shipping: ["Aramex", "DHL", "FedEx"],
+    receipt: {
+      lang: "ar", price: "AED 200", tax: "AED 10", total: "AED 210", courier: "Aramex", taxNote: "5% VAT",
+      words: { title: "إيصال", item: "سماعات لاسلكية", tax: "ضريبة القيمة المضافة 5%", shipping: "الشحن،", free: "مجاني", total: "الإجمالي", pay: "طرق الدفع" },
+    },
+  },
+  {
+    name: "Europe", currency: "EUR €", payments: ["Stripe", "Adyen", "PayPal"], local: "VAT by country, cookie and consent settings", shipping: ["DHL", "FedEx"],
+    receipt: { lang: "en", price: "€50.00", tax: "€9.50", total: "€59.50", courier: "DHL", taxNote: "19% VAT", words: { ...receiptEn, tax: "VAT 19% (Germany)" } },
+  },
+  {
+    name: "United States", currency: "USD $", payments: ["Stripe", "PayPal", "Adyen"], local: "Sales tax by state, prices in dollars", shipping: ["EasyPost", "FedEx", "DHL"],
+    receipt: { lang: "en", price: "$50.00", tax: "$4.00", total: "$54.00", courier: "FedEx", taxNote: "8% sales tax", words: { ...receiptEn, tax: "Sales tax 8%" } },
+  },
+];
 
 /* ---------- Custom capabilities ---------- */
 export const capabilities = [
@@ -210,7 +226,7 @@ export const services = [
       { t: "CRM and ERP links", d: "Customer, order and stock data kept in step between your systems." },
       { t: "Custom APIs", d: "REST or GraphQL APIs designed, documented and secured for your product." },
       { t: "Webhooks and automations", d: "Events in one system trigger the right action in another, automatically." },
-      { t: "Data sync and migration", d: "Existing data moved and checked, without losing anything along the way." },
+      { t: "Data sync and migration", d: "Existing data moved across, then checked against the original." },
       { t: "Monitoring", d: "Logging and alerts, so a failing connection is spotted before users notice." },
     ],
     steps: [
@@ -237,7 +253,7 @@ export const services = [
       { t: "Checkout flows", d: "Fast, clear checkout on web and mobile, with the payment methods your customers use." },
       { t: "Subscriptions", d: "Recurring billing, trials, upgrades and cancellations handled for you." },
       { t: "Payouts and split payments", d: "Money routed to partners, vendors or drivers for marketplace products." },
-      { t: "Webhooks and reconciliation", d: "Every payment event recorded, so your orders and the gateway always agree." },
+      { t: "Webhooks and reconciliation", d: "Every payment event recorded, so orders can be matched with the gateway." },
       { t: "Refunds and invoices", d: "Refunds, receipts and invoices your team can manage without a developer." },
       { t: "Security", d: "Card details stay with the payment gateway, following its security guidelines." },
     ],
@@ -373,10 +389,10 @@ export const comparison = {
     { name: "Time to launch", cells: ["14 days", "3–6 months", "2–4 weeks, web only"] },
     { name: "Native Android & iOS apps", cells: ["Included, 5+ templates", "$15,000+ extra", "Expensive monthly plugins"] },
     { name: "B2B wholesale + B2C hybrid", cells: ["Built in", "Custom build", "Enterprise tiers only"] },
-    { name: "Source code & IP ownership", cells: ["100% yours", "Yours", "Locked to the platform"] },
+    { name: "Source code & IP ownership", cells: ["Full source code, yours to run and change", "Yours", "Locked to the platform"] },
     { name: "Ongoing platform tax", cells: ["$0, self-hosted", "$0", "$100–$2,000+/mo + % transaction fees"] },
   ],
-  note: "Apps come with the Omnichannel Suite. Agency and SaaS figures are typical ranges. Hosting and payment gateway fees apply whichever you choose.",
+  note: "Apps come with the Omnichannel Suite. Agency and SaaS figures are our own estimates of typical ranges, not any named company. The 14 days start once we have your brand assets, product data and gateway accounts. Hosting and payment gateway fees apply whichever you choose.",
 };
 
 /* ---------- Pricing ----------
@@ -393,7 +409,7 @@ export const money = (n: number, code: Currency = "USD") => {
   const c = currencies.find((x) => x.code === code)!;
   return `${c.symbol}${n.toLocaleString(c.locale)}`;
 };
-export const pricingNote = "0% GST on international software exports (LUT registered) · Milestone-based billing.";
+export const pricingNote = "Prices exclude taxes, which your written quote shows if they apply · Milestone-based billing.";
 export const pricing: { id: string; name: string; note: string; from: Record<Currency, number> | null; terms: string; badge?: string; points: string[]; cta: string; prefill: Prefill }[] = [
   {
     id: "launchpad", name: "Launchpad", note: "Ready-Made Web Suite", from: { USD: 1499, AED: 5500, GBP: 1199, EUR: 1399, INR: 125000 }, terms: "one-time",
@@ -406,7 +422,7 @@ export const pricing: { id: string; name: string; note: string; from: Record<Cur
     cta: "Start with Omnichannel", prefill: { path: "suite", modules: ["web", "android", "ios", "admin", "payments"] },
   },
   {
-    id: "pod", name: "Custom Product & 5-Dev Pod", note: "Dedicated team", from: null, terms: "or monthly retainer",
+    id: "pod", name: "Custom Product & Dev Pod", note: "Dedicated team", from: null, terms: "or monthly retainer",
     points: ["Custom UI/UX research, Figma design system & bespoke full-stack build", "Complex ERP/CRM integrations & custom marketplace workflows", "Dedicated engineers working directly with you via Slack/GitHub", "Flexible sprint-based or monthly SLA retainers"],
     cta: "Scope a custom build", prefill: { path: "custom" },
   },
@@ -433,38 +449,40 @@ export const wizard = {
   budgets: ["$1.5k–$3k", "$3k–$5k", "$5k–$10k", "$10k+"],
 };
 
-/* ---------- Guarantees and team ---------- */
+/* ---------- Guarantees ---------- */
 export const guarantees = [
   { title: "Fixed-Price Quotes", text: "One written quote for the agreed scope, before any work starts." },
-  { title: "100% IP & Source Code Ownership", text: "Code, design files and accounts are transferred to you." },
+  { title: "Full Source Code Handover", text: "Code, design files and accounts are handed to you, with no licence fee to keep using them." },
   { title: "Direct Engineer Communication", text: "Zero middlemen. You talk to the people writing the code." },
   { title: "Post-Launch Support", text: "We stay on after launch, then month to month if you want." },
 ];
 
-/**
- * TODO: add real names, photos and profile links (the founder's go in `founder` at the top). A card without a name shows the role
- * alone, and a link only appears once its URL is filled in, so nothing fake goes live.
- * `image` is a photo of the work, shown until `photo` holds a real portrait. Portraits go in
- * /public/team, e.g. photo: "/team/founder.jpg".
- */
-export const team = [
-  { role: "Founder & Product Lead", image: img("1531403009284-440f080d1e12"), alt: "Hand pinning a flow diagram to a planning board", focus: "Scope, architecture and your main point of contact", ...founder },
-  { role: "Full-Stack Engineer", image: img("1498050108023-c5249f4df085"), alt: "Laptop showing source code on a bright desk", focus: "Next.js storefronts, dashboards and data", name: "", photo: "", linkedin: "", github: "" },
-  { role: "Mobile Engineer", image: img("1551650975-87deedd944c3"), alt: "Hand holding a phone with an app dashboard open", focus: "Android and iOS apps, store releases", name: "", photo: "", linkedin: "", github: "" },
-  { role: "Backend & Integrations Engineer", image: img("1558494949-ef010cbdcc31"), alt: "Server racks with network cables and green lights", focus: "APIs, payments, ERPs and cloud", name: "", photo: "", linkedin: "", github: "" },
-  { role: "UI/UX & Frontend Engineer", image: img("1581291518857-4e27b48ff24e"), alt: "Hand sketching interface wireframes on paper", focus: "Design systems, interfaces and accessibility", name: "", photo: "", linkedin: "", github: "" },
-];
-
-/* ---------- Time zones ----------
- * Overlap windows in the client's own local time, as "HH:MM". The widget
- * works out the matching hours in Bengaluru, daylight saving included. */
-export const officeZone = { name: "Bengaluru, India", short: "IST", offset: "UTC+5:30", zone: "Asia/Kolkata" };
-export const overlaps = [
-  { region: "UAE & Middle East", short: "GST", zone: "Asia/Dubai", from: "09:30", to: "18:30", text: "Full business-day overlap", hours: "9:30 AM – 6:30 PM GST" },
-  { region: "UK & Europe", short: "GMT/CET", zone: "Europe/London", from: "09:00", to: "14:30", text: "5+ hours daily overlap", hours: "" },
-  { region: "US East & Central", short: "EST/CST", zone: "America/New_York", from: "08:00", to: "12:00", text: "4 hours daily overlap", hours: "8:00 AM – 12:00 PM EST" },
-];
-export const teamTools = ["Slack", "Linear / Jira", "GitHub", "Figma", "Loom Video Updates"];
+/* ---------- About page ----------
+ * Only facts given by the studio. Add the founding year, milestones or the founder's story when they are ready. */
+export const about = {
+  description: "Subupee Infotech is a small studio in Bengaluru that builds online stores, dashboards, mobile apps and custom software.",
+  title: "One small studio.", rest: "Based in Bengaluru, building for the world.",
+  intro: "We build online stores, dashboards, mobile apps and custom software for businesses in India, the Middle East, Europe and the US.",
+  facts: [
+    { value: String(services.length), label: "services under one roof" },
+    { value: String(projects.length), label: "projects in our portfolio" }, { value: "14", label: "days to launch a ready-made store" },
+  ],
+  story: [
+    "Growing brands usually have two choices: rent a platform they can never own, or pay for a long custom build before they sell anything.",
+    "We offer a third. Start from a commerce suite that is already designed, put your brand on it, and keep the source code. When you need something of your own, the same team builds it from scratch.",
+    "We stay small on purpose. You speak to the person writing your code, so questions get answered and nothing is lost along the way.",
+  ],
+  principles: [
+    { title: "You talk to engineers", text: "No account managers in between. You reach the people doing the work in Slack and GitHub." },
+    { title: "The price is agreed first", text: "You get one written quote for the agreed scope before any work starts." },
+    { title: "You see it as it grows", text: "Work lands in small pieces on a staging link, so you can try it and change direction early." },
+    { title: "You leave with everything", text: "Code, design files and accounts are handed to you, with no licence fee to keep using them." },
+  ],
+  offers: [
+    { title: "Launch a ready-made store", text: "A web store, admin dashboards and Android & iOS apps with your branding, on one backend.", href: "/#ecommerce-suite" },
+    { title: "Build something custom", text: "Web and mobile products, API integrations and payments, designed around how you work.", href: "/services" },
+  ],
+};
 
 /* ---------- Security ---------- */
 export const security = [
@@ -495,7 +513,7 @@ export const faqGroups = [
   {
     group: "Ownership and support",
     items: [
-      { q: "Who owns the source code?", a: "You do. At handover you receive the repository, design files and cloud accounts, with no license fee to keep using them." },
+      { q: "Who owns the source code?", a: "Work we create only for you is yours once it is paid for. A ready-made suite is built on a base we also use for other clients: you get its full source code and a permanent right to use, change and host it, with no license fee. Open-source parts keep their own licenses." },
       { q: "How long does a custom build take?", a: "It depends on the scope. Most start with a discovery call, then a written plan with dates and a fixed quote before any work begins." },
       { q: "What happens after launch?", a: "Launchpad includes 14 days of post-launch support. After that you can move to a monthly retainer for fixes, monitoring and new features, or take it from there yourself." },
       { q: "Who will I be talking to?", a: "The engineers building your product, in Slack and GitHub. There is no account manager in between." },

@@ -6,7 +6,7 @@ import { ACTION_EVENT, TOAST_EVENT, sendLead, toast, type SiteAction } from "@/l
 import BlueprintModal from "./BlueprintModal";
 import BookingPanel from "./BookingPanel";
 import Dialog from "./Dialog";
-import { Field, Honeypot, SubmitButton, type FieldErrors } from "./LeadFields";
+import { Field, Honeypot, PrivacyLink, SubmitButton, type FieldErrors } from "./LeadFields";
 import WhatsAppButton from "./WhatsAppButton";
 
 /** Booking, access and blueprint windows, the chat button and the toast. Mounted once in the layout; opened by runAction(). */
@@ -84,7 +84,7 @@ function AccessForm({ topic, title, kicker = "Demo access", done: doneText = "We
           <Field label="Company or store URL" name="company" autoComplete="organization" error={fields.company} />
           <Honeypot />
           <SubmitButton busy={busy}>Send request</SubmitButton>
-          <p className="form-note dim" role="status">{error ? <span className="field-error">{error}</span> : "We only use your details to reply."}</p>
+          <p className="form-note dim" role="status">{error ? <span className="field-error">{error}</span> : <>We only use your details to reply. See our <PrivacyLink />.</>}</p>
         </form>
       )}
     </>

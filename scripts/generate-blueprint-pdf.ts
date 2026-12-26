@@ -25,7 +25,7 @@ mark(M, 44, 24, C.white);
 text("SUBUPEE INFOTECH", M + 34, 44, { size: 10, font: "bold", color: C.white, track: 0.02 });
 text("Productized E-Commerce & Custom Engineering Studio", M + 34, 58, { size: 9.5, font: "medium", color: C.onDark });
 let y = text("The 2026 Omnichannel E-Commerce & Mobile App Blueprint", M, 436, { size: 45, font: "semibold", color: C.white, track: -0.055, lead: 0.05, width: INNER });
-y = text("How Growing Brands Launch Dynamic B2C/B2B Storefronts, Supervision Dashboards, and Native Android & iOS Apps in 14 Days\u2014With 100% Source Code Ownership", M, y + 18, { size: 13.5, color: "#d6d6d6", width: 440, lead: 0.42 });
+y = text("How Growing Brands Launch Dynamic B2C/B2B Storefronts, Supervision Dashboards, and Native Android & iOS Apps in 14 Days\u2014With Full Source Code Handover", M, y + 18, { size: 13.5, color: "#d6d6d6", width: 440, lead: 0.42 });
 rule(M, 752, INNER, "#3a3a3a");
 text(`${config.email}  |  ${host}  |  ${company.area}, ${company.city}, ${company.country}`, M, 764, { size: 9, font: "semibold", color: C.white, max: H });
 text("Serving US, UK, EU, UAE & Global Markets", M, 778, { size: 9, color: C.onDark, max: H });
@@ -34,8 +34,8 @@ text("Serving US, UK, EU, UAE & Global Markets", M, 778, { size: 9, color: C.onD
 y = heading("The problem & the solution", "Two costly routes.", "One that ships in 14 days.");
 const half = (INNER - 10) / 2;
 ([
-  ["SaaS platform lock-in", "$300\u2013$2,000+/mo", "in recurring fees", ["Rigid mobile wrappers", "Gated B2B wholesale pricing", "Zero source code ownership"]],
-  ["Traditional agency builds", "$25,000\u2013$60,000+", "before you launch", ["4\u20136 months timeline", "Disconnected teams"]],
+  ["SaaS platform lock-in", "$100\u2013$2,000+/mo", "in recurring fees", ["Rigid mobile wrappers", "Gated B2B wholesale pricing", "Zero source code ownership"]],
+  ["Traditional agency builds", "$25,000\u2013$60,000+", "before you launch", ["3\u20136 months timeline", "Disconnected teams"]],
 ] as const).forEach(([name, price, note, points], i) => {
   const x = M + i * (half + 10);
   box(x, y, half, 192, C.paper);
@@ -50,8 +50,8 @@ const half = (INNER - 10) / 2;
 y += 202;
 box(M, y, INNER, 146, C.accent);
 text("The Subupee Solution", M + 22, y + 20, { size: 11, font: "semibold", color: C.white });
-text("A battle-tested, ready-to-rebrand commerce core, deployed in 14 days.", M + 22, y + 42, { size: 24, font: "semibold", color: C.white, track: -0.05, lead: 0.14, width: INNER - 44 });
-text("Backed by our dedicated 5-engineer product team.", M + 22, y + 109, { size: 11.5, font: "medium", color: C.white, max: y + 138 });
+text("A ready-to-rebrand commerce core, deployed in 14 days.", M + 22, y + 42, { size: 24, font: "semibold", color: C.white, track: -0.05, lead: 0.14, width: INNER - 44 });
+text("Backed by our dedicated product engineers.", M + 22, y + 109, { size: 11.5, font: "medium", color: C.white, max: y + 138 });
 y += 170;
 
 type Cell = string;
@@ -73,11 +73,12 @@ function table(head: Cell[], rows: Cell[][], widths: number[], strong: number, t
   return ty;
 }
 table(["", "SaaS platform", "Traditional agency", "Subupee"], [
-  ["Cost", "$300\u2013$2,000+/mo, recurring", "$25,000\u2013$60,000+", `${from("launchpad")}, one-time`],
+  ["Cost", "$100\u2013$2,000+/mo, recurring", "$25,000\u2013$60,000+", `${from("launchpad")}, one-time`],
   ["Mobile apps", "Rigid wrappers", "Built from scratch", "Native Android & iOS"],
   ["B2B wholesale", "Gated pricing", "Custom build", "Built in"],
-  ["Source code", "Never yours", "Yours", "100% yours"],
+  ["Source code", "Never yours", "Yours", "Handed over in full"],
 ], [92, 140, 131, INNER - 363], 3, y);
+text("SaaS and agency figures are our own estimates of typical ranges, not any named company.", M, H - 62, { size: 8.5, color: C.dim, max: H - 40 });
 
 /* ---------- 3. The suite ---------- */
 y = heading("Inside the suite", "Inside the Subupee", "Ready-to-Launch Suite.");
@@ -114,7 +115,7 @@ y = heading("Inside the suite", "Inside the Subupee", "Ready-to-Launch Suite.");
 y = heading("Roadmap & investment", "The 14-Day Launch Roadmap", "& Investment Tiers.");
 const days: [string, string, number][] = [
   ["Days 1\u20132", "Discovery & Template Selection", 2], ["Days 3\u20137", "Branding, Catalog & Payment/Shipping API Wiring", 5],
-  ["Days 8\u201311", "Mobile App Builds & QA", 4], ["Days 12\u201314", "Production Launch & 100% Source Code Handover", 3],
+  ["Days 8\u201311", "Mobile App Builds & QA", 4], ["Days 12\u201314", "Production Launch & Source Code Handover", 3],
 ];
 // The bar is to scale: one tick per day. Labels sit below in equal columns.
 const unit = INNER / 14;
@@ -133,8 +134,8 @@ days.forEach(([when, what, length], i) => {
 y += 140;
 const tiers: [string, string, string, string, string][] = [
   ["Launchpad", "Web + Admin", "7\u201310 Days", from("launchpad"), "Choice of 5+ B2C/B2B storefronts + 1 Supervision Dashboard + Payment/Shipping APIs + Source Code"],
-  ["Omnichannel Suite", "Web + iOS + Android", "14 Days", from("omnichannel"), "Everything in Launchpad + Branded Native Android & iOS Apps + Full Admin Suite + App Store Launch + 100% IP Ownership"],
-  ["Custom Product & Dedicated 5-Dev Pod", "Your roadmap", "Custom / Monthly", "Custom Quote", "Bespoke UI/UX, ERP/CRM APIs, multi-vendor marketplaces, or dedicated engineering sprints"],
+  ["Omnichannel Suite", "Web + iOS + Android", "14 Days", from("omnichannel"), "Everything in Launchpad + Branded Native Android & iOS Apps + Full Admin Suite + App Store Submission + Source Code"],
+  ["Custom Product & Dedicated Dev Pod", "Your roadmap", "Custom / Monthly", "Custom Quote", "Bespoke UI/UX, ERP/CRM APIs, multi-vendor marketplaces, or dedicated engineering sprints"],
 ];
 const cols = [M + 18, M + 156, M + 236, M + 330], rowH = 78;
 ["Tier", "Timeline", "Investment", "What you get"].forEach((h, i) => text(h, cols[i], y, { size: 8.5, font: "semibold", color: C.dim, width: 100 }));
@@ -152,12 +153,12 @@ tiers.forEach(([name, scope, time, price, get], i) => {
 y += 8;
 rule(M, y, INNER);
 text("Milestone billing: 40% Kickoff \u00b7 30% Staging Demo \u00b7 30% Final Handover.", M, y + 12, { size: 10.5, font: "semibold" });
-text("0% GST on international software exports (LUT registered).", M, y + 29, { size: 9.5, color: C.dim });
+text("Prices exclude taxes. The 14 days start once we have your brand assets, product data and gateway accounts.", M, y + 29, { size: 9.5, color: C.dim });
 
 /* ---------- 5. Guarantees and next steps ---------- */
-y = heading("Guarantees & next steps", "Our 5 Ironclad Guarantees", "& Next Steps.");
+y = heading("Commitments & next steps", "Our 5 Commitments", "& Next Steps.");
 ([
-  ["100% Source Code & IP Ownership", "The repository, design files and accounts are transferred to you."],
+  ["Full Source Code Handover", "The repository, design files and accounts are handed to you, with no licence fee."],
   ["Direct Access to Lead Engineers", "You talk to the people writing the code, with no one in between."],
   ["Fixed-Price Transparency", "One written quote for the agreed scope, before any work starts."],
   ["Global Timezone Overlap", "Daily shared hours across UAE/Gulf, UK/Europe, and US East/Central."],

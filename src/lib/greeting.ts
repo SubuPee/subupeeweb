@@ -1,4 +1,4 @@
-import { company, config, downloads, faqGroups, guarantees, money, pricing, projects, site, steps, storeReadiness, team, templates, wizard, type Currency } from "@/data/siteData";
+import { company, config, downloads, faqGroups, guarantees, money, pricing, projects, site, steps, storeReadiness, templates, wizard, type Currency } from "@/data/siteData";
 import { button, C, esc, facts, LILAC, list, MID, page, readSlot, row, small, table, text, tileTitle, type Tile } from "./emailKit";
 import type { Lead } from "./leadSchema";
 import type { Mail } from "./mailer";
@@ -128,7 +128,7 @@ export function greeting(lead: Lead, meeting = false): Mail {
   const isBlueprint = lead.leadType === "blueprint_download";
 
   const custom = lead.leadType === "project" && lead.path !== "suite";
-  const cover = team.find((t) => t.role === "Mobile Engineer")!.image.replace("w=1600", "w=900");
+  const cover = "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=900&q=80&auto=format&fit=crop";
   const faqs = FAQ[custom ? "custom" : "suite"].map((q) => faqGroups.flatMap((g) => g.items).find((x) => x.q === q)!);
   const answer = (f: { q: string; a: string }) => `<div style="font-size:17px;line-height:1.35;font-weight:600;color:${C.ink};padding-bottom:6px">${esc(f.q)}</div>${small(f.a)}`;
   const pod = pricing.find((p) => p.id === "pod")!;
@@ -168,7 +168,7 @@ ${text(esc(hello), "font-size:17px;font-weight:600;color:#ffffff;padding-bottom:
     row({ bg: C.ink, html: tileTitle(pod.name, "#ffffff") + small("Need something of your own? We scope it with you and send one fixed quote, or work as your team month to month.", "#c9c9c9") + `<div style="padding:10px 0 16px">${list(pod.points, "#ffffff", "#8f9cff")}</div>${button("See custom services", link("/#services"), "#ffffff", C.ink)}` }),
     row({ bg: C.white, pad: "32px 36px 8px", html: tileTitle("How you pay") + small("In three parts, each tied to something you can see.") }),
     row(...BILLING.map(([share, when, bg]) => ({ bg, pad: "22px 36px", html: `<div style="font-size:40px;line-height:1;font-weight:600;letter-spacing:-1.8px;color:${C.ink}">${share}</div>${small(when, C.ink)}` }))),
-    row({ bg: C.white, pad: "32px 36px 8px", html: tileTitle("Recent work") }),
+    row({ bg: C.white, pad: "32px 36px 8px", html: tileTitle("Recent work") + small("Photos are illustrative.", C.dim) }),
     `<tr><td style="padding:0;font-size:0">${table(`<tr>${WORK.map((n) => projects.find((p) => p.name === n)!).map((p) => `<td class="half" width="25%" valign="top" style="background:#ffffff"><a href="${esc(link("/#work"))}" style="text-decoration:none"><img src="${esc(p.image.replace("w=1600", "w=560&h=420"))}" width="280" alt="${esc(p.alt)}" style="display:block;width:100%;height:auto;border:0;background:${C.line};font-size:13px;color:${C.dim}"><div style="padding:12px 16px 20px;font-size:14px;line-height:1.4;color:${C.dim}"><b style="font-size:16px;color:${C.ink}">${esc(p.name)}</b><br>${esc(p.kind)}<br>${esc(p.outcome[0].value)} ${esc(p.outcome[0].label)}</div></a></td>`).join("")}</tr>`)}</td></tr>`,
     row({ bg: C.white, pad: "32px 36px 8px", html: tileTitle("Questions people ask us") }),
     row({ bg: C.white, pad: "8px 36px 18px", html: answer(faqs[0]) }, { bg: C.white, pad: "8px 36px 18px", html: answer(faqs[1]) }),
@@ -177,7 +177,7 @@ ${text(esc(hello), "font-size:17px;font-weight:600;color:#ffffff;padding-bottom:
     row({ bg: C.blue, html: tileTitle(isBlueprint ? "Rather talk it through?" : "Read the 2026 blueprint while you wait", "#ffffff") + small(isBlueprint ? "Book a free 15-minute call with an engineer about your store." : "Five pages on the suite, the 14-day launch roadmap and what each tier costs.", "#e3e7ff") + `<div style="padding-top:18px">${isBlueprint ? button("Book a call", link("/#top"), "#ffffff", C.ink) : button("Download the PDF", link(downloads.blueprint.url), "#ffffff", C.ink)}</div>` }),
     row(
       { bg: C.ink, html: `${text("Have a question already?<br><b>Just reply to this email.</b>", "color:#ffffff")}${text(`Warm regards,<br><b>Team ${esc(site.legalName)}</b>`, "padding-top:14px;color:#ffffff")}` },
-      { bg: C.ink, html: `<div style="font-size:14px;line-height:1.9">${([["E-commerce suite", "/#ecommerce-suite"], ["Services", "/#services"], ["Work", "/#work"], ["Pricing", "/#pricing"], ["FAQ", "/#faq"]] as const).map(([l, h]) => `<a href="${esc(link(h))}" style="color:#ffffff;padding-right:16px;white-space:nowrap">${l}</a> `).join("")}</div><div style="padding-top:12px;font-size:13px;line-height:1.6;color:#b0b0b0">${esc(site.legalName)}, ${esc(place)}<br>${esc(why)}</div>` },
+      { bg: C.ink, html: `<div style="font-size:14px;line-height:1.9">${([["E-commerce suite", "/#ecommerce-suite"], ["Services", "/#services"], ["Work", "/#work"], ["Pricing", "/#pricing"], ["FAQ", "/#faq"]] as const).map(([l, h]) => `<a href="${esc(link(h))}" style="color:#ffffff;padding-right:16px;white-space:nowrap">${l}</a> `).join("")}</div><div style="padding-top:12px;font-size:13px;line-height:1.6;color:#b0b0b0">${esc(site.legalName)}, ${esc(place)}<br>${esc(why)} <a href="${esc(link("/privacy"))}" style="color:#ffffff">Privacy Policy</a></div>` },
     ),
   ].join("\n");
 
@@ -188,7 +188,7 @@ ${text(esc(hello), "font-size:17px;font-weight:600;color:#ffffff;padding-bottom:
       `What happens next\n${c.next.map(([t, d], i) => `${i + 1}. ${t}. ${d}`).join("\n")}`,
       c.prepare && `${c.prepare.title}\n${c.prepare.items.map((x) => `- ${x}`).join("\n")}`,
       `${c.button[0]}: ${link(c.button[1])}`, `Blueprint (PDF): ${link(downloads.blueprint.url)}`,
-      "Have a question already? Just reply to this email.", `Warm regards,\nTeam ${site.legalName}`, `${place}\n${why}`,
+      "Have a question already? Just reply to this email.", `Warm regards,\nTeam ${site.legalName}`, `${place}\n${why}\nPrivacy Policy: ${link("/privacy")}`,
     ].filter(Boolean).join("\n\n"),
     html: page(c.subject, apps ? `${APP_NOTICE} ${c.intro}` : c.intro, rows, true),
   };

@@ -21,6 +21,9 @@ export const Honeypot = () => (
   <div className="trap" aria-hidden="true"><label><input type="checkbox" name="trap" tabIndex={-1} />Leave this unticked</label></div>
 );
 
+/** Shown under every form, where the details are given. A new tab, so nothing typed is lost. */
+export const PrivacyLink = () => <a href="/privacy" target="_blank">Privacy Policy<span className="sr"> (opens a new tab)</span></a>;
+
 export function SubmitButton({ busy, children }: { busy: boolean; children: string }) {
   return (
     <button className={`cta cta-blue submit is-${busy ? "sending" : "idle"}`} disabled={busy}>

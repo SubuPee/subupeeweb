@@ -1,0 +1,5 @@
+# Found a security problem on this site? Please tell us.
+Contact: mailto:subupee@gmail.com
+Expires: 2027-12-25T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://subupee.com/.well-known/security.txt

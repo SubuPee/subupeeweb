@@ -1,0 +1,84 @@
+/**
+ * Privacy Policy and Terms of Use. Plain drafts that describe what this site really does.
+ * Have a lawyer check them, and change the date whenever the text changes.
+ */
+import { company, config, site } from "./siteData";
+
+export type LegalPage = { title: string; rest: string; description: string; intro: string; sections: { title: string; text?: string[]; list?: string[] }[] };
+export const legalUpdated = "26 December 2026";
+const address = `${company.area}, ${company.city}, ${company.region}, ${company.country}`;
+
+export const privacy: LegalPage = {
+  title: "Privacy Policy.", rest: "What we collect and why.",
+  description: "What personal data Subupee Infotech collects on this website, why, who handles it and how to have it deleted.",
+  intro: `This policy covers ${new URL(config.siteUrl).host}. ${site.legalName} decides how the data is used and is responsible for it.`,
+  sections: [
+    { title: "What we collect", text: ["Only what you type or choose in a form:"], list: [
+      "Your name and email address.", "Your company or store, and phone or WhatsApp number, if you give them.",
+      "Your message, the project choices you make, and the call time and time zone you pick.",
+    ] },
+    { title: "What happens in the background", list: [
+      "Our server briefly holds your IP address in memory to stop spam and abuse. Our hosting provider also keeps technical logs.",
+      "This site sets no cookies and runs no analytics or advertising trackers. Your browser remembers, for the current visit only, that the opening animation has played.",
+    ] },
+    { title: "Why we use it", list: [
+      "To answer your request, prepare a quote, book your call and send what you asked for. This is a step you ask for before a possible contract.",
+      "To send one confirmation email for each form, and the meeting link when you book a call.",
+      "To follow up about your request. If you download the blueprint, we may write once about your launch. There is no newsletter.",
+      "To keep the site safe from spam and abuse, which is our legitimate interest.",
+    ] },
+    { title: "Who handles it", text: ["We do not sell your data. These companies process it for us, or when you choose to use them:"], list: [
+      "Vercel hosts this website and receives the forms.", "Google provides our email, calendar and Google Meet.",
+      "Unsplash serves the photos inside our emails, so it can see the IP address of whoever opens them.",
+      "Calendly, Loom and WhatsApp, only where the site offers them and you use them. Their own policies then apply.",
+    ] },
+    { title: "Where it goes", text: ["We work from India, and our providers also use servers in the United States and other countries. When you send a form, your data is handled there."] },
+    { title: "How long we keep it", text: ["For as long as we need it to deal with your request and any project that follows, and for as long as tax or other law requires. After that we delete it. You can ask us to delete it sooner."] },
+    { title: "Your rights", text: [
+      "You can ask to see, correct, move or delete your data, object to how we use it, or withdraw your consent. It is free. Write to us from the address you used in the form and we will answer within 30 days.",
+      "If you are not happy with our answer, you can complain to the data protection authority where you live. In India this is the Data Protection Board of India, in the UK the Information Commissioner's Office, and in the EU your national authority.",
+    ] },
+    { title: "Security", text: ["The site uses encrypted connections, checks and limits what forms accept, and keeps access to our mailbox restricted. No system is perfectly safe, so please do not send passwords or card details through a form."] },
+    { title: "Children", text: ["This site is for businesses. It is not meant for anyone under 18, and we do not knowingly collect their data."] },
+    { title: "Contact and complaints", text: [`${site.legalName}, ${address}. Email: ${config.email}. Please put "Privacy" in the subject.`] },
+  ],
+};
+
+export const terms: LegalPage = {
+  title: "Terms of Use.", rest: "The rules for this site.",
+  description: "Terms for using the Subupee Infotech website: prices, timelines, demos, ownership and liability.",
+  intro: `These terms cover the use of this website, run by ${site.legalName}, ${address}. A project is covered by its own written quote and agreement. If they differ from this page, the agreement counts.`,
+  sections: [
+    { title: "Prices and quotes", list: [
+      "Prices on this site are starting prices, not a binding offer. Your written quote confirms the scope and the final figure.",
+      "Taxes, hosting, app store fees, payment gateway fees and other third-party services are extra unless your quote includes them.",
+    ] },
+    { title: "Timelines", list: [
+      "The 14-day launch covers a ready-made suite within the agreed scope. It starts once we have your brand assets, product data and gateway accounts, and pauses while we wait for you or a third party.",
+      "Apple and Google decide on app approval and how long it takes. We cannot promise that an app will be accepted.",
+    ] },
+    { title: "Demos and examples", list: [
+      "The storefronts, dashboards and phone on this site are interactive previews with sample data. The store names, orders and figures in them are made up.",
+      "Photos are illustrative stock photos unless we say otherwise.",
+      "The agency and SaaS figures in our comparison are our own estimates of typical ranges. They do not describe any named company.",
+    ] },
+    { title: "Who owns the work", list: [
+      "Code and designs we create only for you become yours once they are paid for in full.",
+      "A ready-made suite is built on a base that we also use for other clients. You get its full source code and a permanent right to use, change and host it for your business, with no licence fee. The base itself stays ours.",
+      "Open-source and other third-party parts stay under their own licences.",
+    ] },
+    { title: "Names and trademarks", text: [`Product and company names on this site, such as Stripe, Razorpay, PayPal, Apple, Google, WhatsApp and the couriers and tools we list, belong to their owners. We name them to say what we work with. It does not mean they endorse or are partnered with ${site.legalName}, except for companies shown in our Partners section.`] },
+    { title: "This website", list: [
+      "The text, design and code of this site belong to us or to the people who license them to us. Please do not copy them without asking.",
+      "Do not use the forms for spam, enter somebody else's details without permission, or try to break or overload the site.",
+      "The NDA on this site is a template, not legal advice. It binds nobody until both sides have signed it.",
+      "We are not responsible for the content of other websites we link to.",
+    ] },
+    { title: "Liability", text: [
+      "We keep this site accurate as best we can, but it is general information and may contain mistakes. As far as the law allows, we are not liable for losses from relying on this site alone.",
+      "Nothing here limits liability that the law does not let us limit, or takes away the rights you have as a consumer where you live.",
+    ] },
+    { title: "Law", text: ["These terms follow the laws of India, and the courts of Bengaluru, Karnataka have jurisdiction, unless the law where you live gives you other rights."] },
+    { title: "Contact and copyright concerns", text: [`Questions, or something here that you believe uses your work or name without permission? Write to ${config.email} and we will look into it promptly.`] },
+  ],
+};

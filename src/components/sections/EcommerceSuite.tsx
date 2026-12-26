@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import Seam from "../Seam";
 import AppPreview from "./AppPreview";
 import DashboardPreview from "./DashboardPreview";
@@ -40,7 +40,7 @@ export default function EcommerceSuite({ phoneTest }: { phoneTest: ReactNode }) 
           </div>
           <p className="head-text dim" data-reveal>Storefronts, dashboards and apps on one backend. Rebrand it, connect payments and shipping, and go live. The previews below use sample data.</p>
         </div>
-        <div className="tabs" role="tablist" aria-label="Commerce engine" onKeyDown={keys}>
+        <div className="tabs" style={{ "--tab": tab } as CSSProperties} role="tablist" aria-label="Commerce engine" onKeyDown={keys}>
           {TABS.map((t, i) => (
             <button key={t.id} ref={(el) => { refs.current[i] = el; }} type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={tab === i} tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}>
               <span>{t.count}</span>{" "}{t.label}
@@ -50,13 +50,7 @@ export default function EcommerceSuite({ phoneTest }: { phoneTest: ReactNode }) 
         <div {...panel(0)}><StorefrontShowcase /></div>
         <div {...panel(1)}><DashboardPreview /></div>
         <div {...panel(2)}><AppPreview />{phoneTest}</div>
-        <div className="sync-demo">
-          <div className="sync-copy" data-reveal>
-            <h3>One sale. <span className="dim">Every screen updates.</span></h3>
-            <p className="dim">Buy something on the web store or in the app. The order, revenue and stock reach the dashboard straight away.</p>
-          </div>
-          <div data-reveal><StackPreviewer /></div>
-        </div>
+        <StackPreviewer />
       </div>
     </section>
   );

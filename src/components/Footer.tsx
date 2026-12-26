@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { closing, company, config, footerProjects, nav, profiles, services, site, whatsappUrl } from "@/data/siteData";
+import { closing, company, config, footerProjects, legalNav, nav, profiles, services, site, whatsappUrl } from "@/data/siteData";
 import BlueprintLink from "./BlueprintLink";
 import DotField from "./DotField";
 import { Arrow, CtaButton, Mark } from "./ui";
@@ -24,7 +24,7 @@ export default function Footer() {
               <span className="tile"><Mark /></span>
               <span className="brand-name">{site.name.toUpperCase()}</span>
             </Link>
-            <p className="dim">{site.tagline}, run by five engineers.</p>
+            <p className="dim">{site.tagline}.</p>
             <p className="footer-contact"><a href={`mailto:${config.email}`}>{config.email}</a>{whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>}</p>
             <BlueprintLink />
           </div>
@@ -39,6 +39,10 @@ export default function Footer() {
           <div className="footer-col">
             <p className="kicker">Projects</p>
             <ul>{footerProjects.map((l) => <li key={l}><Link href="/#work">{l}</Link></li>)}</ul>
+          </div>
+          <div className="footer-col">
+            <p className="kicker">Legal</p>
+            <ul>{legalNav.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
           </div>
         </div>
         <dl className="entity">

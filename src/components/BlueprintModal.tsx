@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { downloads } from "@/data/siteData";
 import { sendLead } from "@/lib/actions";
 import CtaAction from "./CtaAction";
-import { Field, Honeypot, SubmitButton, type FieldErrors } from "./LeadFields";
+import { Field, Honeypot, PrivacyLink, SubmitButton, type FieldErrors } from "./LeadFields";
 
 const { url } = downloads.blueprint;
 function startDownload() {
@@ -55,7 +55,7 @@ export default function BlueprintModal() {
         <Field label="Company or store name" name="company" autoComplete="organization" error={fields.company} />
         <Honeypot />
         <SubmitButton busy={busy}>Download the PDF</SubmitButton>
-        <p className="form-note dim" role="status">{error ? <span className="field-error">{error}</span> : "We may follow up once about your launch. No newsletter."}</p>
+        <p className="form-note dim" role="status">{error ? <span className="field-error">{error}</span> : <>We may follow up once about your launch. No newsletter. See our <PrivacyLink />.</>}</p>
       </form>
     </>
   );

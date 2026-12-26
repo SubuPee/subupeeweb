@@ -5,7 +5,7 @@ import { money, pricing, site, templates, wizard, type Currency, type ModuleId, 
 import { ACTION_EVENT, sendLead, toast, type SiteAction } from "@/lib/actions";
 import { useCurrency } from "@/lib/currency";
 import BookingPanel from "../BookingPanel";
-import { Field, Honeypot, SubmitButton, type FieldErrors } from "../LeadFields";
+import { Field, Honeypot, PrivacyLink, SubmitButton, type FieldErrors } from "../LeadFields";
 import { Arrow } from "../ui";
 
 const STEPS = ["Choose your path", "Platforms and modules", "Timeline and budget", "Project brief"];
@@ -163,7 +163,7 @@ export default function OnboardingWizard() {
             {step > 0 && <button type="button" className="round" aria-label="Back" onClick={() => go(step - 1)}><Arrow left /></button>}
             {step < 3 ? <button className="cta cta-blue"><span>Continue</span><span className="cta-chip" aria-hidden="true"><Arrow /></span></button> : <SubmitButton busy={busy}>Send brief and book a call</SubmitButton>}
           </div>
-          <p className="form-note dim" role="status">{error ? <span className="field-error">{error}</span> : step === 3 ? "We only use your details to reply to this brief." : "No commitment. You can change everything on the call."}</p>
+          <p className="form-note dim" role="status">{error ? <span className="field-error">{error}</span> : step === 3 ? <>We only use your details to reply to this brief. See our <PrivacyLink />.</> : "No commitment. You can change everything on the call."}</p>
         </form>
       )}
     </section>

@@ -45,7 +45,7 @@ ${button("Join with Google Meet", meet, "#ffffff", C.ink)}${button("Add to Googl
       { bg: C.tint, html: tileTitle("What we will talk about") + list(agenda, C.body, C.blue) },
     ),
     row({ bg: LILAC, pad: "26px 36px", html: `<div style="font-size:20px;line-height:1.3;font-weight:600;color:${C.ink};padding-bottom:4px">Need a different time?</div>${small("Reply to this email with a day and time that suits you and we will move the call.", C.ink)}` }),
-    row({ bg: C.ink, html: `${text(`See you on the call,<br><b>Team ${esc(site.legalName)}</b>`, "color:#ffffff")}<div style="padding-top:16px;font-size:13px;line-height:1.6;color:#b0b0b0">${esc(site.legalName)}, ${esc(place)}<br>${esc(why)}</div>` }),
+    row({ bg: C.ink, html: `${text(`See you on the call,<br><b>Team ${esc(site.legalName)}</b>`, "color:#ffffff")}<div style="padding-top:16px;font-size:13px;line-height:1.6;color:#b0b0b0">${esc(site.legalName)}, ${esc(place)}<br>${esc(why)} <a href="${esc(config.siteUrl)}/privacy" style="color:#ffffff">Privacy Policy</a></div>` }),
   ].join("\n");
 
   return {
@@ -53,7 +53,7 @@ ${button("Join with Google Meet", meet, "#ffffff", C.ink)}${button("Add to Googl
     text: [
       hello, `Your ${MINUTES}-minute discovery call is booked.`, `${slot.day}, ${slot.time} (${slot.zone} time)\nJoin with Google Meet: ${meet}`,
       `How to join\n${how.map((x, i) => `${i + 1}. ${x}`).join("\n")}`, "Need a different time? Reply to this email and we will move the call.",
-      `See you on the call,\nTeam ${site.legalName}`, `${place}\n${why}`,
+      `See you on the call,\nTeam ${site.legalName}`, `${place}\n${why}\nPrivacy Policy: ${config.siteUrl}/privacy`,
     ].join("\n\n"),
     html: page("Your Google Meet link", `${slot.day}, ${slot.time} (${slot.zone} time). Join: ${code}`, rows, true),
     icalEvent: { method: "REQUEST", filename: "subupee-call.ics", content: invite(to, meeting) },
