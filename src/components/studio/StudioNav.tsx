@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { leave } from "@/app/studio/actions";
 
-const LINKS = [["Enquiries", "/studio", /^\/studio(\/enquiries.*)?$/], ["Quotes", "/studio/quotes", /quotes/], ["Invoices", "/studio/invoices", /invoices/], ["Settings", "/studio/settings", /settings/]] as const;
+const LINKS = [["Enquiries", "/studio", /^\/studio(\/enquiries.*)?$/], ["Projects", "/studio/projects", /projects/], ["Quotes", "/studio/quotes", /quotes/], ["Invoices", "/studio/invoices", /invoices/], ["Settings", "/studio/settings", /settings/]] as const;
 
 export default function StudioNav({ user }: { user: string }) {
   const path = usePathname();

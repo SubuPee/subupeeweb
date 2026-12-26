@@ -1,21 +1,25 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { checkCode, requestCode, type SignInState } from "@/app/studio/actions";
+import type { SignInState } from "@/app/studio/actions";
+
+type Step = (prev: SignInState, form: FormData) => Promise<SignInState>;
+/** The studio and the client portal use the same two steps, each with its own actions. */
+type Props = { title: string; lead: string; request: Step; check: Step };
 
 const start: SignInState = { step: "email" };
-export default function SignIn() {
+export default function SignIn(props: Props) {
   const [again, setAgain] = useState(0);
-  return <Steps key={again} restart={() => setAgain(again + 1)} />;
+  return <Steps key={again} {...props} restart={() => setAgain(again + 1)} />;
 }
-function Steps({ restart }: { restart: () => void }) {
-  const [ask, askAction, asking] = useActionState(requestCode, start);
-  const [check, checkAction, checking] = useActionState(checkCode, start);
+function Steps({ title, lead, request, check: verify, restart }: Props & { restart: () => void }) {
+  const [ask, askAction, asking] = useActionState(request, start);
+  const [check, checkAction, checking] = useActionState(verify, start);
   if (ask.step === "email") {
     return (
       <form action={askAction}>
-        <h1 className="st-title">Studio</h1>
-        <p className="dim">For the Subupee team. We send a code to your email, so there is no password.</p>
+        <h1 className="st-title">{title}</h1>
+        <p className="dim">{lead}</p>
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" autoFocus defaultValue={ask.email} /></label>
         <button className="st-btn is-main" disabled={asking}>{asking ? "One moment…" : "Send me a code"}</button>
         <p className="field-error" role="alert">{ask.error}</p>

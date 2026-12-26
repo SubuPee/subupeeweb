@@ -26,6 +26,36 @@ create table if not exists documents (
 );
 create index if not exists documents_updated on documents (kind, updated_at desc);
 create table if not exists counters (kind text not null, year text not null, last int not null, primary key (kind, year));
+create table if not exists projects (
+  id uuid primary key default gen_random_uuid(), created_at timestamptz not null default now(), name text not null, client text not null default '',
+  open boolean not null default true, target date, note text not null default '', client_at timestamptz, seen_at timestamptz, noticed_at timestamptz
+);
+create table if not exists project_people (
+  project_id uuid not null references projects (id) on delete cascade, email text not null, name text not null default '', added_at timestamptz not null default now(), invited_at timestamptz, primary key (project_id, email)
+);
+create index if not exists project_people_email on project_people (email);
+create table if not exists project_steps (
+  id uuid primary key default gen_random_uuid(), project_id uuid not null references projects (id) on delete cascade, position int not null, title text not null, detail text not null default '',
+  status text not null default 'waiting' check (status in ('waiting', 'active', 'review', 'done'))
+);
+create table if not exists project_posts (
+  id uuid primary key default gen_random_uuid(), project_id uuid not null references projects (id) on delete cascade, created_at timestamptz not null default now(),
+  from_client boolean not null, email text not null, name text not null, kind text not null check (kind in ('message', 'approved', 'changes')), step text not null default '', text text not null default ''
+);
+create index if not exists project_posts_project on project_posts (project_id, created_at desc);
+create table if not exists project_files (
+  id uuid primary key default gen_random_uuid(), project_id uuid references projects (id) on delete set null, created_at timestamptz not null default now(), from_client boolean not null,
+  email text not null, sender text not null, name text not null, size bigint not null, ready boolean not null default false
+);
+create index if not exists project_files_project on project_files (project_id, created_at desc);
+create index if not exists project_files_waiting on project_files (created_at) where not ready;
+create table if not exists portal_codes (
+  id text primary key, email text not null, code_hash text not null, ip_hash text not null, tries int not null default 0, created_at timestamptz not null default now()
+);
+create table if not exists portal_sessions (id text primary key, email text not null, created_at timestamptz not null default now(), expires_at timestamptz not null);
+alter table projects add column if not exists closed_at timestamptz;
+alter table documents add column if not exists project_id uuid references projects (id) on delete set null;
+alter table documents add column if not exists shared boolean not null default false;
 `;
 
 type State = { pool?: Pool; ready?: Promise<void> };

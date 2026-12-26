@@ -5,11 +5,12 @@ import { useState, useTransition } from "react";
 import { copyDocument, makeInvoice, setDocumentStatus } from "@/app/studio/actions";
 import { amount, niceDate, quantity, totals, type DocData, type Kind } from "@/lib/studio/gst";
 import { DOC_STATUSES, NEXT, PARTS, type DocStatus, type Part } from "@/lib/studio/labels";
+import { newProject } from "@/app/studio/projectActions";
 import Sure from "./Sure";
 import Totals from "./Totals";
 
 /** A numbered quote or invoice. Its contents are final; only the status moves. */
-export default function DocumentView({ id, kind, number, status, data, issued, due, home, quote }: { id: string; kind: Kind; number: string; status: DocStatus; data: DocData; issued: string; due: string; home: string; quote: string | null }) {
+export default function DocumentView({ id, kind, number, status, data, issued, due, home, quote, project }: { id: string; kind: Kind; number: string; status: DocStatus; data: DocData; issued: string; due: string; home: string; quote: string | null; project: string | null }) {
   const [busy, go] = useTransition(), [part, setPart] = useState<Part>("kickoff"), t = totals(data, home), off = status === "cancelled";
   return (
     <>
@@ -34,6 +35,7 @@ export default function DocumentView({ id, kind, number, status, data, issued, d
               <button type="button" className="st-btn" disabled={busy} onClick={() => go(() => makeInvoice(id, part))}>Make the draft</button>
             </div>
           )}
+          {project ? <Link className="st-link" href={`/studio/projects/${project}`}>See its project</Link> : kind === "quote" && !off && <div className="st-tile"><h2>Client project</h2><p className="dim">A page where the client follows the work.</p><button type="button" className="st-btn" disabled={busy} onClick={() => go(() => newProject("", id))}>Start a project</button></div>}
           {quote && kind === "invoice" && <Link className="st-link" href={`/studio/documents/${quote}`}>See its quote</Link>}
         </div>
       </div>

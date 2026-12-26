@@ -8,8 +8,8 @@ import { getSettings } from "./settings";
 
 /** `seller` is copied in when the number is given, so later changes in Settings never alter an old invoice. */
 type Saved = DocData & { seller?: Settings };
-export type Doc = { id: string; kind: Kind; number: string | null; status: DocStatus; data: Saved; issued_on: string | null; due_on: string | null; enquiry_id: string | null; quote_id: string | null; updated_at: Date };
-const COLUMNS = "id, kind, number, status, data, issued_on::text, due_on::text, enquiry_id, quote_id, updated_at";
+export type Doc = { id: string; kind: Kind; number: string | null; status: DocStatus; data: Saved; issued_on: string | null; due_on: string | null; enquiry_id: string | null; quote_id: string | null; project_id: string | null; updated_at: Date };
+const COLUMNS = "id, kind, number, status, data, issued_on::text, due_on::text, enquiry_id, quote_id, project_id, updated_at";
 
 export async function listDocuments(kind: Kind) {
   await requireUser();

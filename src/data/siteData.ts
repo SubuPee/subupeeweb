@@ -494,7 +494,7 @@ export const about = {
  * How many months form details stay in the studio. The Privacy Policy prints these numbers and the studio
  * deletes by them, so changing one here changes both. Emails in Gmail are deleted by hand.
  */
-export const retention = { enquiries: 24, careers: 12 };
+export const retention = { enquiries: 24, careers: 12, projects: 12 };
 
 /* ---------- Careers ----------
  * To list a job, change the title and intro, and say what the role is. */

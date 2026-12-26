@@ -45,6 +45,18 @@ npm run generate:video       # rebuild the 30-second promo in company-kit/video 
 
 On your own computer, run `npm run studio:db` in one terminal, put the address it prints in `.env.local` as `DATABASE_URL`, then run `npm run dev`.
 
+## Client portal
+
+`/portal` is where clients follow their project. It is switched off, and shows "page not found", until `PORTAL_ENABLED=true` is set in Vercel and the site is deployed again. The same switch shows the portal parts of the Privacy Policy and Terms, so change the date in `src/data/legal.ts` that day. First have a lawyer read them, and move to a Vercel plan that allows business use.
+
+- You run it from **Projects** in the studio: steps, updates, people, and which quotes and invoices are shared.
+- A person can sign in as soon as you add their email, and loses access as soon as you remove it. No email goes to a client unless you choose it.
+- Clients have their own tables and cookies (`portal_`), apart from the studio's. Every page, action and PDF goes through `access()` in `src/lib/portal/projects.ts`. Keep it that way.
+- Files are in a private Vercel Blob store and have no public address. The browser sends a file with a signed link for that one file; the server then checks its size and how it really begins, and only then shows it. Downloads go through our own route and the same `access()` check. Allowed types and limits: `src/lib/studio/fileTypes.ts`. To try it here: `npm run studio:files`.
+- Files are not scanned for viruses.
+- A closed project is deleted after 12 months (`retention.projects` in `siteData.ts`). Quotes and invoices stay.
+- We get an email when a client writes, at most one every 10 minutes until the project is opened in the studio. Approvals and change requests always send one.
+
 ## Before launch
 
 1. Set `GMAIL_APP_PASSWORD` for subupee@gmail.com. Every form then emails the details there and a thank-you to the visitor (designs in `src/lib/greeting.ts` and `src/lib/leadEmail.ts`). Set up `scripts/google-meet.gs` and `GOOGLE_MEET_SCRIPT_URL` + `GOOGLE_MEET_SCRIPT_SECRET` to give every booking its own Google Meet link, sent in a second email (`src/lib/meetingEmail.ts`). Without it, or `LEADS_WEBHOOK_URL`, production answers forms with an error. In development, leads are printed to the terminal.

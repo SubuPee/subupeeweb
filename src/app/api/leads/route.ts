@@ -6,6 +6,7 @@ import { leadSchema } from "@/lib/leadSchema";
 import { bookMeeting } from "@/lib/meeting";
 import { createRateLimit } from "@/lib/rateLimit";
 import { tidyUp } from "@/lib/studio/enquiries";
+import { tidyProjects } from "@/lib/studio/files";
 
 /** Making a Meet link and sending three emails takes a few seconds. */
 export const maxDuration = 60;
@@ -38,5 +39,6 @@ export async function POST(request: Request) {
   if (!(await deliverLead(lead, booked))) return fail(503, `We could not send this right now. Please write to ${config.email}.`);
   const meeting = greet && (await greetVisitor(lead, booked === "busy" ? null : booked));
   after(tidyUp);
+  after(tidyProjects);
   return Response.json({ ok: true, meeting }, { status: 201 });
 }

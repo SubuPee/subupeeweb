@@ -46,5 +46,6 @@ next-env.d.ts
 /.claude/
 *.tgz
 
-# studio test database
+# studio test database and files
 /.studio-data/
+/.studio-files/

@@ -8,6 +8,10 @@ export type DocStatus = keyof typeof DOC_STATUSES;
 /** What a numbered document can move to. "Cancelled" is final: its number stays in the books. */
 export const NEXT: Record<"quote" | "invoice", DocStatus[]> = { quote: ["sent", "accepted", "declined"], invoice: ["sent", "paid"] };
 
+export const STEP_STATUSES = { waiting: "Not started", active: "In progress", review: "Ready for approval", done: "Done" };
+export type StepStatus = keyof typeof STEP_STATUSES;
+export const FIRST_STEPS = ["Kickoff", "Design", "Build", "Staging demo", "Handover"];
+
 /** The site's 40/30/30 payment steps, for turning a quote into invoices. */
 export const PARTS = { all: "The full amount", kickoff: "40% at kickoff", demo: "30% at the staging demo", handover: "The last 30% at handover" };
 export type Part = keyof typeof PARTS;

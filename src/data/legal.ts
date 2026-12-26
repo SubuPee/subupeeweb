@@ -6,6 +6,8 @@ import { company, config, retention, site } from "./siteData";
 
 export type LegalPage = { title: string; rest: string; description: string; intro: string; sections: { title: string; text?: string[]; list?: string[] }[] };
 export const legalUpdated = "26 December 2026";
+/** Shown only when clients can open the portal. Change the date above when it is switched on. */
+const portal = process.env.PORTAL_ENABLED === "true";
 const address = `${company.area}, ${company.city}, ${company.region}, ${company.country}`;
 
 export const privacy: LegalPage = {
@@ -22,20 +24,26 @@ export const privacy: LegalPage = {
       "Our server briefly holds your IP address in memory to stop spam and abuse. Our hosting provider also keeps technical logs.",
       "The public pages set no cookies and run no analytics or advertising trackers. Your browser remembers, for the current visit only, that the opening animation has played.",
     ] },
+    ...(portal ? [{ title: "Client project pages", text: ["If we work together, you may get a private project page. It keeps:"], list: [
+      "The name and email address of each person you ask us to add.", "Messages, files, and approvals or change requests, with the sender's name, the date and the time.", "The quotes and invoices we share with you there.",
+      "Your sign-in: a one-time code sent by email, and a record that keeps you signed in. This needs one cookie for up to 7 days, and one for 10 minutes while you type the code. They are not used to track you.",
+      "Everybody added to a project can see all of it. Files are not scanned for viruses, so take care with files from others.",
+    ] }] : []),
     { title: "Why we use it", list: [
       "To answer your request, prepare a quote, book your call and send what you asked for. This is a step you ask for before a possible contract.",
       "To send one confirmation email for each form, and the meeting link when you book a call.",
       "To follow up about your request. If you download the blueprint, we may write once about your launch. There is no newsletter.",
+      ...(portal ? ["To run your project page: show the progress, take your answers and exchange files, as part of our agreement with you."] : []),
       "To consider you for work, if you send the careers form. We do not use those details for anything else.",
       "To keep the site safe from spam and abuse, which is our legitimate interest.",
     ] },
     { title: "Who handles it", text: ["We do not sell your data. These companies process it for us, or when you choose to use them:"], list: [
-      "Vercel hosts this website and receives the forms.", "Neon stores the forms in a database, which only we can open.", "Google provides our email, calendar and Google Meet.",
+      "Vercel hosts this website and receives the forms.", portal ? "Neon stores the forms and client projects in a database. We control who can open it. Vercel keeps the files of client projects in private storage." : "Neon stores the forms in a database, which only we can open.", "Google provides our email, calendar and Google Meet.",
       "Unsplash serves the photos inside our emails, so it can see the IP address of whoever opens them.",
       "Calendly, Loom and WhatsApp, only where the site offers them and you use them. Their own policies then apply.",
     ] },
     { title: "Where it goes", text: ["We work from India, and our providers also use servers in the United States and other countries. When you send a form, your data is handled there."] },
-    { title: "How long we keep it", text: ["For as long as we need it to deal with your request and any project that follows, and for as long as tax or other law requires. After that we delete it. You can ask us to delete it sooner.", `If a request does not become a project, we delete it at most ${retention.enquiries} months after our last contact.`, `Details from the careers form are deleted after ${retention.careers} months at most, unless we are talking to you about a role by then.`] },
+    { title: "How long we keep it", text: ["For as long as we need it to deal with your request and any project that follows, and for as long as tax or other law requires. After that we delete it. You can ask us to delete it sooner.", `If a request does not become a project, we delete it at most ${retention.enquiries} months after our last contact.`, `Details from the careers form are deleted after ${retention.careers} months at most, unless we are talking to you about a role by then.`, ...(portal ? [`A project page, with its messages and files, is deleted ${retention.projects} months after we close the project, or sooner if you ask. We keep quotes and invoices for as long as tax law requires.`] : [])] },
     { title: "Your rights", text: [
       "You can ask to see, correct, move or delete your data, object to how we use it, or withdraw your consent. It is free. Write to us from the address you used in the form and we will answer within 30 days.",
       "If you are not happy with our answer, you can complain to the data protection authority where you live. In India this is the Data Protection Board of India, in the UK the Information Commissioner's Office, and in the EU your national authority.",
@@ -70,6 +78,12 @@ export const terms: LegalPage = {
       "Open-source and other third-party parts stay under their own licences.",
     ] },
     { title: "Names and trademarks", text: [`Product and company names on this site, such as Stripe, Razorpay, PayPal, Apple, Google, WhatsApp and the couriers and tools we list, belong to their owners. We name them to say what we work with. It does not mean they endorse or are partnered with ${site.legalName}, except for companies shown in our Partners section.`] },
+    ...(portal ? [{ title: "Your project page", list: [
+      "The page is for the people you ask us to add. Keep sign-in codes to yourself, and tell us when somebody should no longer have access.",
+      "Send only files that you have the right to share. Do not send passwords, card details, or anything harmful or illegal.",
+      "When you approve a step, we take it that you accept that step as shown. It does not change the price or the agreement.",
+      `Keep your own copy of important files. The page may sometimes be unavailable, and it is deleted ${retention.projects} months after we close the project.`,
+    ] }] : []),
     { title: "This website", list: [
       "The text, design and code of this site belong to us or to the people who license them to us. Please do not copy them without asking.",
       "Do not use the forms for spam, enter somebody else's details without permission, or try to break or overload the site.",
