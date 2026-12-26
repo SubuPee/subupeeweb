@@ -7,6 +7,7 @@ import type { Meeting } from "./meeting";
 import { meetingEmail } from "./meetingEmail";
 import { mailReady, sendMail, type Mail } from "./mailer";
 import { createRateLimit } from "./rateLimit";
+import { markNotEmailed, recordEnquiry } from "./studio/enquiries";
 
 const nameOf = (list: { id: string; name: string }[], id?: string) => list.find((x) => x.id === id)?.name ?? "";
 
@@ -22,6 +23,7 @@ function describe(lead: Lead): [string, string][] {
     );
   } else if (lead.leadType === "booking") rows.push(["Requested time", lead.slot], ["Time zone", lead.timezone]);
   else if (lead.leadType === "access") rows.push(["Asked for", lead.topic]);
+  else if (lead.leadType === "careers") rows.push(["Does", lead.role], ["Link to their work", lead.link]);
   rows.push(["Notes", lead.notes]);
   return rows.filter(([, v]) => v);
 }
@@ -29,7 +31,7 @@ function describe(lead: Lead): [string, string][] {
 /** Every form lands here unless LEADS_TO_EMAIL says otherwise. */
 const INBOX = "subupee@gmail.com";
 
-const SUBJECT = { project: "New project brief", booking: "Discovery call request", access: "Access request", blueprint_download: "Blueprint download" };
+const SUBJECT = { project: "New project brief", booking: "Discovery call request", access: "Access request", blueprint_download: "Blueprint download", careers: "Careers message" };
 
 async function post(url: string, body: unknown) {
   const res = await fetch(url, {
@@ -38,7 +40,7 @@ async function post(url: string, body: unknown) {
   if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`);
 }
 
-/** Sends the lead to every configured channel. True when at least one of them accepted it. */
+/** Sends the lead to every configured channel and saves it in the studio. True when at least one of them accepted it. */
 export async function deliverLead(lead: Lead, meeting: Meeting | "busy" | null): Promise<boolean> {
   const { LEADS_TO_EMAIL, LEADS_WEBHOOK_URL } = process.env;
   const form = SUBJECT[lead.leadType];
@@ -46,6 +48,9 @@ export async function deliverLead(lead: Lead, meeting: Meeting | "busy" | null):
   const rows = describe(lead);
   const text = [["Form", form], ...rows, ["Received", received]].map(([k, v]) => `${k}: ${v}`).join("\n");
   const jobs: Promise<void>[] = [];
+  // Name, email, company, phone and notes have their own columns in the studio.
+  const own = new Set(["Name", "Email", "Company / store", "Phone / WhatsApp", "Notes"]);
+  const saving = recordEnquiry(lead, rows.filter(([k]) => !own.has(k)));
 
   if (mailReady) {
     jobs.push(sendMail({ to: LEADS_TO_EMAIL || INBOX, replyTo: lead.email, subject: `${lead.trap ? "[Possible spam] " : ""}${form}: ${lead.name.replace(/\s+/g, " ")}`, text, html: leadEmail(lead, form, rows, received, meeting) }));
@@ -55,6 +60,8 @@ export async function deliverLead(lead: Lead, meeting: Meeting | "busy" | null):
     jobs.push(post(LEADS_WEBHOOK_URL, { ...data, summary: text, receivedAt: new Date().toISOString() }));
   }
   if (!jobs.length) {
+    const id = await saving;
+    if (id) { await markNotEmailed(id); return true; }
     if (process.env.NODE_ENV === "production") {
       console.error("[leads] No delivery channel is set up. See .env.example.");
       return false;
@@ -64,7 +71,10 @@ export async function deliverLead(lead: Lead, meeting: Meeting | "busy" | null):
   }
   const results = await Promise.allSettled(jobs);
   results.forEach((r) => { if (r.status === "rejected") console.error("[leads] Delivery failed:", reason(r.reason)); });
-  return results.some((r) => r.status === "fulfilled");
+  // If mail is down the studio still has it, marked as not emailed.
+  const id = await saving, mailed = mailReady && results[0].status === "fulfilled";
+  if (id && !mailed) await markNotEmailed(id);
+  return Boolean(id) || results.some((r) => r.status === "fulfilled");
 }
 
 /** The inbox behind an address: "a.b+x@gmail.com" and "ab@gmail.com" are the same one. */

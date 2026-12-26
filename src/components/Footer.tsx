@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { closing, company, config, footerProjects, legalNav, nav, profiles, services, site, whatsappUrl } from "@/data/siteData";
+import { closing, company, config, footerProjects, legalNav, moreNav, nav, profiles, services, site, whatsappUrl } from "@/data/siteData";
 import BlueprintLink from "./BlueprintLink";
 import DotField from "./DotField";
 import { Arrow, CtaButton, Mark } from "./ui";
@@ -30,7 +30,7 @@ export default function Footer() {
           </div>
           <div className="footer-col">
             <p className="kicker">Explore</p>
-            <ul>{nav.map((l, i) => <li key={l.href}><Link href={l.href}><span>{pad(i + 1)}</span>{" "}{l.label}</Link></li>)}</ul>
+            <ul>{[...nav, ...moreNav].map((l, i) => <li key={l.href}><Link href={l.href}><span>{pad(i + 1)}</span>{" "}{l.label}</Link></li>)}</ul>
           </div>
           <div className="footer-col">
             <p className="kicker">Services</p>

@@ -1,0 +1,13 @@
+/** Names shown in the studio. Plain data, so the browser can use it too. */
+export const FORMS = { project: "Project brief", booking: "Call request", access: "Question", blueprint_download: "Blueprint download", careers: "Careers" };
+export const STATUSES = { new: "New", contacted: "Contacted", won: "Won", lost: "Lost" };
+export type EnquiryStatus = keyof typeof STATUSES;
+
+export const DOC_STATUSES = { draft: "Draft", sent: "Sent", accepted: "Accepted", declined: "Declined", paid: "Paid", cancelled: "Cancelled" };
+export type DocStatus = keyof typeof DOC_STATUSES;
+/** What a numbered document can move to. "Cancelled" is final: its number stays in the books. */
+export const NEXT: Record<"quote" | "invoice", DocStatus[]> = { quote: ["sent", "accepted", "declined"], invoice: ["sent", "paid"] };
+
+/** The site's 40/30/30 payment steps, for turning a quote into invoices. */
+export const PARTS = { all: "The full amount", kickoff: "40% at kickoff", demo: "30% at the staging demo", handover: "The last 30% at handover" };
+export type Part = keyof typeof PARTS;

@@ -42,5 +42,9 @@ yarn-error.log*
 next-env.d.ts
 
 # local only
+/company-kit/
 /.claude/
 *.tgz
+
+# studio test database
+/.studio-data/

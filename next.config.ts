@@ -28,7 +28,17 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
+  // The invoice PDFs read their fonts from disk.
+  serverExternalPackages: ["pdfkit", "pg"],
+  outputFileTracingIncludes: { "/studio/**": ["./node_modules/@fontsource/inter/files/inter-latin-{400,500,600}-normal.woff"] },
   headers: async () => [{
+    // Private area: never in a search engine, and never kept in a cache.
+    source: "/studio/:path*",
+    headers: [
+      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+      { key: "Cache-Control", value: "private, no-store" },
+    ],
+  }, {
     source: "/(.*)",
     headers: [
       { key: "Content-Security-Policy", value: csp },

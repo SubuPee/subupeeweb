@@ -6,8 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "studio:db": "tsx scripts/studio-db.ts",
     "generate:pdf": "tsx scripts/generate-blueprint-pdf.ts",
-    "generate:nda": "tsx scripts/generate-nda-pdf.ts"
+    "generate:nda": "tsx scripts/generate-nda-pdf.ts",
+    "generate:kit": "tsx scripts/kit/brand.ts && tsx scripts/kit/stationery.ts && tsx scripts/kit/profile.ts && tsx scripts/kit/deck.ts && tsx scripts/kit/word.ts && tsx scripts/kit/social.ts",
+    "generate:video": "tsx scripts/kit/video.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -15,20 +18,29 @@
     "lenis": "^1.3.30",
     "next": "16.5.0",
     "nodemailer": "^11.2.0",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "uqr": "^0.1.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@fontsource/inter": "5.0.20",
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@fontsource/inter": "^5.0.20",
     "@types/node": "^20",
     "@types/nodemailer": "^8.0.2",
     "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "docx": "^9.21.0",
     "pdfkit": "^0.21.0",
+    "pptxgenjs": "^4.0.0",
     "tsx": "^4.23.16",
     "typescript": "^5"
+  },
+  "overrides": {
+    "image-size": "^2.0.3"
   }
 }

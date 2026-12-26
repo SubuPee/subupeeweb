@@ -1,4 +1,4 @@
-import { company, config, downloads, faqGroups, guarantees, money, pricing, projects, site, steps, storeReadiness, templates, wizard, type Currency } from "@/data/siteData";
+import { company, config, downloads, faqGroups, guarantees, money, pricing, projects, retention, site, steps, storeReadiness, templates, wizard, type Currency } from "@/data/siteData";
 import { button, C, esc, facts, LILAC, list, MID, page, readSlot, row, small, table, text, tileTitle, type Tile } from "./emailKit";
 import type { Lead } from "./leadSchema";
 import type { Mail } from "./mailer";
@@ -6,7 +6,7 @@ import type { Mail } from "./mailer";
 type Copy = { subject: string; title: string; intro: string; button: [label: string, path: string]; next: [title: string, text: string][]; prepare?: { title: string; items: string[] } };
 
 /** Wording of the visitor's email, per form. */
-const COPY: Record<Lead["leadType"], Copy> = {
+const COPY: Record<Exclude<Lead["leadType"], "careers">, Copy> = {
   project: {
     subject: "We received your project brief", title: "Your brief is with\u00a0us.",
     intro: "Thank you for telling us about your project. An engineer will read it, not a sales team, and reply to this address.",
@@ -111,11 +111,31 @@ export function hail(name: string) {
   return /^[\p{L}\p{M}'’-]{2,20}$/u.test(first) ? `Hello ${first},` : "Hello,";
 }
 
+/** People looking for work get a short note, with nothing to buy in it. */
+function careersReply(lead: Lead): Mail {
+  const title = "Thank you for writing to us.";
+  const lines = [
+    "Your details have reached us. We have no open jobs right now, and we will write to you if a role fits.",
+    `We keep your details for ${retention.careers} months at most. To have them deleted sooner, reply to this email.`,
+  ];
+  const why = `You are receiving this because this address was entered in the careers form on ${new URL(config.siteUrl).host}. If that was not you, reply and we will delete it.`;
+  return {
+    to: lead.email, replyTo: process.env.LEADS_TO_EMAIL || "subupee@gmail.com", subject: `We received your details | ${site.legalName}`,
+    text: [hail(lead.name), ...lines, `Warm regards,\nTeam ${site.legalName}`, `${why}\nPrivacy Policy: ${link("/privacy")}`].join("\n\n"),
+    html: page("We received your details", lines[0], [
+      row({ bg: C.blue, html: `<div style="font-size:22px;line-height:1;font-weight:800;letter-spacing:-1.1px;color:#ffffff">SUBUPEE</div><div class="big" style="padding:30px 0 6px;font-size:48px;line-height:1.02;font-weight:600;letter-spacing:-2.2px;color:#ffffff">${title}</div>` }),
+      row({ bg: C.white, html: text(esc(hail(lead.name)), `font-weight:600;color:${C.ink};padding-bottom:10px`) + lines.map((l) => text(esc(l), "padding-bottom:14px")).join("") + text(`Warm regards,<br><b>Team ${esc(site.legalName)}</b>`, "padding-top:6px") }),
+      row({ bg: C.tint, pad: "22px 36px", html: `<div style="font-size:13px;line-height:1.6;color:${C.dim}">${esc(why)} <a href="${esc(link("/privacy"))}" style="color:${C.ink}">Privacy Policy</a></div>` }),
+    ].join("\n"), true),
+  };
+}
+
 /**
  * The thank-you email a visitor gets. Anyone can type any address into a form, so it never repeats
  * free text from the message, and uses the first name only when it looks like one. Spammers get no use out of it.
  */
 export function greeting(lead: Lead, meeting = false): Mail {
+  if (lead.leadType === "careers") return careersReply(lead);
   const apps = wantsApps(lead);
   const appRequest = apps && lead.leadType === "access";
   const c = appRequest ? APP_REQUEST : meeting ? BOOKED : COPY[lead.leadType];

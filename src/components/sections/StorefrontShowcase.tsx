@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
+import { industryOf } from "@/data/industries";
 import { storefronts } from "@/data/previews";
 import { money, templates, type Prefill } from "@/data/siteData";
 import CtaAction from "../CtaAction";
@@ -28,7 +30,7 @@ export default function StorefrontShowcase() {
               <span className="door-name">{x.name}</span>
               <span className="door-short">{x.id}</span>
             </button>
-            <div className="door-in" inert={open !== i}><Stage t={x} /></div>
+            <div className="door-in" inert={open !== i}><ShopStage t={x} /></div>
           </li>
         ))}
       </ol>
@@ -53,11 +55,13 @@ function Actions({ t }: { t: Template }) {
     <div className="show-actions">
       <CtaAction small action={{ type: "prefill", prefill }}>Select This Template</CtaAction>
       <DemoActions quiet demo={t} name={t.name} label="Request Live Preview" prefill={{ ...prefill, request: `Live preview of the ${t.name} storefront` }} />
+      <Link className="text-link" href={`/industries/${industryOf(t.id).slug}`}>Learn more<span className="sr"> about stores for {industryOf(t.id).name}</span></Link>
     </div>
   );
 }
 
-function Stage({ t }: { t: Template }) {
+/** One working sample store. Also shown on its industry page. */
+export function ShopStage({ t }: { t: Template }) {
   const shop = storefronts[t.id];
   const [chip, setChip] = useState(0);
   const [cart, setCart] = useState(0);

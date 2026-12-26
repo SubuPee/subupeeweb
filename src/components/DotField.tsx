@@ -54,7 +54,7 @@ export default function DotField({ shape, step = 7, radius = 2.2, className, int
     function build() {
       const rect = canvas.getBoundingClientRect();
       w = rect.width; h = rect.height;
-      if (!w || !h) return;
+      if (w < 1 || h < 1) return;
       color = getComputedStyle(canvas).color;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);

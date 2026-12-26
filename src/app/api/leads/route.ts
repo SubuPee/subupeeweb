@@ -1,9 +1,11 @@
+import { after } from "next/server";
 import { z } from "zod";
 import { config } from "@/data/siteData";
 import { deliverLead, greetVisitor, mayGreet } from "@/lib/deliverLead";
 import { leadSchema } from "@/lib/leadSchema";
 import { bookMeeting } from "@/lib/meeting";
 import { createRateLimit } from "@/lib/rateLimit";
+import { tidyUp } from "@/lib/studio/enquiries";
 
 /** Making a Meet link and sending three emails takes a few seconds. */
 export const maxDuration = 60;
@@ -35,5 +37,6 @@ export async function POST(request: Request) {
   const booked = greet ? await bookMeeting(lead) : null;
   if (!(await deliverLead(lead, booked))) return fail(503, `We could not send this right now. Please write to ${config.email}.`);
   const meeting = greet && (await greetVisitor(lead, booked === "busy" ? null : booked));
+  after(tidyUp);
   return Response.json({ ok: true, meeting }, { status: 201 });
 }

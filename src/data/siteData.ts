@@ -69,6 +69,12 @@ export const nav = [
   { label: "About", href: "/about" },
 ];
 
+/** Pages that only the footer and the menu link to. */
+export const moreNav = [
+  { label: "Industries", href: "/industries" },
+  { label: "Careers", href: "/careers" },
+];
+
 /** Shown in the footer and the menu. */
 export const legalNav = [
   { label: "Privacy Policy", href: "/privacy" },
@@ -481,6 +487,26 @@ export const about = {
   offers: [
     { title: "Launch a ready-made store", text: "A web store, admin dashboards and Android & iOS apps with your branding, on one backend.", href: "/#ecommerce-suite" },
     { title: "Build something custom", text: "Web and mobile products, API integrations and payments, designed around how you work.", href: "/services" },
+  ],
+};
+
+/**
+ * How many months form details stay in the studio. The Privacy Policy prints these numbers and the studio
+ * deletes by them, so changing one here changes both. Emails in Gmail are deleted by hand.
+ */
+export const retention = { enquiries: 24, careers: 12 };
+
+/* ---------- Careers ----------
+ * To list a job, change the title and intro, and say what the role is. */
+export const careers = {
+  description: "Subupee Infotech has no open jobs right now. You can still send your details for later.",
+  title: "No open jobs right now.", rest: "Say hello anyway.",
+  intro: "We are not hiring at the moment. If you would like to work with us later, leave your details and we will write to you when something fits.",
+  roles: ["Design", "Front-end development", "Back-end development", "Mobile apps", "Something else"],
+  work: [
+    { title: "You talk to clients", text: "There is no account manager in between. The person who builds it explains it." },
+    { title: "The studio is small", text: "We keep it that way on purpose, so everyone\u2019s work is easy to see." },
+    { title: "Work ships in small pieces", text: "Each one goes to a staging link, where the client can try it early." },
   ],
 };
 

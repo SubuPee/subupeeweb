@@ -2,7 +2,7 @@
  * Privacy Policy and Terms of Use. Plain drafts that describe what this site really does.
  * Have a lawyer check them, and change the date whenever the text changes.
  */
-import { company, config, site } from "./siteData";
+import { company, config, retention, site } from "./siteData";
 
 export type LegalPage = { title: string; rest: string; description: string; intro: string; sections: { title: string; text?: string[]; list?: string[] }[] };
 export const legalUpdated = "26 December 2026";
@@ -16,29 +16,31 @@ export const privacy: LegalPage = {
     { title: "What we collect", text: ["Only what you type or choose in a form:"], list: [
       "Your name and email address.", "Your company or store, and phone or WhatsApp number, if you give them.",
       "Your message, the project choices you make, and the call time and time zone you pick.",
+      "If you use the careers form: the kind of work you do and a link to your work, if you give one.",
     ] },
     { title: "What happens in the background", list: [
       "Our server briefly holds your IP address in memory to stop spam and abuse. Our hosting provider also keeps technical logs.",
-      "This site sets no cookies and runs no analytics or advertising trackers. Your browser remembers, for the current visit only, that the opening animation has played.",
+      "The public pages set no cookies and run no analytics or advertising trackers. Your browser remembers, for the current visit only, that the opening animation has played.",
     ] },
     { title: "Why we use it", list: [
       "To answer your request, prepare a quote, book your call and send what you asked for. This is a step you ask for before a possible contract.",
       "To send one confirmation email for each form, and the meeting link when you book a call.",
       "To follow up about your request. If you download the blueprint, we may write once about your launch. There is no newsletter.",
+      "To consider you for work, if you send the careers form. We do not use those details for anything else.",
       "To keep the site safe from spam and abuse, which is our legitimate interest.",
     ] },
     { title: "Who handles it", text: ["We do not sell your data. These companies process it for us, or when you choose to use them:"], list: [
-      "Vercel hosts this website and receives the forms.", "Google provides our email, calendar and Google Meet.",
+      "Vercel hosts this website and receives the forms.", "Neon stores the forms in a database, which only we can open.", "Google provides our email, calendar and Google Meet.",
       "Unsplash serves the photos inside our emails, so it can see the IP address of whoever opens them.",
       "Calendly, Loom and WhatsApp, only where the site offers them and you use them. Their own policies then apply.",
     ] },
     { title: "Where it goes", text: ["We work from India, and our providers also use servers in the United States and other countries. When you send a form, your data is handled there."] },
-    { title: "How long we keep it", text: ["For as long as we need it to deal with your request and any project that follows, and for as long as tax or other law requires. After that we delete it. You can ask us to delete it sooner."] },
+    { title: "How long we keep it", text: ["For as long as we need it to deal with your request and any project that follows, and for as long as tax or other law requires. After that we delete it. You can ask us to delete it sooner.", `If a request does not become a project, we delete it at most ${retention.enquiries} months after our last contact.`, `Details from the careers form are deleted after ${retention.careers} months at most, unless we are talking to you about a role by then.`] },
     { title: "Your rights", text: [
       "You can ask to see, correct, move or delete your data, object to how we use it, or withdraw your consent. It is free. Write to us from the address you used in the form and we will answer within 30 days.",
       "If you are not happy with our answer, you can complain to the data protection authority where you live. In India this is the Data Protection Board of India, in the UK the Information Commissioner's Office, and in the EU your national authority.",
     ] },
-    { title: "Security", text: ["The site uses encrypted connections, checks and limits what forms accept, and keeps access to our mailbox restricted. No system is perfectly safe, so please do not send passwords or card details through a form."] },
+    { title: "Security", text: ["The site uses encrypted connections, checks and limits what forms accept, and keeps access to our mailbox and records restricted. No system is perfectly safe, so please do not send passwords or card details through a form."] },
     { title: "Children", text: ["This site is for businesses. It is not meant for anyone under 18, and we do not knowingly collect their data."] },
     { title: "Contact and complaints", text: [`${site.legalName}, ${address}. Email: ${config.email}. Please put "Privacy" in the subject.`] },
   ],

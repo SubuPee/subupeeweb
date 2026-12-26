@@ -3,16 +3,19 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import PDFDocument from "pdfkit";
 
-/** Shared page setup for the PDFs in /public: A4, Inter, the site's colours, and a guard against overflow. */
+/** Shared page setup for the PDFs in /public and /company-kit: A4 unless told otherwise, Inter, the site's colours, and a guard against overflow. */
 export const C = { ink: "#111111", dim: "#5c5c5c", line: "#dedede", paper: "#f5f5f5", white: "#ffffff", accent: "#0022ff", tint: "#eceffe", onDark: "#b9b9b9" };
 export const W = 595.28, H = 841.89, M = 46, INNER = W - M * 2;
 const resolve = createRequire(path.resolve("package.json")).resolve;
 
 type TextOptions = { size?: number; font?: "regular" | "medium" | "semibold" | "bold"; color?: string; width?: number; lead?: number; track?: number; link?: string; align?: "left" | "center" | "right"; max?: number };
 
-export function createPdf(file: string, info: { Title: string; Subject: string }, pages: number) {
-  const doc = new PDFDocument({ size: "A4", margin: 0, autoFirstPage: false, info: { ...info, Author: "Subupee Infotech" }, lang: "en", displayTitle: true });
-  const out = path.resolve("public", file);
+type PdfOptions = { /** Folder for the file. */ dir?: string; /** Page width and height in points. */ size?: [number, number]; /** Page numbers at the bottom right. */ numbers?: boolean };
+
+export function createPdf(file: string, info: { Title: string; Subject: string }, pages: number, { dir = "public", size: pageSize, numbers = true }: PdfOptions = {}) {
+  const [W, H] = pageSize ?? [595.28, 841.89];
+  const doc = new PDFDocument({ size: pageSize ?? "A4", margin: 0, autoFirstPage: false, info: { ...info, Author: "Subupee Infotech" }, lang: "en", displayTitle: true });
+  const out = path.resolve(dir, file);
   mkdirSync(path.dirname(out), { recursive: true });
   const stream = doc.pipe(createWriteStream(out));
   for (const [name, weight] of [["regular", 400], ["medium", 500], ["semibold", 600], ["bold", 700]] as const) {
@@ -55,6 +58,7 @@ export function createPdf(file: string, info: { Title: string; Subject: string }
   function addPage(background: string = C.white) {
     doc.addPage(); page++;
     doc.rect(0, 0, W, H).fill(background);
+    if (!numbers) return;
     const dark = background !== C.white;
     text(`Page ${page} of ${pages}`, W - M - 100, H - 36, { size: 8, font: "medium", color: dark ? C.onDark : C.dim, width: 100, align: "right", max: H });
   }
@@ -63,7 +67,7 @@ export function createPdf(file: string, info: { Title: string; Subject: string }
     if (page !== pages) throw new Error(`Expected ${pages} pages, made ${page}`);
     doc.end();
     await new Promise<void>((done, fail) => stream.on("finish", () => done()).on("error", fail));
-    console.log(`public/${file}: ${pages} pages`);
+    console.log(`${dir}/${file}: ${pages} pages`);
   }
   return { doc, text, measure, box, rule, mark, halftone, addPage, save };
 }

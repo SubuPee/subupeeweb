@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { config, legalNav, nav, site } from "@/data/siteData";
+import { config, legalNav, moreNav, nav, site } from "@/data/siteData";
 import { runAction } from "@/lib/actions";
 import { Mark } from "./ui";
 
@@ -67,7 +67,7 @@ export default function Header() {
         <div className="menu-foot">
           <span className="dim">Say hello</span>
           <a href={`mailto:${config.email}`}>{config.email}</a>
-          <span className="menu-legal">{legalNav.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>)}</span>
+          <span className="menu-legal">{[...moreNav, ...legalNav].map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>)}</span>
         </div>
       </nav>
     </>
