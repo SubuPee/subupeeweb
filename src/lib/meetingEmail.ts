@@ -49,7 +49,7 @@ ${button("Join with Google Meet", meet, "#ffffff", C.ink)}${button("Add to Googl
   ].join("\n");
 
   return {
-    to, replyTo: studio(), subject: `Your Google Meet link: ${slot.day}, ${slot.time} | ${site.legalName}`,
+    to, replyTo: config.email, subject: `Your Google Meet link: ${slot.day}, ${slot.time} | ${site.legalName}`,
     text: [
       hello, `Your ${MINUTES}-minute discovery call is booked.`, `${slot.day}, ${slot.time} (${slot.zone} time)\nJoin with Google Meet: ${meet}`,
       `How to join\n${how.map((x, i) => `${i + 1}. ${x}`).join("\n")}`, "Need a different time? Reply to this email and we will move the call.",

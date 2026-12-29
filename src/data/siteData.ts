@@ -11,8 +11,8 @@ const img = (id: string) => `https://images.unsplash.com/photo-${id}?w=1600&q=80
 /* ---------- Contact and links ---------- */
 export const config = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://subupee.com").replace(/\/$/, ""),
-  /** Must be an inbox that works: legal and privacy requests arrive here. hello@subupee.com has no mail server yet. */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "subupee@gmail.com",
+  /** Must be an inbox that works: legal and privacy requests, and replies to our emails, arrive here. */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@subupee.com",
   /** Empty: the booking window offers a "propose a time" form instead of the Calendly calendar. */
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || "",
   /** Digits only, with country code. Empty: WhatsApp links are hidden. */

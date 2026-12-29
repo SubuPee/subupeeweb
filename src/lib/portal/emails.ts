@@ -11,7 +11,7 @@ const short = (s: string) => (s.length > 1200 ? `${s.slice(0, 1200)}…` : s);
 
 function mail(to: string, subject: string, head: string, said: string, lines: string[], label = "", href = "") {
   return sendMail({
-    to, replyTo: US, subject: clean(subject), text: [head, said, ...lines, label && `${label}: ${href}`].filter(Boolean).join("\n\n"),
+    to, replyTo: config.email, subject: clean(subject), text: [head, said, ...lines, label && `${label}: ${href}`].filter(Boolean).join("\n\n"),
     html: page(head, clean(said || lines[0] || head).slice(0, 120), [
       row({ bg: C.blue, html: `<div style="font-size:22px;line-height:1;font-weight:800;letter-spacing:-1.1px;color:#ffffff">SUBUPEE</div><div class="big" style="padding-top:34px;font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-1.8px;color:#ffffff">${esc(head)}</div>` }),
       row({ bg: C.white, html: `${said ? text(esc(said).replace(/\n/g, "<br>"), `font-size:18px;color:${C.ink};padding-bottom:20px;word-break:break-word`) : ""}${lines.map((l) => text(esc(l), "padding-bottom:16px")).join("")}${label && button(label, href)}` }),

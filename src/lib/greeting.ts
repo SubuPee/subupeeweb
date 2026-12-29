@@ -120,7 +120,7 @@ function careersReply(lead: Lead): Mail {
   ];
   const why = `You are receiving this because this address was entered in the careers form on ${new URL(config.siteUrl).host}. If that was not you, reply and we will delete it.`;
   return {
-    to: lead.email, replyTo: process.env.LEADS_TO_EMAIL || "subupee@gmail.com", subject: `We received your details | ${site.legalName}`,
+    to: lead.email, replyTo: config.email, subject: `We received your details | ${site.legalName}`,
     text: [hail(lead.name), ...lines, `Warm regards,\nTeam ${site.legalName}`, `${why}\nPrivacy Policy: ${link("/privacy")}`].join("\n\n"),
     html: page("We received your details", lines[0], [
       row({ bg: C.blue, html: `<div style="font-size:22px;line-height:1;font-weight:800;letter-spacing:-1.1px;color:#ffffff">SUBUPEE</div><div class="big" style="padding:30px 0 6px;font-size:48px;line-height:1.02;font-weight:600;letter-spacing:-2.2px;color:#ffffff">${title}</div>` }),
@@ -202,7 +202,7 @@ ${text(esc(hello), "font-size:17px;font-weight:600;color:#ffffff;padding-bottom:
   ].join("\n");
 
   return {
-    to: lead.email, replyTo: process.env.LEADS_TO_EMAIL || "subupee@gmail.com", subject: `${c.subject} | ${site.legalName}`,
+    to: lead.email, replyTo: config.email, subject: `${c.subject} | ${site.legalName}`,
     text: [
       hello, c.intro, apps && APP_NOTICE.toUpperCase(), slot && `${meeting ? "Time" : "Requested time"}: ${slot.day}, ${slot.time} (${slot.zone} time)`, details.map(([k, v]) => `${k}: ${v}`).join("\n"),
       `What happens next\n${c.next.map(([t, d], i) => `${i + 1}. ${t}. ${d}`).join("\n")}`,
