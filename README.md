@@ -60,7 +60,7 @@ On your own computer, run `npm run studio:db` in one terminal, put the address i
 
 ## Before launch
 
-1. Set `GMAIL_APP_PASSWORD` for subupee@gmail.com. Every form then emails the details there and a thank-you to the visitor (designs in `src/lib/greeting.ts` and `src/lib/leadEmail.ts`). Set up `scripts/google-meet.gs` and `GOOGLE_MEET_SCRIPT_URL` + `GOOGLE_MEET_SCRIPT_SECRET` to give every booking its own Google Meet link, sent in a second email (`src/lib/meetingEmail.ts`). Without it, or `LEADS_WEBHOOK_URL`, production answers forms with an error. In development, leads are printed to the terminal.
+1. Emails go out through the Google script when `GOOGLE_MEET_SCRIPT_URL` and `GOOGLE_MEET_SCRIPT_SECRET` are set; `GMAIL_APP_PASSWORD` for subupee@gmail.com is the backup way. Every form then emails the details there and a thank-you to the visitor (designs in `src/lib/greeting.ts` and `src/lib/leadEmail.ts`). Set up `scripts/google-meet.gs` and `GOOGLE_MEET_SCRIPT_URL` + `GOOGLE_MEET_SCRIPT_SECRET` to give every booking its own Google Meet link, sent in a second email (`src/lib/meetingEmail.ts`). Without it, or `LEADS_WEBHOOK_URL`, production answers forms with an error. In development, leads are printed to the terminal.
 2. Set `NEXT_PUBLIC_CALENDLY_URL`. Until then visitors propose a time, which arrives as a lead.
 3. In `siteData.ts`, paste `liveDemoUrl` / `loomVideoUrl` for the templates, `dashboardDemos` and `appDemos`, and add case study screenshots.
 4. Set `NEXT_PUBLIC_WHATSAPP_NUMBER`. The floating button stays hidden without it.
