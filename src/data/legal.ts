@@ -5,20 +5,26 @@
 import { company, config, retention, site } from "./siteData";
 
 export type LegalPage = { title: string; rest: string; description: string; intro: string; sections: { title: string; text?: string[]; list?: string[] }[] };
-export const legalUpdated = "26 December 2026";
+export const legalUpdated = "30 December 2026";
 /** Shown only when clients can open the portal. Change the date above when it is switched on. */
 const portal = process.env.PORTAL_ENABLED === "true";
 const address = `${company.area}, ${company.city}, ${company.region}, ${company.country}`;
 
 export const privacy: LegalPage = {
   title: "Privacy Policy.", rest: "What we collect and why.",
-  description: "What personal data Subupee Infotech collects on this website, why, who handles it and how to have it deleted.",
-  intro: `This policy covers ${new URL(config.siteUrl).host}. ${site.legalName} decides how the data is used and is responsible for it.`,
+  description: "What personal data Subupee Infotech collects on this website and about businesses we may contact, why, who handles it and how to have it deleted.",
+  intro: `This policy covers ${new URL(config.siteUrl).host} and the business contacts we look up to offer our services. ${site.legalName} decides how the data is used and is responsible for it.`,
   sections: [
-    { title: "What we collect", text: ["Only what you type or choose in a form:"], list: [
+    { title: "What you give us", text: ["On this website we collect what you type or choose in a form:"], list: [
       "Your name and email address.", "Your company or store, and phone or WhatsApp number, if you give them.",
       "Your message, the project choices you make, and the call time and time zone you pick.",
       "If you use the careers form: the kind of work you do and a link to your work, if you give one.",
+    ] },
+    { title: "Business contacts we look up", text: ["We also look for shops and other businesses that may need our services. If yours is one of them, we may have noted these details, even if you never used this site:"], list: [
+      "The business name, address, website and what it sells.", "The phone number and email address published for the business.",
+      "The name of the owner or manager, if it is published.",
+      "Our own notes, such as why we think we can help, where we found the details, and whether we have contacted you.",
+      "We take these from your own website, public business directories and OpenStreetMap, company registers and news or local guides. We do not buy contact lists.",
     ] },
     { title: "What happens in the background", list: [
       "Our server briefly holds your IP address in memory to stop spam and abuse. Our hosting provider also keeps technical logs.",
@@ -35,17 +41,19 @@ export const privacy: LegalPage = {
       "To follow up about your request. If you download the blueprint, we may write once about your launch. There is no newsletter.",
       ...(portal ? ["To run your project page: show the progress, take your answers and exchange files, as part of our agreement with you."] : []),
       "To consider you for work, if you send the careers form. We do not use those details for anything else.",
+      "To see if our services fit a business we looked up and, where the law allows it, to contact that business about them. This is our legitimate interest in finding clients. Where the law asks for your consent first, we will not send you marketing without it.",
       "To keep the site safe from spam and abuse, which is our legitimate interest.",
     ] },
     { title: "Who handles it", text: ["We do not sell your data. These companies process it for us, or when you choose to use them:"], list: [
-      "Vercel hosts this website and receives the forms.", portal ? "Neon stores the forms and client projects in a database. We control who can open it. Vercel keeps the files of client projects in private storage." : "Neon stores the forms in a database, which only we can open.", "Google provides our email, calendar and Google Meet.",
+      "Vercel hosts this website and receives the forms.", portal ? "Neon stores the forms and client projects in a database. We control who can open it. Vercel keeps the files of client projects in private storage." : "Neon stores the forms in a database, which only we can open.", "Google provides our email, calendar and Google Meet, and the spreadsheet where we keep the business contacts we look up.", "Anthropic provides Claude, the AI assistant that helps us find and note those business contacts. A person decides whether to contact you.",
       "Unsplash serves the photos inside our emails, so it can see the IP address of whoever opens them.",
       "Calendly, Loom and WhatsApp, only where the site offers them and you use them. Their own policies then apply.",
     ] },
     { title: "Where it goes", text: ["We work from India, and our providers also use servers in the United States and other countries. When you send a form, your data is handled there."] },
-    { title: "How long we keep it", text: ["For as long as we need it to deal with your request and any project that follows, and for as long as tax or other law requires. After that we delete it. You can ask us to delete it sooner.", `If a request does not become a project, we delete it at most ${retention.enquiries} months after our last contact.`, `Details from the careers form are deleted after ${retention.careers} months at most, unless we are talking to you about a role by then.`, ...(portal ? [`A project page, with its messages and files, is deleted ${retention.projects} months after we close the project, or sooner if you ask. We keep quotes and invoices for as long as tax law requires.`] : [])] },
+    { title: "How long we keep it", text: ["For as long as we need it to deal with your request and any project that follows, and for as long as tax or other law requires. After that we delete it. You can ask us to delete it sooner.", `If a request does not become a project, we delete it at most ${retention.enquiries} months after our last contact.`, `We delete the details of a business we looked up at most ${retention.leads} months after we noted them, unless we are in touch by then. If you ask us to stop, we keep only what we need to make sure we do not contact you again.`, `Details from the careers form are deleted after ${retention.careers} months at most, unless we are talking to you about a role by then.`, ...(portal ? [`A project page, with its messages and files, is deleted ${retention.projects} months after we close the project, or sooner if you ask. We keep quotes and invoices for as long as tax law requires.`] : [])] },
     { title: "Your rights", text: [
-      "You can ask to see, correct, move or delete your data, object to how we use it, or withdraw your consent. It is free. Write to us from the address you used in the form and we will answer within 30 days.",
+      "You can ask to see, correct, move or delete your data, object to how we use it, or withdraw your consent. It is free. Write to us from the address you used in the form, or the one we contacted, and we will answer within 30 days.",
+      "You can tell us at any time to stop contacting you about our services, and we will stop. Reply STOP to our email or write to us. You do not need to give a reason.",
       "If you are not happy with our answer, you can complain to the data protection authority where you live. In India this is the Data Protection Board of India, in the UK the Information Commissioner's Office, and in the EU your national authority.",
     ] },
     { title: "Security", text: ["The site uses encrypted connections, checks and limits what forms accept, and keeps access to our mailbox and records restricted. No system is perfectly safe, so please do not send passwords or card details through a form."] },
