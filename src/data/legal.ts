@@ -28,7 +28,7 @@ export const privacy: LegalPage = {
     ] },
     { title: "What happens in the background", list: [
       "Our server briefly holds your IP address in memory to stop spam and abuse. Our hosting provider also keeps technical logs.",
-      "The public pages set no cookies and run no analytics or advertising trackers. Your browser remembers, for the current visit only, that the opening animation has played.",
+      "The public pages set no cookies and run no analytics or advertising trackers. Your browser remembers, for the current visit only, that the opening animation has played. If you choose a currency, it remembers that until you clear your browser's data. When you send a form, the currency goes with it, so we can answer in the same one.",
     ] },
     ...(portal ? [{ title: "Client project pages", text: ["If we work together, you may get a private project page. It keeps:"], list: [
       "The name and email address of each person you ask us to add.", "Messages, files, and approvals or change requests, with the sender's name, the date and the time.", "The quotes and invoices we share with you there.",

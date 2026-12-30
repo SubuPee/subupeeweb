@@ -1,11 +1,12 @@
-import { capabilities, config, guarantees, money, pricing, site, steps, templates } from "@/data/siteData";
+import { capabilities, config, currencies, forPdf, guarantees, money, pricing, site, steps, templates } from "@/data/siteData";
 import { consoles } from "@/data/previews";
 import { A4, Pdf } from "@/lib/pdf";
 
 const BLUE = "#0022ff", GREY = "#555555", X = 48;
 
-/** Two-page capability and onboarding summary, written from the same data as the site. */
-export async function GET() {
+/** In the currency asked for (?currency=INR), US dollars otherwise. Two-page capability and onboarding summary, written from the same data as the site. */
+export async function GET(request: Request) {
+  const asked = new URL(request.url).searchParams.get("currency"), code = currencies.find((c) => c.code === asked)?.code ?? "USD";
   const pdf = new Pdf();
   const header = (title: string) => {
     pdf.page();
@@ -31,7 +32,7 @@ export async function GET() {
   header("Pricing & Onboarding");
   y = heading("Engagement models", 128);
   for (const p of pricing) {
-    y = pdf.text(`${p.name}: ${p.from === null ? "Custom quote" : `From ${money(p.from.USD)}`} ${p.terms}`, X, y, { size: 11, bold: true });
+    y = pdf.text(`${p.name}: ${p.from === null ? "Custom quote" : `From ${forPdf(money(p.from[code], code))}`} ${p.terms}`, X, y, { size: 11, bold: true });
     for (const pt of p.points) y = pdf.text(`•  ${pt}`, X + 8, y, { color: GREY });
     y += 9;
   }

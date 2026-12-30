@@ -12,6 +12,8 @@ const contact = {
   notes: optional(4000),
   /** Hidden tick box that bots tick. Not a text box: browsers autofill those for real people. */
   trap: z.string().max(500).default(""),
+  /** Currency the visitor was viewing prices in. Their emails and PDFs use it too. */
+  currency: z.enum(currencies.map((c) => c.code)).default("USD"),
 };
 
 export const leadSchema = z.discriminatedUnion("leadType", [
@@ -21,10 +23,8 @@ export const leadSchema = z.discriminatedUnion("leadType", [
     modules: z.array(z.enum(ids(wizard.modules))).min(1, "Choose at least one module.").max(wizard.modules.length),
     template: z.enum(ids(templates)).optional(),
     reference: optional(200),
-    /** Currency the visitor was viewing prices in. */
-    currency: z.enum(currencies.map((c) => c.code)).default("USD"),
     timeline: z.enum(wizard.timelines as [string, ...string[]], "Choose a timeline."),
-    budget: z.enum(wizard.budgets as [string, ...string[]], "Choose a budget range."),
+    budget: z.enum(Object.values(wizard.budgets).flat() as [string, ...string[]], "Choose a budget range."),
   }),
   z.object({ leadType: z.literal("booking"), ...contact, slot: z.string().trim().min(1, "Choose a time.").max(100), timezone: optional(80) }),
   z.object({ leadType: z.literal("access"), ...contact, topic: z.string().trim().min(1).max(200) }),

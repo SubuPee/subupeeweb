@@ -22,3 +22,5 @@ export function PlanPrice({ from }: { from: Record<Currency, number> }) {
   const code = useCurrency();
   return <strong key={code} className={code === "USD" ? "" : "cur-in"}>{money(from[code], code)}</strong>;
 }
+/** The same without its own weight, inside a larger line. */
+export const StartPrice = ({ from }: { from: Record<Currency, number> }) => { const code = useCurrency(); return <>{money(from[code], code)}</>; };

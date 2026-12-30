@@ -3,11 +3,11 @@
 import { useState, type FormEvent } from "react";
 import { downloads } from "@/data/siteData";
 import { sendLead } from "@/lib/actions";
+import { useCurrency } from "@/lib/currency";
 import CtaAction from "./CtaAction";
 import { Field, Honeypot, PrivacyLink, SubmitButton, type FieldErrors } from "./LeadFields";
 
-const { url } = downloads.blueprint;
-function startDownload() {
+function startDownload(url: string) {
   const a = document.createElement("a");
   a.href = url; a.download = url.slice(1);
   document.body.append(a); a.click(); a.remove();
@@ -15,6 +15,7 @@ function startDownload() {
 
 /** Email form for the blueprint PDF. The file downloads by itself once the form is accepted. */
 export default function BlueprintModal() {
+  const url = downloads.blueprint.url(useCurrency());
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
@@ -30,7 +31,7 @@ export default function BlueprintModal() {
     // Only a mistake in the form holds the file back. If our side fails, the visitor still gets what they asked for.
     if (!res.ok && res.fields) { setError(res.error); setFields(res.fields); return; }
     setDone(true);
-    startDownload();
+    startDownload(url);
   }
 
   if (done) {

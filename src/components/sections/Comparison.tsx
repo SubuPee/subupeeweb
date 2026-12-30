@@ -1,4 +1,5 @@
 import { comparison } from "@/data/siteData";
+import { InCurrency } from "../Money";
 
 /** A real table. On small screens it scrolls sideways with the row names pinned. */
 export default function Comparison() {
@@ -13,7 +14,7 @@ export default function Comparison() {
           <caption id="cmp-title" className="sr">Subupee 14-Day Engine compared with a traditional agency and DIY SaaS</caption>
           <thead><tr><td />{comparison.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
           <tbody>
-            {comparison.rows.map((r) => <tr key={r.name}><th scope="row">{r.name}</th>{r.cells.map((c, i) => <td key={i}>{c}</td>)}</tr>)}
+            {comparison.rows.map((r) => <tr key={r.name}><th scope="row">{r.name}</th>{r.cells.map((c, i) => <td key={i}><InCurrency text={c} /></td>)}</tr>)}
           </tbody>
         </table>
       </div>

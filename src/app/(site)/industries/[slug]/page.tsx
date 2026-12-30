@@ -6,10 +6,11 @@ import FaqGroups from "@/components/FaqGroups";
 import Motion from "@/components/Motion";
 import Seam from "@/components/Seam";
 import IndustryDemo from "@/components/sections/IndustryDemo";
+import { StartPrice } from "@/components/sections/PlanPrice";
 import { ShopStage } from "@/components/sections/StorefrontShowcase";
 import { Arrow, CtaButton } from "@/components/ui";
 import { industries } from "@/data/industries";
-import { money, pricing, templates } from "@/data/siteData";
+import { pricing, templates } from "@/data/siteData";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -87,7 +88,7 @@ export default async function IndustryPage({ params }: Props) {
             {pricing.filter((p) => p.from).map((p) => (
               <Link key={p.id} href="/#pricing" className="next-svc" data-card>
                 <span className="next-label">{p.name}, {p.id === "launchpad" ? "web store" : "web store and apps"}</span>
-                <span className="next-name"><small>from</small> {money(p.from!.USD)}</span>
+                <span className="next-name"><small>from</small> <StartPrice from={p.from!} /></span>
                 <span className="svc-go" aria-hidden="true"><Arrow /></span>
               </Link>
             ))}

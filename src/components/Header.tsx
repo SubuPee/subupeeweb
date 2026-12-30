@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { config, legalNav, moreNav, nav, site } from "@/data/siteData";
 import { runAction } from "@/lib/actions";
+import { CurrencySelect } from "./Money";
 import { Mark } from "./ui";
 
 /** Wide screens show the links inline; below 1140px they move into the menu. */
@@ -43,6 +44,7 @@ export default function Header() {
           {nav.map((l) => <Link key={l.href} href={l.href} className="control">{l.label}</Link>)}
         </nav>
         <div className="bar actions">
+          <CurrencySelect />
           <Link href="/#ecommerce-suite" className="control nav-demos">Live Demos</Link>
           <button type="button" className="control control-book" onClick={book}>Book Demo</button>
           <button type="button" className={`control menu-btn ${open ? "is-open" : ""}`} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>

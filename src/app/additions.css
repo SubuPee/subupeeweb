@@ -138,3 +138,9 @@ html:has(dialog[open]) .wa { visibility: hidden; }
 .partners li b { opacity: 0; } .partners li.is-in b { opacity: 1; animation: wl-rise 1s var(--ease-out) both; }
 .partner:focus-visible::before { clip-path: inset(0); } .partner:focus-visible .partner-foot > :first-child { color: #fff; }
 @media (hover: hover) { .partner:hover::before { clip-path: inset(0); } .partner:hover b { translate: 0.06em 0; } .partner:hover .partner-go svg { rotate: 0deg; } .partner:hover .partner-foot > :first-child { color: #fff; } }
+
+/* Currency menu in the header */
+.cur-select { appearance: none; border: 0; padding-right: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 11px center / 9px; color: #fff; cursor: pointer; } .cur-select option { background: #fff; color: var(--ink); }
+@media (hover: hover) { .cur-select:hover { background-color: rgb(255 255 255 / 0.14); } }
+@media (max-width: 480px) { .header { gap: 8px; } .header .actions { gap: 0; } .header .cur-select { padding: 0 18px 0 9px; background-position: right 5px center; } .header .control-book { padding: 0 10px; } .header .menu-btn { padding: 0 9px; } }
+@media (max-width: 350px) { .header .brand-name { display: none; } .header .brand { padding-right: 5px; } }

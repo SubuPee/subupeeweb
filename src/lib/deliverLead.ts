@@ -8,6 +8,7 @@ import { meetingEmail } from "./meetingEmail";
 import { mailReady, sendMail, type Mail } from "./mailer";
 import { createRateLimit } from "./rateLimit";
 import { markNotEmailed, recordEnquiry } from "./studio/enquiries";
+import { VIEWED } from "./studio/labels";
 
 const nameOf = (list: { id: string; name: string }[], id?: string) => list.find((x) => x.id === id)?.name ?? "";
 
@@ -19,11 +20,12 @@ function describe(lead: Lead): [string, string][] {
       ["Path", nameOf(wizard.paths, lead.path)],
       ["Platforms & modules", lead.modules.map((m) => nameOf(wizard.modules, m)).join(", ")],
       ["Template", nameOf(templates, lead.template)], ["Similar to", lead.reference],
-      ["Timeline", lead.timeline], ["Budget", lead.budget], ["Viewed prices in", lead.currency],
+      ["Timeline", lead.timeline], ["Budget", lead.budget],
     );
   } else if (lead.leadType === "booking") rows.push(["Requested time", lead.slot], ["Time zone", lead.timezone]);
   else if (lead.leadType === "access") rows.push(["Asked for", lead.topic]);
   else if (lead.leadType === "careers") rows.push(["Does", lead.role], ["Link to their work", lead.link]);
+  if (lead.leadType !== "careers") rows.push([VIEWED, lead.currency]);
   rows.push(["Notes", lead.notes]);
   return rows.filter(([, v]) => v);
 }

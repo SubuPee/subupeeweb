@@ -1,4 +1,5 @@
 import type { Prefill } from "@/data/siteData";
+import { getCurrency } from "./currency";
 import type { LeadInput } from "./leadSchema"; // types only, so zod stays out of the browser bundle
 
 /** What a button anywhere on the site can ask for. Plain data, so server components can pass it along. */
@@ -29,7 +30,7 @@ export function scrollToId(id: string) {
 export type LeadResult = { ok: true; meeting?: boolean } | { ok: false; error: string; fields?: Record<string, string[] | undefined> };
 export async function sendLead(lead: LeadInput): Promise<LeadResult> {
   try {
-    const res = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) });
+    const res = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...lead, currency: getCurrency() }) });
     return await res.json();
   } catch {
     return { ok: false, error: "The connection failed. Your details are still here, so please try again." };

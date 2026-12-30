@@ -38,7 +38,7 @@ export type ConsoleId = "super" | "orders" | "stock" | "vendors" | "revenue";
 export type Console = {
   id: ConsoleId; name: string; text: string;
   /** Big figure over the chart: the latest value, or the sum when `total` is set. */
-  chart: { label: string; note: string; labels: string[]; values: number[]; prefix?: string; total?: boolean };
+  chart: { label: string; note: string; labels: string[]; values: number[]; money?: boolean; total?: boolean };
   /** The first permission also decides who can use the controls on the screen. */
   permissions: { label: string; roles: Role[] }[];
 };
@@ -63,12 +63,12 @@ export const consoles: Console[] = [
   },
   {
     id: "vendors", name: "Vendor & Partner Portal", text: "Vendors manage their catalogue; you approve and pay out.",
-    chart: { label: "Vendor sales this week", note: "+24% on last week", labels: ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5", "Wk 6"], values: [18900, 20300, 21400, 24800, 23100, 28600], prefix: "$" },
+    chart: { label: "Vendor sales this week", note: "+24% on last week", labels: ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5", "Wk 6"], values: [18900, 20300, 21400, 24800, 23100, 28600], money: true },
     permissions: [{ label: "Approve vendors", roles: staff }, { label: "Release payouts", roles: owner }, { label: "Edit commission", roles: owner }, { label: "View vendors", roles: all }],
   },
   {
     id: "revenue", name: "Executive Revenue & Analytics Dashboard", text: "Revenue, margin and channel performance for leadership.",
-    chart: { label: "Revenue in June", note: "+11% on May", labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], values: [84200, 91800, 97500, 104300, 115700, 128400], prefix: "$" },
+    chart: { label: "Revenue in June", note: "+11% on May", labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], values: [84200, 91800, 97500, 104300, 115700, 128400], money: true },
     permissions: [{ label: "Set targets", roles: staff }, { label: "Share reports", roles: staff }, { label: "Export financials", roles: owner }, { label: "View analytics", roles: all }],
   },
 ];

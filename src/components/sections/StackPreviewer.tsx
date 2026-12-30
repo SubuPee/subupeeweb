@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { heroProducts as products } from "@/data/previews";
-import { money } from "@/data/siteData";
+import { useSample } from "@/lib/currency";
 
 type Channel = "Web" | "App";
 type Order = { id: number; product: number; channel: Channel };
@@ -52,6 +52,7 @@ function useCount(value: number) {
 
 /** One sample store on three surfaces. Buying on the web shop or the phone sends the sale to the dashboard. */
 export default function StackPreviewer() {
+  const money = useSample();
   const [s, order] = useReducer(reduce, START);
   const [web, setWeb] = useState(0);
   const [running, setRunning] = useState(false);

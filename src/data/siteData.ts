@@ -38,7 +38,8 @@ export const company = {
 
 /** Files in /public, made by `npm run generate:pdf` and `npm run generate:nda`. */
 export const downloads = {
-  blueprint: { url: "/Subupee-2026-Ecommerce-App-Blueprint.pdf", cta: "Download 2026 E-Commerce & App Blueprint (PDF)" },
+  /** One file per currency; US dollars has the plain name. */
+  blueprint: { url: (code: Currency) => `/Subupee-2026-Ecommerce-App-Blueprint${code === "USD" ? "" : `-${code}`}.pdf`, cta: "Download 2026 E-Commerce & App Blueprint (PDF)" },
   nda: "/Subupee-Mutual-NDA.pdf",
 };
 
@@ -47,7 +48,7 @@ export const site = {
   legalName: "Subupee Infotech",
   tagline: "Productized e-commerce and custom engineering studio",
   description: "Launch a white-label B2C/B2B storefront with admin dashboards and Android & iOS apps in 14 days, or hire our engineers for custom web, mobile, API and payment builds.",
-  pdf: "/subupee-capability-summary.pdf",
+  pdf: (code: Currency) => `/subupee-capability-summary.pdf${code === "USD" ? "" : `?currency=${code}`}`,
 };
 
 /** Partner companies, shown after Selected work. */
@@ -143,6 +144,10 @@ export const markets = [
       lang: "ar", price: "AED 200", tax: "AED 10", total: "AED 210", courier: "Aramex", taxNote: "5% VAT",
       words: { title: "إيصال", item: "سماعات لاسلكية", tax: "ضريبة القيمة المضافة 5%", shipping: "الشحن،", free: "مجاني", total: "الإجمالي", pay: "طرق الدفع" },
     },
+  },
+  {
+    name: "United Kingdom", currency: "GBP £", payments: ["Stripe", "Adyen", "PayPal"], local: "VAT lines on invoices, prices in pounds", shipping: ["DHL", "FedEx"],
+    receipt: { lang: "en", price: "£50.00", tax: "£10.00", total: "£60.00", courier: "DHL", taxNote: "20% VAT", words: { ...receiptEn, tax: "VAT 20%" } },
   },
   {
     name: "Europe", currency: "EUR €", payments: ["Stripe", "Adyen", "PayPal"], local: "VAT by country, cookie and consent settings", shipping: ["DHL", "FedEx"],
@@ -435,15 +440,16 @@ export const projects: Project[] = [
   },
 ];
 
-/* ---------- Comparison ---------- */
+/* ---------- Comparison ----------
+ * {n} is a figure from `estimates`, shown in the visitor's currency. */
 export const comparison = {
   columns: ["Subupee 14-Day Engine", "Traditional Agency", "DIY SaaS"],
   rows: [
     { name: "Time to launch", cells: ["14 days", "3–6 months", "2–4 weeks, web only"] },
-    { name: "Native Android & iOS apps", cells: ["Included, 5+ templates", "$15,000+ extra", "Expensive monthly plugins"] },
+    { name: "Native Android & iOS apps", cells: ["Included, 5+ templates", "{15000}+ extra", "Expensive monthly plugins"] },
     { name: "B2B wholesale + B2C hybrid", cells: ["Built in", "Custom build", "Enterprise tiers only"] },
     { name: "Source code & IP ownership", cells: ["Full source code, yours to run and change", "Yours", "Locked to the platform"] },
-    { name: "Ongoing platform tax", cells: ["$0, self-hosted", "$0", "$100–$2,000+/mo + % transaction fees"] },
+    { name: "Ongoing platform tax", cells: ["{0}, self-hosted", "{0}", "{100}–{2000}+/mo + % transaction fees"] },
   ],
   note: "Apps come with the Omnichannel Suite. Agency and SaaS figures are our own estimates of typical ranges, not any named company. The 14 days start once we have your brand assets, product data and gateway accounts. Hosting and payment gateway fees apply whichever you choose.",
 };
@@ -462,6 +468,22 @@ export const money = (n: number, code: Currency = "USD") => {
   const c = currencies.find((x) => x.code === code)!;
   return `${c.symbol}${n.toLocaleString(c.locale)}`;
 };
+/** Our own rough estimates of what others charge, rounded for each currency. The key is the US dollar figure. */
+const estimates: Record<number, Record<Currency, number>> = {
+  0: { USD: 0, AED: 0, GBP: 0, EUR: 0, INR: 0 },
+  100: { USD: 100, AED: 370, GBP: 80, EUR: 95, INR: 8500 },
+  2000: { USD: 2000, AED: 7500, GBP: 1600, EUR: 1900, INR: 165000 },
+  15000: { USD: 15000, AED: 55000, GBP: 12000, EUR: 14000, INR: 1250000 },
+  25000: { USD: 25000, AED: 92000, GBP: 20000, EUR: 23000, INR: 2100000 },
+  60000: { USD: 60000, AED: 220000, GBP: 48000, EUR: 56000, INR: 5000000 },
+};
+export const inCurrency = (text: string, code: Currency) => text.replace(/\{(\d+)\}/g, (_, n) => money(estimates[Number(n)][code], code))
+  .replace("–AED\u00a0", "–"); // "AED 370–7,500", not the code twice
+/** Made-up amounts in the previews. Whole multipliers, so that every sum still adds up; these are not exchange rates. */
+const SAMPLE: Record<Currency, number> = { USD: 1, AED: 4, GBP: 1, EUR: 1, INR: 80 };
+export const sample = (n: number, code: Currency) => money(n * SAMPLE[code], code);
+/** The fonts in our PDFs have no rupee sign. */
+export const forPdf = (s: string) => s.replace(/–₹/g, "–").replace(/₹/g, "Rs\u00a0");
 export const pricingNote = "Prices exclude taxes, which your written quote shows if they apply · Milestone-based billing.";
 export const pricing: { id: string; name: string; note: string; from: Record<Currency, number> | null; terms: string; badge?: string; points: string[]; cta: string; prefill: Prefill }[] = [
   {
@@ -499,7 +521,14 @@ export const wizard = {
   /** Ticked for you when a path is chosen. */
   defaults: { suite: ["web", "admin", "payments"], custom: [], integration: ["payments", "apis"], pod: [] } as Record<PathId, ModuleId[]>,
   timelines: ["Launch in 14 Days", "1–2 Months", "Ongoing Retainer"],
-  budgets: ["$1.5k–$3k", "$3k–$5k", "$5k–$10k", "$10k+"],
+  /** The same four steps in each currency. */
+  budgets: {
+    USD: ["$1.5k–$3k", "$3k–$5k", "$5k–$10k", "$10k+"],
+    AED: ["AED 5.5k–11k", "AED 11k–18k", "AED 18k–37k", "AED 37k+"],
+    GBP: ["£1.2k–£2.4k", "£2.4k–£4k", "£4k–£8k", "£8k+"],
+    EUR: ["€1.4k–€2.8k", "€2.8k–€4.6k", "€4.6k–€9k", "€9k+"],
+    INR: ["₹1.25L–₹2.5L", "₹2.5L–₹4L", "₹4L–₹8L", "₹8L+"],
+  } as Record<Currency, string[]>,
 };
 
 /* ---------- Guarantees ---------- */

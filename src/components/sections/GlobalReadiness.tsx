@@ -2,13 +2,17 @@
 
 import { useState } from "react";
 import { markets } from "@/data/siteData";
+import { useCurrency } from "@/lib/currency";
 
 /**
  * Pick a market and the printer feeds out a receipt the way a shopper there would get it:
  * currency, tax line, payment options, courier and, for the Middle East, Arabic right to left.
  */
 export default function GlobalReadiness() {
-  const [active, setActive] = useState(0);
+  const code = useCurrency();
+  // Opens on the market of the chosen currency, until the visitor picks one here.
+  const [picked, setActive] = useState<{ i: number; code: string } | null>(null);
+  const active = picked?.code === code ? picked.i : markets.findIndex((x) => x.currency.startsWith(code));
   const m = markets[active], r = m.receipt, w = r.words;
   return (
     <section id="global" className="ready dark">
@@ -20,7 +24,7 @@ export default function GlobalReadiness() {
         <div className="mkt" data-card>
           <div className="mkt-pick" role="group" aria-label="Choose a market">
             {markets.map((x, i) => (
-              <button key={x.name} type="button" aria-pressed={i === active} aria-controls="market-details" onClick={() => setActive(i)}>
+              <button key={x.name} type="button" aria-pressed={i === active} aria-controls="market-details" onClick={() => setActive({ i, code })}>
                 <span>{x.name}</span><small>{x.currency}</small>
               </button>
             ))}

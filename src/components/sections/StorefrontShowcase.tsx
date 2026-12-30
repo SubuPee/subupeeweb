@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { industryOf } from "@/data/industries";
 import { storefronts } from "@/data/previews";
-import { money, templates, type Prefill } from "@/data/siteData";
+import { templates, type Prefill } from "@/data/siteData";
+import { useSample } from "@/lib/currency";
 import CtaAction from "../CtaAction";
 import DemoActions from "../DemoActions";
 
@@ -62,6 +63,7 @@ function Actions({ t }: { t: Template }) {
 
 /** One working sample store. Also shown on its industry page. */
 export function ShopStage({ t }: { t: Template }) {
+  const money = useSample();
   const shop = storefronts[t.id];
   const [chip, setChip] = useState(0);
   const [cart, setCart] = useState(0);

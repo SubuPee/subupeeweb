@@ -1,11 +1,13 @@
-/** Writes public/Subupee-2026-Ecommerce-App-Blueprint.pdf. Run: npm run generate:pdf */
-import { company, config, money, pricing } from "../src/data/siteData";
+/** Writes public/Subupee-2026-Ecommerce-App-Blueprint.pdf, and one more for each other currency. Run: npm run generate:pdf */
+import { company, config, currencies, downloads, forPdf, inCurrency, money, pricing, type Currency } from "../src/data/siteData";
 import { C, createPdf, H, INNER, M, W } from "./pdf-kit";
 
-const pdf = createPdf("Subupee-2026-Ecommerce-App-Blueprint.pdf", { Title: "The 2026 Omnichannel E-Commerce & Mobile App Blueprint", Subject: "B2C/B2B storefronts, dashboards and native apps in 14 days" }, 5);
+function blueprint(code: Currency) {
+const est = (s: string) => forPdf(inCurrency(s, code));
+const pdf = createPdf(downloads.blueprint.url(code).slice(1), { Title: "The 2026 Omnichannel E-Commerce & Mobile App Blueprint", Subject: "B2C/B2B storefronts, dashboards and native apps in 14 days" }, 5);
 const { text, box, rule, mark, measure } = pdf;
 const host = config.siteUrl.replace(/^https?:\/\//, "");
-const from = (id: string) => `From ${money(pricing.find((p) => p.id === id)!.from!.USD)}`;
+const from = (id: string) => `From ${forPdf(money(pricing.find((p) => p.id === id)!.from![code], code))}`;
 
 /** Brand line, section label and heading. Returns the y where the content starts. */
 function heading(label: string, title: string, rest: string) {
@@ -34,13 +36,16 @@ text("Serving US, UK, EU, UAE & Global Markets", M, 778, { size: 9, color: C.onD
 y = heading("The problem & the solution", "Two costly routes.", "One that ships in 14 days.");
 const half = (INNER - 10) / 2;
 ([
-  ["SaaS platform lock-in", "$100\u2013$2,000+/mo", "in recurring fees", ["Rigid mobile wrappers", "Gated B2B wholesale pricing", "Zero source code ownership"]],
-  ["Traditional agency builds", "$25,000\u2013$60,000+", "before you launch", ["3\u20136 months timeline", "Disconnected teams"]],
+  ["SaaS platform lock-in", est("{100}\u2013{2000}+/mo"), "in recurring fees", ["Rigid mobile wrappers", "Gated B2B wholesale pricing", "Zero source code ownership"]],
+  ["Traditional agency builds", est("{25000}\u2013{60000}+"), "before you launch", ["3\u20136 months timeline", "Disconnected teams"]],
 ] as const).forEach(([name, price, note, points], i) => {
   const x = M + i * (half + 10);
   box(x, y, half, 192, C.paper);
   text(name, x + 18, y + 18, { size: 11, font: "semibold", width: half - 36 });
-  text(price, x + 18, y + 46, { size: 23, font: "semibold", track: -0.055, width: half - 36 });
+  // Dirhams and rupees are longer, so they are set as large as one line allows.
+  let big = 23;
+  while (pdf.doc.font("semibold").fontSize(big).widthOfString(price, { characterSpacing: big * -0.055 }) > half - 38) big -= 0.5;
+  text(price, x + 18, y + 46 + (23 - big) * 0.8, { size: big, font: "semibold", track: -0.055, width: half - 36 });
   let py = text(note, x + 18, y + 75, { size: 10, color: C.dim, width: half - 36 }) + 14;
   for (const p of points) {
     rule(x + 18, py, half - 36);
@@ -73,7 +78,7 @@ function table(head: Cell[], rows: Cell[][], widths: number[], strong: number, t
   return ty;
 }
 table(["", "SaaS platform", "Traditional agency", "Subupee"], [
-  ["Cost", "$100\u2013$2,000+/mo, recurring", "$25,000\u2013$60,000+", `${from("launchpad")}, one-time`],
+  ["Cost", est("{100}\u2013{2000}+/mo, recurring"), est("{25000}\u2013{60000}+"), `${from("launchpad")}, one-time`],
   ["Mobile apps", "Rigid wrappers", "Built from scratch", "Native Android & iOS"],
   ["B2B wholesale", "Gated pricing", "Custom build", "Built in"],
   ["Source code", "Never yours", "Yours", "Handed over in full"],
@@ -180,4 +185,7 @@ text(`${host}/#onboard`, M + 26, y + 118, { size: 11, font: "semibold", color: C
 text(`Email: ${config.email}`, M + 26, y + 155, { size: 10.5, font: "semibold", color: C.white, width: 300, link: `mailto:${config.email}` });
 text("Portfolio: Nook, TravGenie, Bloom, Chauffeur Group & more.", M + 26, y + 173, { size: 10, color: C.onDark, width: 320, max: y + ctaH - 12 });
 
-pdf.save().catch((e) => { console.error(e); process.exitCode = 1; });
+return pdf.save();
+}
+
+(async () => { for (const c of currencies) await blueprint(c.code); })().catch((e) => { console.error(e); process.exitCode = 1; });

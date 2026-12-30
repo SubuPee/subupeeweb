@@ -1,5 +1,6 @@
 import "server-only";
-import type { DocStatus, Part } from "./labels";
+import { currencies } from "@/data/siteData";
+import { VIEWED, type DocStatus, type Part } from "./labels";
 import { requireUser } from "./auth";
 import { query, tx } from "./db";
 import { addDays, docNumber, financialYear, missing, today, totals, type DocData, type Item, type Kind, type Settings } from "./gst";
@@ -26,7 +27,7 @@ export async function createDocument(kind: Kind, enquiryId?: string): Promise<st
   const s = await getSettings(), from = enquiryId ? await getEnquiry(enquiryId) : null;
   const data: DocData = {
     client: { name: printable(from?.company || from?.name || ""), email: from?.email ?? "", address: "", india: true, country: "", state: "", gstin: "" },
-    currency: "INR", items: [blankItem(s)], discount: 0, exportTax: s.lut ? "lut" : "igst", fx: 0,
+    currency: currencies.find((c) => c.code === from?.details.find(([k]) => k === VIEWED)?.[1])?.code ?? "INR", items: [blankItem(s)], discount: 0, exportTax: s.lut ? "lut" : "igst", fx: 0,
     days: kind === "quote" ? s.validDays : s.dueDays, notes: kind === "quote" ? s.quoteTerms : s.invoiceTerms, ref: "",
   };
   const [row] = await query<{ id: string }>("insert into documents (kind, data, enquiry_id) values ($1, $2, $3) returning id", [kind, data, from?.id ?? null]);

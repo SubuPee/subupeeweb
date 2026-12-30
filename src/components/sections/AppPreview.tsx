@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { appScreens, heroProducts as products, roomPhoto, type ScreenId } from "@/data/previews";
-import { appDemos, money } from "@/data/siteData";
+import { appDemos } from "@/data/siteData";
+import { useSample } from "@/lib/currency";
 import DemoActions from "../DemoActions";
 
 const STAGES = ["Order confirmed", "Packed", "Out for delivery", "Delivered"];
@@ -12,6 +13,7 @@ const ADDRESSES = [{ name: "Home", text: "18 Alder Street" }, { name: "Studio", 
 const Shot = ({ src, size = "130px" }: { src: string; size?: string }) => <span className="ph-shot"><Image src={src} alt="" fill sizes={size} /></span>;
 
 export default function AppPreview() {
+  const money = useSample();
   const [os, setOs] = useState<"iOS" | "Android">("iOS");
   const [screen, setScreen] = useState<ScreenId>("home");
   const [pick, setPick] = useState(1);

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Money } from "../Money";
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;
 
@@ -36,8 +37,8 @@ export const capabilityArt = [
   </svg>,
   // Payments: a hand of cards fans out.
   <div key="pay" className="ca-pay">
-    {[["Split payout", "₹8,400"], ["Subscription", "€29"], ["Checkout", "$120.00"]].map(([t, a], i) => (
-      <div key={t} style={v({ "--n": i - 1 })}><span>{t}</span><b>{a}</b></div>
+    {([["Split payout", 84], ["Subscription", 29], ["Checkout", 120]] as const).map(([t, a], i) => (
+      <div key={t} style={v({ "--n": i - 1 })}><span>{t}</span><b><Money n={a} /></b></div>
     ))}
   </div>,
 ];

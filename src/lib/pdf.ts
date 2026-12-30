@@ -4,7 +4,7 @@ export const A4 = { w: 595, h: 842 };
 // Helvetica advance widths for characters 32–126, in thousandths of the font size.
 const W = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
 // Typographic characters mapped to their WinAnsi codes.
-const WIN: Record<string, number> = { "‘": 0x91, "’": 0x92, "“": 0x93, "”": 0x94, "•": 0x95, "–": 0x96, "—": 0x97, "·": 0xb7, "→": 0x96 };
+const WIN: Record<string, number> = { "€": 0x80, "‘": 0x91, "’": 0x92, "“": 0x93, "”": 0x94, "•": 0x95, "–": 0x96, "—": 0x97, "·": 0xb7, "→": 0x96 };
 
 const width = (s: string, size: number, bold: boolean) => [...s].reduce((n, c) => n + (W[c.charCodeAt(0) - 32] ?? 556), 0) / 1000 * size * (bold ? 1.07 : 1);
 const escape = (s: string) => [...s].map((c) => {

@@ -42,7 +42,7 @@ const COPY: Record<Exclude<Lead["leadType"], "careers">, Copy> = {
   blueprint_download: {
     subject: "Your 2026 E-Commerce & App Blueprint", title: "Your blueprint is ready.",
     intro: "Thank you for downloading the 2026 E-Commerce & App Blueprint. Keep this email: the link below opens it any time.",
-    button: ["Download the PDF", downloads.blueprint.url],
+    button: ["Download the PDF", ""], // the address depends on the currency: see greeting()
     next: [
       ["Read the 14-day roadmap", "It shows what happens on each day, and what we need from you to start."],
       ["Compare the tiers", "See what each one includes and which fits your store."],
@@ -138,11 +138,13 @@ export function greeting(lead: Lead, meeting = false): Mail {
   if (lead.leadType === "careers") return careersReply(lead);
   const apps = wantsApps(lead);
   const appRequest = apps && lead.leadType === "access";
-  const c = appRequest ? APP_REQUEST : meeting ? BOOKED : COPY[lead.leadType];
+  const blueprint = downloads.blueprint.url(lead.currency);
+  const wording = appRequest ? APP_REQUEST : meeting ? BOOKED : COPY[lead.leadType];
+  const c: Copy = { ...wording, button: [wording.button[0], wording.button[1] || blueprint] };
   const hello = hail(lead.name);
   const slot = lead.leadType === "booking" ? readSlot(lead.slot, lead.timezone) : null;
   const details = summary(lead);
-  const currency: Currency = lead.leadType === "project" ? lead.currency : "USD";
+  const { currency } = lead;
   const place = `${company.area}, ${company.city}, ${company.country}`;
   const why = `You are receiving this because this address was entered in a form on ${new URL(config.siteUrl).host}. If that was not you, you can ignore it.`;
   const isBlueprint = lead.leadType === "blueprint_download";
@@ -194,7 +196,7 @@ ${text(esc(hello), "font-size:17px;font-weight:600;color:#ffffff;padding-bottom:
     row({ bg: C.white, pad: "8px 36px 18px", html: answer(faqs[0]) }, { bg: C.white, pad: "8px 36px 18px", html: answer(faqs[1]) }),
     row({ bg: C.white, pad: "8px 36px 26px", html: answer(faqs[2]) }, { bg: C.white, pad: "8px 36px 26px", html: answer(faqs[3]) }),
     ...[0, 2].map((i) => row(...guarantees.slice(i, i + 2).map((g, j) => ({ bg: (i / 2 + j) % 2 ? MID : LILAC, pad: "24px 36px", html: `<div style="font-size:18px;line-height:1.3;font-weight:600;color:${C.ink};padding-bottom:4px">${esc(g.title)}</div>${small(g.text, C.ink)}` })))),
-    row({ bg: C.blue, html: tileTitle(isBlueprint ? "Rather talk it through?" : "Read the 2026 blueprint while you wait", "#ffffff") + small(isBlueprint ? "Book a free 15-minute call with an engineer about your store." : "Five pages on the suite, the 14-day launch roadmap and what each tier costs.", "#e3e7ff") + `<div style="padding-top:18px">${isBlueprint ? button("Book a call", link("/#top"), "#ffffff", C.ink) : button("Download the PDF", link(downloads.blueprint.url), "#ffffff", C.ink)}</div>` }),
+    row({ bg: C.blue, html: tileTitle(isBlueprint ? "Rather talk it through?" : "Read the 2026 blueprint while you wait", "#ffffff") + small(isBlueprint ? "Book a free 15-minute call with an engineer about your store." : "Five pages on the suite, the 14-day launch roadmap and what each tier costs.", "#e3e7ff") + `<div style="padding-top:18px">${isBlueprint ? button("Book a call", link("/#top"), "#ffffff", C.ink) : button("Download the PDF", link(blueprint), "#ffffff", C.ink)}</div>` }),
     row(
       { bg: C.ink, html: `${text("Have a question already?<br><b>Just reply to this email.</b>", "color:#ffffff")}${text(`Warm regards,<br><b>Team ${esc(site.legalName)}</b>`, "padding-top:14px;color:#ffffff")}` },
       { bg: C.ink, html: `<div style="font-size:14px;line-height:1.9">${([["E-commerce suite", "/#ecommerce-suite"], ["Services", "/#services"], ["Work", "/#work"], ["Pricing", "/#pricing"], ["FAQ", "/#faq"]] as const).map(([l, h]) => `<a href="${esc(link(h))}" style="color:#ffffff;padding-right:16px;white-space:nowrap">${l}</a> `).join("")}</div><div style="padding-top:12px;font-size:13px;line-height:1.6;color:#b0b0b0">${esc(site.legalName)}, ${esc(place)}<br>${esc(why)} <a href="${esc(link("/privacy"))}" style="color:#ffffff">Privacy Policy</a></div>` },
@@ -207,7 +209,7 @@ ${text(esc(hello), "font-size:17px;font-weight:600;color:#ffffff;padding-bottom:
       hello, c.intro, apps && APP_NOTICE.toUpperCase(), slot && `${meeting ? "Time" : "Requested time"}: ${slot.day}, ${slot.time} (${slot.zone} time)`, details.map(([k, v]) => `${k}: ${v}`).join("\n"),
       `What happens next\n${c.next.map(([t, d], i) => `${i + 1}. ${t}. ${d}`).join("\n")}`,
       c.prepare && `${c.prepare.title}\n${c.prepare.items.map((x) => `- ${x}`).join("\n")}`,
-      `${c.button[0]}: ${link(c.button[1])}`, `Blueprint (PDF): ${link(downloads.blueprint.url)}`,
+      `${c.button[0]}: ${link(c.button[1])}`, `Blueprint (PDF): ${link(blueprint)}`,
       "Have a question already? Just reply to this email.", `Warm regards,\nTeam ${site.legalName}`, `${place}\n${why}\nPrivacy Policy: ${link("/privacy")}`,
     ].filter(Boolean).join("\n\n"),
     html: page(c.subject, apps ? `${APP_NOTICE} ${c.intro}` : c.intro, rows, true),

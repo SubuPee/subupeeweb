@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { applications, channels, heroProducts, orderStages, queue, reorderPoint, roles, stockLevels, stores, warehouses, type Console, type ConsoleId, type Role } from "@/data/previews";
-import { money } from "@/data/siteData";
+import { useSample } from "@/lib/currency";
 
 type Kpi = { label: string; value: ReactNode; note: string };
 type ScreenProps = { c: Console };
@@ -36,10 +36,10 @@ function Frame({ c, kpis, title, children }: { c: Console; kpis: [Kpi, Kpi]; tit
 
 /** Columns printed as halftone dots, from zero. Pointing at one puts its value in the headline. */
 function DotChart({ c }: { c: Console }) {
-  const { label, note, labels, values, prefix = "", total } = c.chart;
+  const { label, note, labels, values, money: isMoney, total } = c.chart, money = useSample();
   const [at, setAt] = useState(-1);
   const max = Math.max(...values);
-  const show = (n: number) => prefix + n.toLocaleString("en-US");
+  const show = (n: number) => (isMoney ? money(n) : n.toLocaleString("en-US"));
   const rest = total ? values.reduce((a, b) => a + b, 0) : values[values.length - 1];
   const lit = at < 0 ? (total ? -1 : values.length - 1) : at;
   return (
@@ -79,6 +79,7 @@ function StoresScreen({ c }: ScreenProps) {
 }
 
 function OrdersScreen({ c }: ScreenProps) {
+  const money = useSample();
   const [stage, setStage] = useState(queue.map((q) => q.stage));
   const count = (n: number) => stage.filter((s) => s === n).length;
   return (
@@ -137,11 +138,12 @@ function StockScreen({ c }: ScreenProps) {
 }
 
 function VendorsScreen({ c }: ScreenProps) {
+  const money = useSample();
   const [done, setDone] = useState<("" | "Approved" | "Declined")[]>(applications.map(() => ""));
   const waiting = done.filter((d) => !d).length;
   const set = (n: number, v: "" | "Approved" | "Declined") => setDone(done.map((d, k) => (k === n ? v : d)));
   return (
-    <Frame c={c} title="Applications" kpis={[{ label: "Active vendors", value: 26 + done.filter((d) => d === "Approved").length, note: waiting ? `${waiting} waiting for review` : "Nothing to review" }, { label: "Next payout", value: "$18,240", note: "Friday" }]}>
+    <Frame c={c} title="Applications" kpis={[{ label: "Active vendors", value: 26 + done.filter((d) => d === "Approved").length, note: waiting ? `${waiting} waiting for review` : "Nothing to review" }, { label: "Next payout", value: money(18240), note: "Friday" }]}>
       <ul className="ven">
         {applications.map((v, n) => (
           <li key={v.name} className={done[n] ? `is-${done[n].toLowerCase()}` : ""}>
@@ -160,11 +162,12 @@ function VendorsScreen({ c }: ScreenProps) {
 }
 
 function RevenueScreen({ c }: ScreenProps) {
+  const money = useSample();
   const [targets, setTargets] = useState(channels.map((x) => x.target));
   const step = (n: number, by: number) => setTargets(targets.map((t, k) => (k === n ? Math.min(90000, Math.max(2000, t + by)) : t)));
   const met = channels.filter((x, n) => x.revenue >= targets[n]).length;
   return (
-    <Frame c={c} title="Channels against target" kpis={[{ label: "On target", value: `${met}/${channels.length}`, note: met === channels.length ? "Every channel" : "Channels this month" }, { label: "Average order", value: "$74", note: "+$3 on May" }]}>
+    <Frame c={c} title="Channels against target" kpis={[{ label: "On target", value: `${met}/${channels.length}`, note: met === channels.length ? "Every channel" : "Channels this month" }, { label: "Average order", value: money(74), note: `+${money(3)} on May` }]}>
       <ul className="scr-rows">
         {channels.map((x, n) => {
           const ok = x.revenue >= targets[n];

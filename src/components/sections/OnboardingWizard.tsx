@@ -9,8 +9,8 @@ import { Field, Honeypot, PrivacyLink, SubmitButton, type FieldErrors } from "..
 import { Arrow } from "../ui";
 
 const STEPS = ["Choose your path", "Platforms and modules", "Timeline and budget", "Project brief"];
-type Draft = { path: PathId | ""; modules: ModuleId[]; template: TemplateId | ""; reference: string; request: string; timeline: string; budget: string };
-const EMPTY: Draft = { path: "", modules: [], template: "", reference: "", request: "", timeline: "", budget: "" };
+type Draft = { path: PathId | ""; modules: ModuleId[]; template: TemplateId | ""; reference: string; request: string; timeline: string; budget: number };
+const EMPTY: Draft = { path: "", modules: [], template: "", reference: "", request: "", timeline: "", budget: -1 };
 
 /** Starting price for the current choices, taken from the published pricing. */
 function estimate(d: Draft, currency: Currency) {
@@ -55,7 +55,7 @@ export default function OnboardingWizard() {
   const problem = [
     d.path ? "" : "Choose a path to continue.",
     d.modules.length ? "" : "Choose at least one module.",
-    d.timeline && d.budget ? "" : "Choose a timeline and a budget range.",
+    d.timeline && d.budget >= 0 ? "" : "Choose a timeline and a budget range.",
   ][step];
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -65,8 +65,8 @@ export default function OnboardingWizard() {
     const get = (k: string) => String(f.get(k) ?? "");
     setBusy(true); setError(""); setFields({});
     const res = await sendLead({
-      leadType: "project", currency, path: d.path as PathId, modules: d.modules, template: d.template || undefined, reference: d.reference,
-      timeline: d.timeline, budget: d.budget, name: get("name"), email: get("email"), company: get("company"), phone: get("phone"), notes: get("notes"), trap: get("trap"),
+      leadType: "project", path: d.path as PathId, modules: d.modules, template: d.template || undefined, reference: d.reference,
+      timeline: d.timeline, budget: wizard.budgets[currency][d.budget], name: get("name"), email: get("email"), company: get("company"), phone: get("phone"), notes: get("notes"), trap: get("trap"),
     });
     setBusy(false);
     if (!res.ok) { setError(res.error); setFields(res.fields ?? {}); return; }
@@ -76,8 +76,9 @@ export default function OnboardingWizard() {
   }
 
   const est = estimate(d, currency);
+  // The budget is kept as a step, so changing the currency keeps the choice.
   const radio = (name: "timeline" | "budget", options: string[]) => (
-    <div className="pills">{options.map((o) => <label key={o} className="pill"><input type="radio" name={name} checked={d[name] === o} onChange={() => { setD({ ...d, [name]: o }); setError(""); }} /><span>{o}</span></label>)}</div>
+    <div className="pills">{options.map((o, i) => <label key={o} className="pill"><input type="radio" name={name} checked={d[name] === (name === "budget" ? i : o)} onChange={() => { setD({ ...d, [name]: name === "budget" ? i : o }); setError(""); }} /><span>{o}</span></label>)}</div>
   );
 
   return (
@@ -101,7 +102,7 @@ export default function OnboardingWizard() {
           <h3 ref={heading} tabIndex={-1} className="wiz-title">Thanks, {sent.name.split(" ")[0]}. Your brief is in.</h3>
           <p className="dim">Now book your 15-minute discovery call, and we will come prepared.</p>
           <BookingPanel known={sent} />
-          <a className="wiz-pdf" href={site.pdf} download><b>Capability & Onboarding Summary</b>{" "}<span>Download PDF</span></a>
+          <a className="wiz-pdf" href={site.pdf(currency)} download><b>Capability & Onboarding Summary</b>{" "}<span>Download PDF</span></a>
         </div>
       ) : (
         <form className="form wiz" onSubmit={submit}>
@@ -141,7 +142,7 @@ export default function OnboardingWizard() {
           {step === 2 && (
             <>
               <fieldset><legend>When do you want to launch?</legend>{radio("timeline", wizard.timelines)}</fieldset>
-              <fieldset><legend>Budget range (USD)</legend>{radio("budget", wizard.budgets)}</fieldset>
+              <fieldset><legend>Budget range ({currency})</legend>{radio("budget", wizard.budgets[currency])}</fieldset>
             </>
           )}
           {step === 3 && (

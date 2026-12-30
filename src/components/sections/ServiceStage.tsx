@@ -3,14 +3,17 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { heroProducts } from "@/data/previews";
+import { currencies, sample, type Currency } from "@/data/siteData";
+import { useCurrency, useSample } from "@/lib/currency";
 
 const v = (o: Record<string, string | number>) => o as CSSProperties;
 
 /* ---------- Full-stack: one order travels from the screen to the database and back ---------- */
 // 0 idle, 1 sent, 2-4 server steps, 5 to the database, 6 row saved, 7 reply back, 8 done
 const CHECKS = ["Check the stock", "Take the payment", "Save the order"];
-const ORDERS = [["1042", "City backpack", "$120"], ["1041", "Everyday tote", "$48"], ["1040", "Studio lamp", "$86"]];
+const ORDERS = [["1042", "City backpack", 120], ["1041", "Everyday tote", 48], ["1040", "Studio lamp", 86]] as const;
 function Order({ seen }: { seen: boolean }) {
+  const money = useSample();
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (!seen || step === 8) return;
@@ -25,7 +28,7 @@ function Order({ seen }: { seen: boolean }) {
         <h2>Interface</h2><p>What people see and tap</p>
         <div className="so-card so-shop">
           <span className="so-pic"><Image src={lamp.image} alt="" fill sizes="(max-width: 760px) 120px, 340px" /></span>
-          <div><b aria-live="polite">{step === 8 ? "Order placed" : lamp.name}</b><button type="button" className={step === 1 ? "is-tap" : ""} aria-disabled={busy} onClick={() => { if (!busy) setStep(1); }}>{busy ? "Placing order" : step === 8 ? "Buy again" : `Buy for $${lamp.price}`}</button></div>
+          <div><b aria-live="polite">{step === 8 ? "Order placed" : lamp.name}</b><button type="button" className={step === 1 ? "is-tap" : ""} aria-disabled={busy} onClick={() => { if (!busy) setStep(1); }}>{busy ? "Placing order" : step === 8 ? "Buy again" : `Buy for ${money(lamp.price)}`}</button></div>
         </div>
       </section>
       <span className={`so-link ${step === 1 ? "is-go" : step === 7 ? "is-back" : ""}`} aria-hidden="true" />
@@ -37,8 +40,8 @@ function Order({ seen }: { seen: boolean }) {
       <section className={step === 6 || step === 5 ? "is-on" : ""}>
         <h2>Database</h2><p>Where every order is kept</p>
         <div className="so-card so-rows">
-          <div className={`so-new ${step > 5 ? "is-in" : ""}`}><p><b>1043</b><span>{lamp.name}</span><b>${lamp.price}</b></p></div>
-          {ORDERS.map(([n, p, a]) => <p key={n}><b>{n}</b><span>{p}</span><b>{a}</b></p>)}
+          <div className={`so-new ${step > 5 ? "is-in" : ""}`}><p><b>1043</b><span>{lamp.name}</span><b>{money(lamp.price)}</b></p></div>
+          {ORDERS.map(([n, p, a]) => <p key={n}><b>{n}</b><span>{p}</span><b>{money(a)}</b></p>)}
         </div>
       </section>
     </div>
@@ -47,6 +50,7 @@ function Order({ seen }: { seen: boolean }) {
 
 /* ---------- UI/UX: drag from wireframe to finished screen ---------- */
 function Slider({ seen }: { seen: boolean }) {
+  const money = useSample();
   const [cut, setCut] = useState(4);
   const [held, setHeld] = useState(false);
   useEffect(() => { if (seen) setCut(56); }, [seen]);
@@ -54,7 +58,7 @@ function Slider({ seen }: { seen: boolean }) {
     <div className={`sg-screen ${done ? "is-done" : ""}`} aria-hidden="true">
       <div className="sg-nav"><b>{done ? "Lumen" : "Logo"}</b><span>Shop</span><span>Story</span><span>Bag</span></div>
       <div className="sg-main">
-        <div><p>{done ? "Light, made simple." : "Headline goes here"}</p><small>{done ? "A steel desk lamp for long evenings." : "One line about the product."}</small><em>{done ? "Buy for $86" : "Button"}</em></div>
+        <div><p>{done ? "Light, made simple." : "Headline goes here"}</p><small>{done ? "A steel desk lamp for long evenings." : "One line about the product."}</small><em>{done ? `Buy for ${money(86)}` : "Button"}</em></div>
         <div className="sg-pic">{done ? <Image src={heroProducts[2].image} alt="" fill sizes="(max-width: 700px) 45vw, 520px" /> : "Photo"}</div>
       </div>
     </div>
@@ -99,26 +103,23 @@ function Events() {
 }
 
 /* ---------- Payments: pay, and the money splits ---------- */
-const MONEY = [
-  { code: "USD", total: "$120.00", parts: ["$72.00", "$36.00", "$12.00"] },
-  { code: "EUR", total: "€110.00", parts: ["€66.00", "€33.00", "€11.00"] },
-  { code: "INR", total: "₹9,900", parts: ["₹5,940", "₹2,970", "₹990"] },
-];
 function Split() {
-  const [cur, setCur] = useState(0);
+  // Starts in the site's currency; trying another one here changes only this picture.
+  const site = useCurrency();
+  const [picked, setPicked] = useState<{ code: Currency; site: Currency } | null>(null);
+  const code = picked?.site === site ? picked.code : site, total = sample(120, code);
   const [paid, setPaid] = useState(false);
-  const m = MONEY[cur];
   return (
     <div className={`sg-pay ${paid ? "is-paid" : ""}`}>
       <div className="sg-pay-top">
-        <div role="group" aria-label="Currency">{MONEY.map((x, i) => <button key={x.code} type="button" aria-pressed={cur === i} onClick={() => { setCur(i); setPaid(false); }}>{x.code}</button>)}</div>
+        <div role="group" aria-label="Currency">{currencies.map((x) => <button key={x.code} type="button" aria-pressed={code === x.code} onClick={() => { setPicked({ code: x.code, site }); setPaid(false); }}>{x.code}</button>)}</div>
         <span aria-live="polite">{paid ? "Paid and split" : "One basket, two sellers"}</span>
       </div>
-      <p className="sg-total" key={m.code}>{m.total}</p>
+      <p className="sg-total" key={code}>{total}</p>
       <div className="sg-split">
-        {["Seller A, 60%", "Seller B, 30%", "You, 10%"].map((t, i) => <div key={t} style={v({ "--w": [60, 30, 10][i], "--i": i })}><b>{m.parts[i]}</b><span>{t}</span></div>)}
+        {["Seller A, 60%", "Seller B, 30%", "You, 10%"].map((t, i) => <div key={t} style={v({ "--w": [60, 30, 10][i], "--i": i })}><b>{sample([72, 36, 12][i], code)}</b><span>{t}</span></div>)}
       </div>
-      <button type="button" className="sg-paybtn" onClick={() => setPaid(!paid)}>{paid ? "Start again" : `Pay ${m.total}`}</button>
+      <button type="button" className="sg-paybtn" onClick={() => setPaid(!paid)}>{paid ? "Start again" : `Pay ${total}`}</button>
     </div>
   );
 }
