@@ -139,8 +139,28 @@ html:has(dialog[open]) .wa { visibility: hidden; }
 .partner:focus-visible::before { clip-path: inset(0); } .partner:focus-visible .partner-foot > :first-child { color: #fff; }
 @media (hover: hover) { .partner:hover::before { clip-path: inset(0); } .partner:hover b { translate: 0.06em 0; } .partner:hover .partner-go svg { rotate: 0deg; } .partner:hover .partner-foot > :first-child { color: #fff; } }
 
-/* Currency menu in the header */
-.cur-select { appearance: none; border: 0; padding-right: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 11px center / 9px; color: #fff; cursor: pointer; } .cur-select option { background: #fff; color: var(--ink); }
-@media (hover: hover) { .cur-select:hover { background-color: rgb(255 255 255 / 0.14); } }
-@media (max-width: 480px) { .header { gap: 8px; } .header .actions { gap: 0; } .header .cur-select { padding: 0 18px 0 9px; background-position: right 5px center; } .header .control-book { padding: 0 10px; } .header .menu-btn { padding: 0 9px; } }
+/* Currency menu in the header. Rows have a fixed height, so the highlight can slide by row number. */
+.cm { position: relative; }
+.cm-btn { gap: 8px; padding: 0 12px 0 6px; color: #fff; perspective: 200px; }
+.cm-now { display: flex; align-items: center; gap: 7px; animation: cm-swap 0.5s var(--ease-out); } .cm-now > span { min-width: 2.1em; text-align: left; }
+.cm-coin { display: grid; place-items: center; flex: none; width: 25px; height: 25px; border-radius: 50%; background: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); font-size: 12px; font-style: normal; font-weight: 700; letter-spacing: -0.03em; }
+.cm-now .cm-coin { background: var(--accent); animation: cm-flip 0.6s var(--ease-out); }
+.control .cm-chev { width: 9px; transition: rotate 0.4s var(--ease-out); } .cm.is-open .cm-chev { rotate: 180deg; }
+.cm.is-open .cm-btn { background: rgb(255 255 255 / 0.14); }
+@media (hover: hover) { .cm-btn:hover { background: rgb(255 255 255 / 0.14); } }
+.cm-list { --row: 46px; position: absolute; top: calc(100% + 13px); left: -5px; width: 236px; padding: 7px; border-radius: 22px; background: #1b1b1b; color: #fff; box-shadow: 0 24px 60px rgb(0 0 0 / 0.28), inset 0 0 0 1px rgb(255 255 255 / 0.07); font-size: 14px; font-weight: 600; letter-spacing: -0.02em; transform-origin: 44px 0; transform: translateY(-10px) scale(0.92); opacity: 0; visibility: hidden; transition: transform 0.4s var(--ease-swift), opacity 0.25s var(--ease-swift), visibility 0.4s; }
+.cm.is-open .cm-list { transform: none; opacity: 1; visibility: visible; }
+.cm-list::before { content: ""; position: absolute; inset: 7px 7px auto; height: var(--row); border-radius: 15px; background: rgb(255 255 255 / 0.1); transform: translateY(calc(var(--at) * var(--row))); transition: transform 0.32s var(--ease-out); }
+.cm-list li { position: relative; display: flex; align-items: center; gap: 11px; height: var(--row); padding: 0 12px 0 9px; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+.cm.is-open .cm-list li { animation: link-in 0.45s var(--ease-out) calc(0.04s + var(--i) * 0.035s) both; }
+.cm-list .cm-coin { width: 28px; height: 28px; font-size: 13px; transition: background 0.3s var(--ease-out), scale 0.3s var(--ease-out); } .cm-list .is-at .cm-coin { scale: 1.08; }
+.cm-list [aria-selected="true"] .cm-coin { background: var(--accent); }
+.cm.is-open [aria-selected="true"] .cm-coin { animation: cm-flip 0.6s var(--ease-out); }
+.cm-name { flex: 1; transition: translate 0.3s var(--ease-out); } .cm-name::first-letter { text-transform: uppercase; } .is-at .cm-name { translate: 3px 0; }
+.cm-code { color: rgb(255 255 255 / 0.62); font-size: 12px; transition: color 0.3s; } [aria-selected="true"] .cm-code { color: #fff; }
+@keyframes cm-flip { from { transform: perspective(200px) rotateY(-180deg); } }
+@keyframes cm-swap { from { opacity: 0; translate: 0 8px; } }
+@media (max-width: 640px) { .cm { position: static; } .cm-list { left: auto; right: 0; top: calc(100% + 8px); --row: 48px; transform-origin: 30px 0; } .header .actions { position: relative; } }
+@media (max-width: 480px) { .header { gap: 8px; } .header .actions { gap: 0; } .header .cm-btn { gap: 5px; padding: 0 9px; } .cm-now .cm-coin { display: none; } .cm-now > span { min-width: 0; } .header .control-book { padding: 0 10px; } .header .menu-btn { padding: 0 9px; } }
 @media (max-width: 350px) { .header .brand-name { display: none; } .header .brand { padding-right: 5px; } }
+@media (forced-colors: active) { .cm-list li.is-at, .cm-list [aria-selected="true"] { outline: 2px solid; outline-offset: -4px; } }

@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { config, legalNav, moreNav, nav, site } from "@/data/siteData";
+import { config, legalNav, moreNav, nav } from "@/data/siteData";
 import { runAction } from "@/lib/actions";
-import { CurrencySelect } from "./Money";
-import { Mark } from "./ui";
+import BrandLink from "./BrandLink";
+import CurrencyMenu from "./CurrencyMenu";
 
 /** Wide screens show the links inline; below 1140px they move into the menu. */
 export default function Header() {
@@ -36,15 +36,12 @@ export default function Header() {
   return (
     <>
       <header className="header">
-        <Link href="/" className="bar brand" aria-label={`${site.name} home`}>
-          <span className="tile"><Mark /></span>
-          <span className="brand-name">{site.name.toUpperCase()}</span>
-        </Link>
+        <BrandLink onHome={() => setOpen(false)} />
         <nav className="bar nav-inline" aria-label="Main">
           {nav.map((l) => <Link key={l.href} href={l.href} className="control">{l.label}</Link>)}
         </nav>
         <div className="bar actions">
-          <CurrencySelect />
+          <CurrencyMenu />
           <Link href="/#ecommerce-suite" className="control nav-demos">Live Demos</Link>
           <button type="button" className="control control-book" onClick={book}>Book Demo</button>
           <button type="button" className={`control menu-btn ${open ? "is-open" : ""}`} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)}>

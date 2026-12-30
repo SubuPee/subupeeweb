@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { closing, company, config, footerProjects, legalNav, moreNav, nav, profiles, services, site, whatsappUrl } from "@/data/siteData";
 import BlueprintLink from "./BlueprintLink";
+import BrandLink from "./BrandLink";
 import DotField from "./DotField";
-import { Arrow, CtaButton, Mark } from "./ui";
+import { Arrow, CtaButton } from "./ui";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -20,10 +21,7 @@ export default function Footer() {
         </div>
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link href="/" className="bar brand" aria-label={`${site.name} home`}>
-              <span className="tile"><Mark /></span>
-              <span className="brand-name">{site.name.toUpperCase()}</span>
-            </Link>
+            <BrandLink />
             <p className="dim">{site.tagline}.</p>
             <p className="footer-contact"><a href={`mailto:${config.email}`}>{config.email}</a>{whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>}</p>
             <BlueprintLink />

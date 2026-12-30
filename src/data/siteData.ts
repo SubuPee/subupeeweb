@@ -457,11 +457,11 @@ export const comparison = {
 /* ---------- Pricing ----------
  * Each currency has its own rounded price, so nothing is converted at a live rate. */
 export const currencies = [
+  { code: "INR", symbol: "₹", tab: "INR ₹", name: "Indian rupees", locale: "en-IN" },
   { code: "USD", symbol: "$", tab: "USD $", name: "US dollars", locale: "en-US" },
   { code: "AED", symbol: "AED\u00a0", tab: "AED", name: "UAE dirhams", locale: "en-US" },
   { code: "GBP", symbol: "£", tab: "GBP £", name: "British pounds", locale: "en-GB" },
   { code: "EUR", symbol: "€", tab: "EUR €", name: "euros", locale: "en-US" },
-  { code: "INR", symbol: "₹", tab: "INR ₹", name: "Indian rupees", locale: "en-IN" },
 ] as const;
 export type Currency = (typeof currencies)[number]["code"];
 export const money = (n: number, code: Currency = "USD") => {
