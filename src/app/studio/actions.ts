@@ -41,6 +41,11 @@ export async function leave(everywhere: boolean) {
   redirect("/studio/sign-in");
 }
 
+/** Someone is still using the page: checking who they are starts the idle time again. */
+export async function stay() {
+  await requireUser();
+}
+
 /* ---------- Enquiries ---------- */
 export async function setEnquiryStatus(id: string, status: EnquiryStatus) {
   await requireUser();
@@ -55,6 +60,12 @@ export async function removeEnquiry(id: string) {
   await requireUser();
   await enquiries.deleteEnquiry(uuid.parse(id));
   redirect("/studio");
+}
+/** From the list: stays on it, with the same search, status and page. */
+export async function removeListedEnquiry(id: string) {
+  await requireUser();
+  await enquiries.deleteEnquiry(uuid.parse(id));
+  refresh();
 }
 
 /* ---------- Quotes and invoices ---------- */

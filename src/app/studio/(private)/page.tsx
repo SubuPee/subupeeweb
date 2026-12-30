@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import DeleteEnquiry from "@/components/studio/DeleteEnquiry";
 import { requireUser } from "@/lib/studio/auth";
 import { listEnquiries, PER_PAGE, tidyUp } from "@/lib/studio/enquiries";
 import { FORMS, STATUSES, type EnquiryStatus } from "@/lib/studio/labels";
@@ -17,6 +19,8 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
   const { counts, rows } = await listEnquiries({ status, search, page });
   const all = Object.values(counts).reduce((a, b) => a + b, 0), total = status ? counts[status as EnquiryStatus] ?? 0 : all;
   const href = (s: string, n = 1) => `/studio?${new URLSearchParams({ ...(s && { status: s }), ...(search && { q: search }), ...(n > 1 && { page: String(n) }) })}`;
+  // Deleting the last one on a page leaves it empty: go to the last page that has any.
+  if (!rows.length && total && page > 1) redirect(href(status, Math.ceil(total / PER_PAGE)));
   return (
     <>
       <div className="st-head">
@@ -35,13 +39,14 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
       {rows.length ? (
         <ul className="st-list">
           {rows.map((e) => (
-            <li key={e.id}>
+            <li key={e.id} className="st-withdel">
               <Link href={`/studio/enquiries/${e.id}`} className="st-row">
                 <span className="st-who"><b>{e.name}</b><span>{e.company || e.email}</span></span>
                 <span className="st-what">{FORMS[e.form]}{e.suspect && <em>Possible spam</em>}{!e.emailed && <em>Not emailed</em>}</span>
                 <time dateTime={e.created_at.toISOString()}>{when(e.created_at)}</time>
                 <span className={`st-chip is-${e.status}`}>{STATUSES[e.status]}</span>
               </Link>
+              <DeleteEnquiry id={e.id} name={e.name} />
             </li>
           ))}
         </ul>

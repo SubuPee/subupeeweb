@@ -1,4 +1,5 @@
 import Link from "next/link";
+import IdleSignOut from "@/components/studio/IdleSignOut";
 import StudioNav from "@/components/studio/StudioNav";
 import { Mark } from "@/components/ui";
 import { requireUser } from "@/lib/studio/auth";
@@ -15,6 +16,7 @@ export default async function PrivateLayout({ children }: { children: React.Reac
         <StudioNav user={user} />
       </header>
       <main className="st-main">{children}</main>
+      <IdleSignOut />
     </>
   );
 }

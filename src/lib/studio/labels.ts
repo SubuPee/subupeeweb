@@ -15,3 +15,9 @@ export const FIRST_STEPS = ["Kickoff", "Design", "Build", "Staging demo", "Hando
 /** The site's 40/30/30 payment steps, for turning a quote into invoices. */
 export const PARTS = { all: "The full amount", kickoff: "40% at kickoff", demo: "30% at the staging demo", handover: "The last 30% at handover" };
 export type Part = keyof typeof PARTS;
+
+/** The studio signs you out after this long without use. */
+export const IDLE_MINUTES = 6;
+
+/** The line on an enquiry that says which currency the visitor chose. A quote made from it starts in that currency. */
+export const VIEWED = "Viewed prices in";

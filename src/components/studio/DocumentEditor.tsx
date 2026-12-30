@@ -42,6 +42,13 @@ export default function DocumentEditor({ id, kind, saved, settings }: { id: stri
     if (r.ok) setStored(now);
     return r.ok;
   }
+  // Just before an idle sign-out: keep what was typed.
+  useEffect(() => {
+    if (!dirty) return;
+    const keep = () => { save(); };
+    addEventListener("studio-leaving", keep);
+    return () => removeEventListener("studio-leaving", keep);
+  });
   const finish = () => go(async () => { if (!(await save())) return; const r = await issueDocument(id).catch(() => ({ ok: false as const, errors: ["That did not work. Reload the page to see whether it got its number."] })); if (!r.ok) setErrors(r.errors); });
   const abroad = !d.client.india;
 

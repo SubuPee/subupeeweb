@@ -17,7 +17,8 @@ function put(link: string, file: File, signal: AbortSignal, progress: (percent: 
   return new Promise<void>((done, fail) => {
     const x = new XMLHttpRequest();
     x.open("PUT", link);
-    x.upload.onprogress = (e) => { if (e.lengthComputable) progress(Math.round((e.loaded / e.total) * 100)); };
+    // In the studio, a long upload counts as use, so it is not cut off by the idle sign-out.
+    x.upload.onprogress = (e) => { dispatchEvent(new Event("studio-busy")); if (e.lengthComputable) progress(Math.round((e.loaded / e.total) * 100)); };
     x.onload = () => (x.status >= 200 && x.status < 300 ? done() : fail(new Error("refused")));
     x.onerror = () => fail(new Error("network"));
     x.onabort = () => fail(new DOMException("stopped", "AbortError"));

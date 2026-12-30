@@ -11,11 +11,12 @@ import { dbReady, query, tx } from "./db";
  * Sign-in by emailed code, used by two areas that share nothing but this file: the studio (us) and the
  * portal (clients). Each has its own tables and cookies, so a client can never become a studio user.
  */
-type Area = { name: "studio" | "portal"; approved: (email: string) => Promise<boolean> };
+/** `idle`: minutes without use after which a session ends. Without it, a session lasts DAYS days. */
+type Area = { name: "studio" | "portal"; idle?: number; approved: (email: string) => Promise<boolean> };
 
 const live = process.env.NODE_ENV === "production";
 const DAYS = 7, MINUTES = 10, TRIES = 5;
-const cookie = (maxAge: number) => ({ httpOnly: true, secure: live, sameSite: "lax" as const, path: "/", maxAge });
+const cookie = (maxAge?: number) => ({ httpOnly: true, secure: live, sameSite: "lax" as const, path: "/", maxAge });
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 /** Code and browser together, so a stolen table of hashes is no use without the browser's own secret. */
@@ -27,11 +28,11 @@ async function network(area: string) {
   return hash(`${area}:${ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip}`);
 }
 
-export function signInFor({ name, approved }: Area) {
+export function signInFor({ name, idle, approved }: Area) {
   // "__Host-" makes the browser refuse the cookie unless it is secure and belongs to this exact site.
   const SESSION = live ? `__Host-${name}` : name, ASK = live ? `__Host-${name}-ask` : `${name}-ask`;
   // Table names come from the two fixed words above, never from a visitor.
-  const codes = `${name}_codes`, sessions = `${name}_sessions`;
+  const codes = `${name}_codes`, sessions = `${name}_sessions`, length = `interval '${idle ? `${idle} minutes` : `${DAYS} days`}'`;
 
   /**
    * Starts a sign-in. The answer is the same for every address, so nobody can find out who is approved.
@@ -67,9 +68,10 @@ export function signInFor({ name, approved }: Area) {
     if (!won.length) return false;
     const token = randomBytes(32).toString("base64url");
     await query(`delete from ${sessions} where expires_at < now()`);
-    await query(`insert into ${sessions} (id, email, expires_at) values ($1, $2, now() + interval '${DAYS} days')`, [hash(token), ask.email]);
+    await query(`insert into ${sessions} (id, email, expires_at) values ($1, $2, now() + ${length})`, [hash(token), ask.email]);
     jar.set(ASK, "", cookie(0));
-    jar.set(SESSION, token, cookie(DAYS * 86400));
+    // With an idle limit the cookie also goes when the browser closes.
+    jar.set(SESSION, token, cookie(idle ? undefined : DAYS * 86400));
     return true;
   }
 
@@ -77,7 +79,10 @@ export function signInFor({ name, approved }: Area) {
   const currentUser = cache(async (): Promise<string | null> => {
     const token = (await cookies()).get(SESSION)?.value;
     if (!token || !dbReady) return null;
-    const [s] = await query<{ email: string }>(`select email from ${sessions} where id = $1 and expires_at > now()`, [hash(token)]);
+    // With an idle limit, each use starts the time again. The upper bound ends sessions from before there was a limit.
+    const [s] = await query<{ email: string }>(idle
+      ? `update ${sessions} set expires_at = now() + ${length} where id = $1 and expires_at > now() and expires_at <= now() + ${length} returning email`
+      : `select email from ${sessions} where id = $1 and expires_at > now()`, [hash(token)]);
     return s && (await approved(s.email)) ? s.email : null;
   });
 

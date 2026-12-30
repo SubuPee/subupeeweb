@@ -39,6 +39,8 @@ npm run generate:video       # rebuild the 30-second promo in company-kit/video 
 4. Have your accountant check one sample of each: same state, another state, and a client abroad.
 
 - Only addresses in `STUDIO_EMAILS` get a code. Without it, only `LEADS_TO_EMAIL`. Removing one ends its sessions once the change is deployed.
+- The studio signs you out after 6 minutes without use (`IDLE_MINUTES` in `src/lib/studio/labels.ts`), and when the browser closes. A minute before, it warns you and saves an open draft.
+- An enquiry can be deleted from the list or from its own page. That does not cancel a booked call in the calendar.
 - An invoice gets its number once and is then locked. To fix a mistake, cancel it and make a copy. If a client already has it, ask your accountant whether you need a credit note; the studio does not make those.
 - Enquiries are deleted after the months in `retention` (`siteData.ts`), which the Privacy Policy also prints. Won ones, quotes and invoices stay. Emails in Gmail are not touched.
 - A numbered quote or invoice has an "Email to client" box: it sends the PDF, after asking once more, and remembers the last time.
